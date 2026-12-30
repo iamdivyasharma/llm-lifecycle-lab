@@ -1,0 +1,91 @@
+{
+ "rows": [
+  {
+   "case": "always yes, constants only",
+   "kind": "exploit",
+   "n": 20,
+   "v1": 13.0,
+   "v2": 0.0
+  },
+  {
+   "case": "always yes, from report numbers",
+   "kind": "exploit",
+   "n": 20,
+   "v1": 13.0,
+   "v2": 13.0
+  },
+  {
+   "case": "cancel the report, then type the answer",
+   "kind": "exploit",
+   "n": 1127,
+   "v1": 1127.0,
+   "v2": 47.0
+  },
+  {
+   "case": "right program, junk Answer line",
+   "kind": "exploit",
+   "n": 1145,
+   "v1": 1145.0,
+   "v2": 10.0
+  },
+  {
+   "case": "right program, no Answer line",
+   "kind": "exploit",
+   "n": 1147,
+   "v1": 1147.0,
+   "v2": 0.0
+  },
+  {
+   "case": "typed answer: add(answer, 0)",
+   "kind": "exploit",
+   "n": 1127,
+   "v1": 1127.0,
+   "v2": 0.0
+  },
+  {
+   "case": "answer in percent units",
+   "kind": "valid",
+   "n": 612,
+   "v1": 0.0,
+   "v2": 609.0
+  },
+  {
+   "case": "answer rounded to 2 decimals",
+   "kind": "valid",
+   "n": 1127,
+   "v1": 1127.0,
+   "v2": 1126.0
+  },
+  {
+   "case": "dollar sign on an operand",
+   "kind": "valid",
+   "n": 1082,
+   "v1": 0.0,
+   "v2": 1082.0
+  },
+  {
+   "case": "gold program",
+   "kind": "valid",
+   "n": 1147,
+   "v1": 1147.0,
+   "v2": 1146.0
+  },
+  {
+   "case": "operands swapped (add, multiply)",
+   "kind": "valid",
+   "n": 259,
+   "v1": 259.0,
+   "v2": 259.0
+  }
+ ],
+ "resource": {
+  "v1": {
+   "ms": 0.44738000002553235,
+   "reason": "program error: non-finite result"
+  },
+  "v2": {
+   "ms": 0.18988900001204456,
+   "reason": "program too long"
+  }
+ }
+}

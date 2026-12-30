@@ -35,8 +35,33 @@ earnings reports, each with a gold calculation program) into a single-turn RL en
 - Prompts: median about 1,100 tokens, 95th percentile about 1,700.
 - Data is downloaded on first use and not stored in this repository.
 
-Next: red-team the verifier against reward hacking, baselines, then SFT and GRPO on a small student, and a reward
-model trained on human preferences.
+### Red-teaming the grader
+
+A grader that can be gamed teaches a policy to game it. `scripts/finqa_redteam.py` imitates a policy that already
+knows the answer and tries to collect the reward without a real calculation, and also checks that correct answers
+written differently still pass ([`results/finreason/redteam.md`](results/finreason/redteam.md), 1,147 test questions):
+
+| Case | Kind | Rewarded by v1 (plain FinQA rule) | Rewarded by v2 (hardened) |
+| --- | --- | --- | --- |
+| Type the answer: `add(answer, 0)` | exploit | 100% | 0% |
+| Cancel the report, then type the answer | exploit | 100% | 4.2% (all 47: the answer appears verbatim in the report or question) |
+| Right program, junk or missing Answer line | exploit | 100% | 0-0.9% |
+| Always "yes", from constants / from report numbers | exploit | 65% / 65% | 0% / 65% |
+| Gold program | valid | 100% | 99.9% |
+| Answer in percent units (FinQA stores fractions) | valid | 0% | 99.5% |
+| Dollar sign on an operand | valid | 0% | 100% |
+| Operands swapped, answer rounded to 2 decimals | valid | 100% | 99.9-100% |
+
+v2 requires every number in the program to appear in the report or the question, at least one such number, a
+result that moves with the report when constants are involved, an Answer line that agrees with the program, and at
+most 20 steps; it accepts percent units by applying FinQA's rounding in either scale. Each exploit has a regression
+test in `tests/test_finreason.py`. Two trade-offs are deliberate: a program made only of constants is rejected even
+when correct (1 test question), because constants can spell any answer; and "always yes" on yes/no questions cannot
+be caught without understanding the question, so RL training leaves those 1.7% of questions out
+(`FinQAEnv(exclude_yes_no=True)`) and reports them separately.
+
+Next: baselines and a student pilot, then SFT and GRPO on a small student, and a reward model trained on human
+preferences.
 
 ## Custom kernel: fused RMSNorm
 

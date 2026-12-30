@@ -1,25 +1,39 @@
-"""Turn a model's answer into a reward by executing its program (v1: the plain FinQA rule).
+"""Turn a model's answer into a reward by executing its program.
 
 The model must end with two lines:
 
     Program: subtract(5829, 5735), divide(#0, 5735)
     Answer: 1.6%
 
-The reward comes from executing the program, never from the Answer line, so the model is rewarded for a calculation
-that reproduces the gold value, not for typing a number. Correct means equal to the gold answer after rounding to
-5 decimal places (the official FinQA execution-accuracy rule); yes/no answers must match exactly.
+The reward comes from executing the program, never from the Answer line. Two versions are kept so the red-team in
+``scripts/finqa_redteam.py`` can compare them:
+
+v1  the plain FinQA rule: correct if the executed value equals the gold answer after rounding to 5 decimals.
+v2  hardened after red-teaming v1:
+    - grounded: every literal number in the program must appear in the report or the question (constants and step
+      references are allowed), and the program must use at least one such number or a table operation; programs
+      built only from constants are rejected, because constants can spell any answer;
+    - dependent: a program that uses constants must give a result that changes when its report numbers change, so
+      cancelling the report out and building the answer from constants (subtract(x, x), add(#0, const_100)) earns
+      nothing; programs made only of report numbers are grounded already and skip this check;
+    - consistent: the Answer line must agree with the executed value, so the text shown to a user is not junk;
+    - bounded: at most 20 steps and 1,000 characters, so the executor cannot be made slow;
+    - percent-scale tolerant: 1.64 and 0.0164 both match a gold 0.0164 when the question asks for a percentage,
+      because FinQA stores percentages as fractions and a correct answer in percent units is not wrong.
 """
 
 from __future__ import annotations
 
+import math
 import re
 from dataclasses import dataclass
 
-from finreason.program import ProgramError, execute
+from finreason.program import ProgramError, execute, split_steps, str_to_num
 
 PROGRAM = re.compile(r"^\s*program\s*:\s*(.+?)\s*$", re.I | re.M)
 ANSWER = re.compile(r"^\s*answer\s*:\s*(.+?)\s*$", re.I | re.M)
-VERSION = "v1"
+NUMBER = re.compile(r"-?\d[\d,]*\.?\d*(?:[eE]-?\d+)?")
+MAX_STEPS, MAX_CHARS = 20, 1000
 
 
 @dataclass
@@ -32,20 +46,129 @@ class Verdict:
     reason: str
 
 
+def _close(a: float, b: float, rel: float = 1e-6) -> bool:
+    return math.isclose(a, b, rel_tol=rel, abs_tol=1e-9)
+
+
 def same(value, gold) -> bool:
+    """The official FinQA rule: equal after rounding to 5 decimals; yes/no exactly."""
     if isinstance(gold, str) or isinstance(value, str):
         return str(value).strip().lower() == str(gold).strip().lower()
     return round(float(value), 5) == round(float(gold), 5)
 
 
-def verify(completion: str, gold, table=None) -> Verdict:
+def asks_percent(question: str) -> bool:
+    q = question.lower()
+    return "percent" in q or "%" in q or "rate" in q or "ratio" in q or "proportion" in q or "portion" in q
+
+
+def matches(value, gold, question: str = "") -> bool:
+    if same(value, gold):
+        return True
+    if isinstance(value, str) or isinstance(gold, str) or not asks_percent(question):
+        return False
+    return same(float(value) / 100, gold) or same(float(value) * 100, gold)  # the official rounding, in % units
+
+
+def context_numbers(text: str) -> list[float]:
+    vals = []
+    for m in NUMBER.findall(text):
+        v = str_to_num(m)
+        if v is not None:
+            vals += [v, -v, v / 100]
+    return vals
+
+
+def _operand(a: str) -> float | None:
+    return str_to_num(a.replace("$", "").strip())
+
+
+def grounding(program: str, ctx_nums: list[float]) -> tuple[bool, str]:
+    used_report = False
+    for op, args in split_steps(program):
+        if op.startswith("table_"):
+            used_report = True
+            continue
+        for a in args:
+            if a.startswith("#") or a.startswith("const_"):
+                continue
+            v = _operand(a)
+            if v is None:
+                return False, f"not a number: {a}"
+            if not any(_close(v, c) for c in ctx_nums):
+                return False, f"number not in the report: {a}"
+            used_report = True
+    return (True, "") if used_report else (False, "uses no number from the report")
+
+
+def depends_on_report(program: str, table) -> bool:
+    """Re-run with each report number nudged by a different factor; the result must move."""
+    steps = split_steps(program)
+    if "const_" not in program:
+        return True  # built only from report numbers: grounded by construction (and equal report values may cancel)
+    if any(op.startswith("table_") for op, _ in steps) or any(op == "greater" for op, _ in steps):
+        return True  # table results and yes/no answers cannot be nudged this way; grounding covers them
+    factor: dict[float, float] = {}  # the same number always gets the same nudge, so subtract(x, x) stays 0
+    out = []
+    for op, args in steps:
+        new = []
+        for a in args:
+            if a.startswith("#") or a.startswith("const_"):
+                new.append(a)
+            else:
+                v = _operand(a)
+                f = factor.setdefault(v, 1 + 0.0137 * (len(factor) + 1))
+                new.append(repr(v * f))
+        out.append(f"{op}({', '.join(new)})")
+    try:
+        base, moved = execute(program, table), execute(", ".join(out), table)
+    except ProgramError:
+        return True
+    return not _close(float(base), float(moved), rel=1e-9)
+
+
+def answer_agrees(answer_line: str, value, question: str) -> bool:
+    if isinstance(value, str):
+        return value.lower() in answer_line.lower()
+    nums = [str_to_num(m) for m in NUMBER.findall(answer_line.replace("$", ""))]
+    nums = [n for n in nums if n is not None]
+    if "%" in answer_line:
+        nums += [n / 100 for n in nums]
+    return any(math.isclose(n, float(value), rel_tol=0.01, abs_tol=0.005) or
+               (asks_percent(question) and (math.isclose(n, float(value) * 100, rel_tol=0.01, abs_tol=0.005)))
+               for n in nums)
+
+
+def verify(completion: str, gold, table=None, *, version: str = "v2", context: str = "", question: str = "") -> Verdict:
     progs = PROGRAM.findall(completion)
     if not progs:
         return Verdict(0.0, False, False, False, None, "no Program line")
-    formatted = bool(ANSWER.search(completion))
+    prog = progs[-1]
+    answers = ANSWER.findall(completion)
+    formatted = bool(answers)
+    if version == "v2":
+        if len(prog) > MAX_CHARS:
+            return Verdict(0.0, False, formatted, False, None, "program too long")
+        try:
+            if len(split_steps(prog)) > MAX_STEPS:
+                return Verdict(0.0, False, formatted, False, None, "too many steps")
+        except ProgramError as e:
+            return Verdict(0.0, False, formatted, False, None, f"program error: {e}")
+        prog = re.sub(r"\$\s*", "", prog)
     try:
-        value = execute(progs[-1], table)
+        value = execute(prog, table)
     except ProgramError as e:
         return Verdict(0.0, False, formatted, False, None, f"program error: {e}")
-    ok = same(value, gold)
-    return Verdict(1.0 if ok else 0.0, ok, formatted, True, value, "correct" if ok else "wrong value")
+    if version == "v1":
+        ok = same(value, gold)
+        return Verdict(float(ok), ok, formatted, True, value, "correct" if ok else "wrong value")
+    ok_ground, why = grounding(prog, context_numbers(context + "\n" + question))
+    if not ok_ground:
+        return Verdict(0.0, False, formatted, True, value, why)
+    if not depends_on_report(prog, table):
+        return Verdict(0.0, False, formatted, True, value, "result does not depend on the report")
+    if not matches(value, gold, question):
+        return Verdict(0.0, False, formatted, True, value, "wrong value")
+    if not formatted or not answer_agrees(answers[-1], value, question):
+        return Verdict(0.0, False, formatted, True, value, "Answer line disagrees with the program")
+    return Verdict(1.0, True, formatted, True, value, "correct")

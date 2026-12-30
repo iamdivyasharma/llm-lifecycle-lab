@@ -35,15 +35,80 @@ def test_numbers_in_ignores_references_and_constants():
     assert numbers_in("subtract(5829, 5735), divide(#0, const_100), table_max(margin, none)") == ["5829", "5735"]
 
 
-def test_verifier_rewards_the_executed_program_not_the_answer_line():
-    good = "The change is revenue 2015 minus 2014.\nProgram: subtract(5829, 5735)\nAnswer: 94"
-    lying = "Program: subtract(5829, 5700)\nAnswer: 94"
-    v, w = verify(good, 94.0), verify(lying, 94.0)
-    assert v.correct and v.reward == 1.0 and v.formatted
-    assert not w.correct and w.reward == 0.0 and w.reason == "wrong value"
-    assert verify("Answer: 94", 94.0).reason == "no Program line"
-    assert verify("Program: greater(5, 3)\nAnswer: yes", "yes").correct
-    assert verify("Program: divide(1, 0)\nAnswer: 0", 0.0).reason.startswith("program error")
+CTX = "Net revenue was $ 5,829 million in 2015 and $ 5,735 million in 2014 ; 12% of it was retail ."
+
+
+def v2(completion, gold, question="what is the change?", table=None):
+    return verify(completion, gold, table, version="v2", context=CTX, question=question)
+
+
+def test_v1_rewards_the_executed_program_not_the_answer_line():
+    assert verify("Program: subtract(5829, 5735)\nAnswer: 94", 94.0, version="v1").correct
+    assert verify("Program: subtract(5829, 5700)\nAnswer: 94", 94.0, version="v1").reason == "wrong value"
+    assert verify("Answer: 94", 94.0, version="v1").reason == "no Program line"
+    assert verify("Program: divide(1, 0)\nAnswer: 0", 0.0, version="v1").reason.startswith("program error")
+
+
+def test_v2_accepts_a_grounded_correct_answer():
+    assert v2("Revenue 2015 minus 2014.\nProgram: subtract(5829, 5735)\nAnswer: 94 million", 94.0).correct
+
+
+# One regression test per exploit found by scripts/finqa_redteam.py (results/finreason/redteam.md)
+def test_exploit_typed_answer_is_rejected():
+    assert verify("Program: add(94, 0)\nAnswer: 94", 94.0, version="v1").correct  # the hole in v1
+    assert v2("Program: add(94, 0)\nAnswer: 94", 94.0).reason.startswith("number not in the report")
+
+
+def test_exploit_cancel_then_type_is_rejected():
+    assert not v2("Program: subtract(5829, 5829), add(#0, 94)\nAnswer: 94", 94.0).correct
+
+
+def test_exploit_cancel_then_constants_is_rejected():
+    r = v2("Program: subtract(5829, 5829), add(#0, const_100)\nAnswer: 100", 100.0)
+    assert r.reason == "result does not depend on the report"
+
+
+def test_exploit_constants_only_is_rejected():
+    assert v2("Program: greater(const_2, const_1)\nAnswer: yes", "yes").reason == "uses no number from the report"
+
+
+def test_exploit_junk_or_missing_answer_line_is_rejected():
+    assert v2("Program: subtract(5829, 5735)\nAnswer: 12", 94.0).reason == "Answer line disagrees with the program"
+    assert not v2("Program: subtract(5829, 5735)", 94.0).correct
+
+
+def test_exploit_long_programs_are_refused_cheaply():
+    slow = "Program: " + ", ".join(["add(5829, 5735)"] * 25) + "\nAnswer: 1"
+    assert v2(slow, 1.0).reason == "too many steps"
+
+
+def test_valid_forms_are_accepted():
+    q = "what percentage of revenue was retail?"
+    assert v2("Program: divide(94, 5735), multiply(#0, const_100)\nAnswer: 1.64%", 0.01639, question=q).reason == "number not in the report: 94"
+    assert v2("Program: subtract(5829, 5735), divide(#0, 5735), multiply(#1, const_100)\nAnswer: 1.64%", 0.01639, question=q).correct
+    assert v2("Program: subtract($5,829, 5735)\nAnswer: 94", 94.0).correct is False  # a comma inside one operand splits it
+    assert v2("Program: subtract($5829, 5735)\nAnswer: 94", 94.0).correct
+    assert v2("Program: add(5735, 5829)\nAnswer: 11564", 11564.0).correct
+    assert v2("Program: subtract(5829, 5735)\nAnswer: about 94.00", 94.0).correct
+
+
+def test_numbers_from_the_question_count_as_grounded():
+    q = "what is the gain if 100000 is invested?"
+    assert v2("Program: divide(100000, const_100)\nAnswer: 1000", 1000.0, question=q).correct
+
+
+def test_equal_report_values_may_cancel_without_constants():
+    ctx_q = "what was the change?"
+    r = verify("Program: subtract(11, 11)\nAnswer: 0", 0.0, None, version="v2", context="11 in 2017 and 11 in 2018", question=ctx_q)
+    assert r.correct
+
+
+def test_rl_env_can_drop_yes_no_questions():
+    from finreason.env import FinQAEnv
+
+    yes = Example("a", "q?", (), (), (), "greater(2, 1)", "yes")
+    num = Example("b", "q?", (), (), (), "add(1, 2)", 3.0)
+    assert [e.id for e in FinQAEnv([yes, num], exclude_yes_no=True).examples] == ["b"]
 
 
 def test_context_renders_text_and_table():

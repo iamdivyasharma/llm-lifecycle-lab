@@ -27,8 +27,11 @@ def messages(ex: Example) -> list[dict]:
 class FinQAEnv:
     examples: list[Example]
     seed: int = 0
+    exclude_yes_no: bool = False  # for RL training: a policy can farm yes/no questions by always answering yes
 
     def __post_init__(self):
+        if self.exclude_yes_no:
+            self.examples = [e for e in self.examples if not isinstance(e.answer, str)]
         self._rng = random.Random(self.seed)
         self._by_id = {e.id: e for e in self.examples}
 
@@ -40,4 +43,4 @@ class FinQAEnv:
 
     def score(self, ex_id: str, completion: str) -> Verdict:
         ex = self._by_id[ex_id]
-        return verify(completion, ex.answer, ex.table_lists)
+        return verify(completion, ex.answer, ex.table_lists, context=context(ex), question=ex.question)
