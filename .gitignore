@@ -1,0 +1,9 @@
+results/*/samples*.jsonl
+runs/
+__pycache__/
+*.zip
+data/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+.venv/
