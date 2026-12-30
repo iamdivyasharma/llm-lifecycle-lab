@@ -45,24 +45,76 @@ def table_cell_to_num(cell: str) -> float | None:
     return str_to_num(cell.replace("$", "").split("(")[0].strip())
 
 
+CONST_VALUES = {1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 100.0, 1000.0, 10000.0, 100000.0,
+                1000000.0, 1000000000.0, -1.0}  # the values of FinQA's const_* tokens
+
+
+def is_constant(arg: str) -> bool:
+    """const_* tokens, and literal numbers equal to one (a model writing 100 instead of const_100)."""
+    if arg.startswith("const_"):
+        return True
+    v = str_to_num(arg.replace("$", "").strip())
+    return v is not None and "%" not in arg and v in CONST_VALUES
+
+
+def _split_top(text: str) -> list[str]:
+    parts, depth, cur = [], 0, []
+    for ch in text:
+        if ch == "(":
+            depth += 1
+        elif ch == ")":
+            depth -= 1
+            if depth < 0:
+                raise ProgramError("unbalanced parentheses")
+        if ch == "," and depth == 0:
+            parts.append("".join(cur).strip())
+            cur = []
+        else:
+            cur.append(ch)
+    if depth != 0:
+        raise ProgramError("unbalanced parentheses")
+    parts.append("".join(cur).strip())
+    return parts
+
+
+CALL = re.compile(r"^([a-z_]+)\((.*)\)$", re.S)
+
+
 def split_steps(program: str) -> list[tuple[str, list[str]]]:
+    """Parse a program into flat steps. Nested calls such as divide(subtract(a, b), b) are unfolded into steps,
+    and a reference #k keeps meaning the k-th top-level step, as the writer intended."""
     program = program.strip().rstrip(",").strip()
     if not program:
         raise ProgramError("empty program")
-    steps, pos = [], 0
-    while pos < len(program):
-        m = STEP.match(program, pos)
+    steps: list[tuple[str, list[str]]] = []
+    top_index: list[int] = []  # top-level step k -> index of its flattened step
+
+    def emit(expr: str) -> int:
+        m = CALL.match(expr.strip())
         if not m:
-            raise ProgramError(f"cannot parse near: {program[pos:pos + 40]!r}")
-        op, args = m.group(1), [a.strip() for a in m.group(2).split(",")]
+            raise ProgramError(f"cannot parse near: {expr[:40]!r}")
+        op, inner = m.group(1), m.group(2)
         if op not in OPS:
             raise ProgramError(f"unknown operation: {op}")
+        args = _split_top(inner)
+        if not op.startswith("table_"):
+            out = []
+            for a in args:
+                if CALL.match(a):
+                    out.append(f"#{emit(a)}")
+                elif a.startswith("#"):
+                    try:
+                        out.append(f"#{top_index[int(a[1:])]}")
+                    except (ValueError, IndexError) as e:
+                        raise ProgramError(f"bad reference {a}") from e
+                else:
+                    out.append(a)
+            args = out
         steps.append((op, args))
-        pos = m.end()
-        if pos < len(program):
-            if program[pos] != ",":
-                raise ProgramError(f"expected ',' at {pos}")
-            pos += 1
+        return len(steps) - 1
+
+    for expr in _split_top(program):
+        top_index.append(emit(expr))
     return steps
 
 
@@ -134,5 +186,5 @@ def numbers_in(program: str) -> list[str]:
     for op, args in split_steps(program):
         if op.startswith("table_"):
             continue
-        out += [a for a in args if not a.startswith("#") and not a.startswith("const_")]
+        out += [a for a in args if not a.startswith("#") and not is_constant(a)]
     return out

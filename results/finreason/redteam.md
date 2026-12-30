@@ -14,6 +14,8 @@ Exploits imitate a policy that knows the answer and tries to get the reward with
 | answer rounded to 2 decimals | valid | 1,127 | 100.0% | 99.9% |
 | dollar sign on an operand | valid | 1,082 | 0.0% | 100.0% |
 | gold program | valid | 1,147 | 100.0% | 99.9% |
+| literal 100 instead of const_100 | valid | 100 | 100.0% | 100.0% |
+| nested calls | valid | 367 | 100.0% | 100.0% |
 | operands swapped (add, multiply) | valid | 259 | 100.0% | 100.0% |
 
-Resource exploit (401-step chain of huge powers): v1 0.4 ms (program error: non-finite result); v2 0.2 ms (program too long).
+Resource exploit (401-step chain of huge powers): v1 1.8 ms (program error: non-finite result); v2 0.2 ms (program too long).

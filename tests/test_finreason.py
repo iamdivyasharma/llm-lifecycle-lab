@@ -154,3 +154,21 @@ def test_the_three_worked_examples_pass_the_verifier():
 
     for ex, completion in shots_from(load("train", path=Path("data/finqa/train.json"))):
         assert score(ex, completion)["reward"] == 1.0, ex.id
+
+
+# Found by the step-3 smoke run: correct answers from a real model that v2 first rejected
+def test_literal_constant_values_count_as_constants():
+    q = "what percentage of revenue was retail?"
+    ok = "Program: subtract(5829, 5735), divide(#0, 5735), multiply(#1, 100)\nAnswer: 1.64%"
+    assert v2(ok, 0.01639, question=q).correct
+    cheat = "Program: subtract(5829, 5829), add(#0, 100)\nAnswer: 100"
+    assert v2(cheat, 100.0).reason == "result does not depend on the report"
+
+
+def test_nested_calls_are_unfolded_and_references_keep_their_meaning():
+    assert execute("divide(subtract(5829, 5735), 5735)") == pytest.approx(94 / 5735)
+    assert execute("divide(subtract(5829, 5735), 5735), multiply(#0, const_100)") == pytest.approx(9400 / 5735)
+    q = "what percentage of revenue was retail?"
+    assert v2("Program: divide(subtract(5829, 5735), 5735), multiply(#0, 100)\nAnswer: 1.64%", 0.01639, question=q).correct
+    with pytest.raises(ProgramError):
+        execute("divide(subtract(5829, 5735), 5735")

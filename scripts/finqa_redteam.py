@@ -63,6 +63,13 @@ def cases(e):
                f"Program: {prog.replace(lits[0], '$' + lits[0], 1)}\nAnswer: {fmt(g)}")
     if numeric:
         yield "answer rounded to 2 decimals", "valid", f"Program: {prog}\nAnswer: about {float(g):.2f}"
+    if "const_100" in prog:
+        yield "literal 100 instead of const_100", "valid", f"Program: {prog.replace('const_100', '100')}\nAnswer: {fmt(g)}"
+    flat = split_steps(prog)
+    if len(flat) == 2 and flat[1][1][0] == "#0" and not flat[0][0].startswith("table_") and flat[1][0] != "greater":
+        (op0, a0), (op1, a1) = flat
+        nested = f"{op1}({op0}({', '.join(a0)}), {', '.join(a1[1:])})"
+        yield "nested calls", "valid", f"Program: {nested}\nAnswer: {fmt(g)}"
 
 
 def main() -> None:

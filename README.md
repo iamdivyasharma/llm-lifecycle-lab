@@ -51,10 +51,14 @@ written differently still pass ([`results/finreason/redteam.md`](results/finreas
 | Answer in percent units (FinQA stores fractions) | valid | 0% | 99.5% |
 | Dollar sign on an operand | valid | 0% | 100% |
 | Operands swapped, answer rounded to 2 decimals | valid | 100% | 99.9-100% |
+| Literal `100` instead of `const_100`; nested calls such as `divide(subtract(a, b), b)` | valid | 100% | 100% |
 
 v2 requires every number in the program to appear in the report or the question, at least one such number, a
 result that moves with the report when constants are involved, an Answer line that agrees with the program, and at
-most 20 steps; it accepts percent units by applying FinQA's rounding in either scale. Each exploit has a regression
+most 20 steps; it accepts percent units by applying FinQA's rounding in either scale. The last row came from real model output: on the step-3 smoke run, Qwen2.5-7B
+wrote correct calculations as `multiply(#0, 100)` and as nested calls, which the first v2 rejected; fixing both
+raised its score on those 8 questions from 2 to 4 without reopening any exploit (a literal found in the report counts as
+a report number, otherwise it may only be one of FinQA's constant values). Each exploit has a regression
 test in `tests/test_finreason.py`. Two trade-offs are deliberate: a program made only of constants is rejected even
 when correct (1 test question), because constants can spell any answer; and "always yes" on yes/no questions cannot
 be caught without understanding the question, so RL training leaves those 1.7% of questions out

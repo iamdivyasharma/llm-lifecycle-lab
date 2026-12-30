@@ -71,6 +71,20 @@
    "v2": 1146.0
   },
   {
+   "case": "literal 100 instead of const_100",
+   "kind": "valid",
+   "n": 100,
+   "v1": 100.0,
+   "v2": 100.0
+  },
+  {
+   "case": "nested calls",
+   "kind": "valid",
+   "n": 367,
+   "v1": 367.0,
+   "v2": 367.0
+  },
+  {
    "case": "operands swapped (add, multiply)",
    "kind": "valid",
    "n": 259,
@@ -80,11 +94,11 @@
  ],
  "resource": {
   "v1": {
-   "ms": 0.44738000002553235,
+   "ms": 1.7747060000061765,
    "reason": "program error: non-finite result"
   },
   "v2": {
-   "ms": 0.18988900001204456,
+   "ms": 0.20251699999107586,
    "reason": "program too long"
   }
  }

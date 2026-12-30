@@ -28,7 +28,7 @@ import math
 import re
 from dataclasses import dataclass
 
-from finreason.program import ProgramError, execute, split_steps, str_to_num
+from finreason.program import ProgramError, execute, is_constant, split_steps, str_to_num
 
 PROGRAM = re.compile(r"^\s*program\s*:\s*(.+?)\s*$", re.I | re.M)
 ANSWER = re.compile(r"^\s*answer\s*:\s*(.+?)\s*$", re.I | re.M)
@@ -83,7 +83,12 @@ def _operand(a: str) -> float | None:
     return str_to_num(a.replace("$", "").strip())
 
 
+def _in_report(v: float, ctx_nums: list[float]) -> bool:
+    return any(_close(v, c) for c in ctx_nums)
+
+
 def grounding(program: str, ctx_nums: list[float]) -> tuple[bool, str]:
+    """A literal found in the report or question is a report number; otherwise it may only be a FinQA constant."""
     used_report = False
     for op, args in split_steps(program):
         if op.startswith("table_"):
@@ -95,16 +100,27 @@ def grounding(program: str, ctx_nums: list[float]) -> tuple[bool, str]:
             v = _operand(a)
             if v is None:
                 return False, f"not a number: {a}"
-            if not any(_close(v, c) for c in ctx_nums):
+            if _in_report(v, ctx_nums):
+                used_report = True
+            elif not is_constant(a):
                 return False, f"number not in the report: {a}"
-            used_report = True
     return (True, "") if used_report else (False, "uses no number from the report")
 
 
-def depends_on_report(program: str, table) -> bool:
-    """Re-run with each report number nudged by a different factor; the result must move."""
+def depends_on_report(program: str, table, ctx_nums: list[float] | None = None) -> bool:
+    """A program that uses constants must give a result that moves when its report numbers are nudged."""
+    ctx_nums = ctx_nums or []
     steps = split_steps(program)
-    if "const_" not in program:
+
+    def report_literal(a: str) -> bool:
+        if a.startswith("#") or a.startswith("const_"):
+            return False
+        v = _operand(a)
+        return v is not None and (_in_report(v, ctx_nums) or not is_constant(a))
+
+    uses_constants = any(not a.startswith("#") and not report_literal(a)
+                         for op, args in steps if not op.startswith("table_") for a in args)
+    if not uses_constants:
         return True  # built only from report numbers: grounded by construction (and equal report values may cancel)
     if any(op.startswith("table_") for op, _ in steps) or any(op == "greater" for op, _ in steps):
         return True  # table results and yes/no answers cannot be nudged this way; grounding covers them
@@ -113,15 +129,16 @@ def depends_on_report(program: str, table) -> bool:
     for op, args in steps:
         new = []
         for a in args:
-            if a.startswith("#") or a.startswith("const_"):
-                new.append(a)
-            else:
+            if report_literal(a):
                 v = _operand(a)
                 f = factor.setdefault(v, 1 + 0.0137 * (len(factor) + 1))
                 new.append(repr(v * f))
+            else:
+                new.append(a)
         out.append(f"{op}({', '.join(new)})")
     try:
-        base, moved = execute(program, table), execute(", ".join(out), table)
+        flat = ", ".join(f"{op}({', '.join(args)})" for op, args in steps)
+        base, moved = execute(flat, table), execute(", ".join(out), table)
     except ProgramError:
         return True
     return not _close(float(base), float(moved), rel=1e-9)
@@ -162,10 +179,11 @@ def verify(completion: str, gold, table=None, *, version: str = "v2", context: s
     if version == "v1":
         ok = same(value, gold)
         return Verdict(float(ok), ok, formatted, True, value, "correct" if ok else "wrong value")
-    ok_ground, why = grounding(prog, context_numbers(context + "\n" + question))
+    ctx_nums = context_numbers(context + "\n" + question)
+    ok_ground, why = grounding(prog, ctx_nums)
     if not ok_ground:
         return Verdict(0.0, False, formatted, True, value, why)
-    if not depends_on_report(prog, table):
+    if not depends_on_report(prog, table, ctx_nums):
         return Verdict(0.0, False, formatted, True, value, "result does not depend on the report")
     if not matches(value, gold, question):
         return Verdict(0.0, False, formatted, True, value, "wrong value")
