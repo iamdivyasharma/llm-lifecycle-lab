@@ -1,0 +1,36 @@
+{
+ "summary": [
+  {
+   "split": "train",
+   "n": 6251,
+   "match": 6249,
+   "mismatch": 2
+  },
+  {
+   "split": "dev",
+   "n": 883,
+   "match": 883
+  },
+  {
+   "split": "test",
+   "n": 1147,
+   "match": 1147
+  }
+ ],
+ "problems": [
+  {
+   "split": "train",
+   "id": "DISH/2014/page_64.pdf-1",
+   "program": "table_average(fourth quarter, none)",
+   "gold": 51.8,
+   "executed": 68.685
+  },
+  {
+   "split": "train",
+   "id": "DISH/2014/page_64.pdf-2",
+   "program": "table_max(first quarter, none)",
+   "gold": 38.02,
+   "executed": 62.42
+  }
+ ]
+}
