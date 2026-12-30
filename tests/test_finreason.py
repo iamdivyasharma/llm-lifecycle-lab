@@ -128,3 +128,29 @@ def test_gold_programs_reproduce_gold_answers_on_test():
     exs = load("test", path=DATA)
     assert len(exs) == 1147
     assert all(same(execute(e.program, e.table_lists), e.answer) for e in exs)
+
+
+def test_eval_prompts_scoring_and_pass_at_k():
+    from finreason.evaluate import SHOTS, chat_messages, pass_at_k, score, summarize, text_prompt
+
+    shot_ex = Example("BKNG/2018/page_34.pdf-2", "growth?", ("index 122.81 in 2015 and 133.19 in 2016 .",), (), (), "x", 0.08452)
+    shots = [(shot_ex, "Growth.\nProgram: subtract(133.19, 122.81), divide(#0, 122.81)\nAnswer: 8.45%")]
+    target = Example("t", "what is the change?", (CTX,), (), (), "subtract(5829, 5735)", 94.0)
+    msgs = chat_messages(target, shots)
+    assert [m["role"] for m in msgs] == ["system", "user", "assistant", "user"] and "Question: what is the change?" in msgs[-1]["content"]
+    assert text_prompt(target, shots).endswith("### Answer\n") and len(SHOTS) == 3
+    assert score(shot_ex, shots[0][1])["reward"] == 1.0  # the worked example itself passes the hardened verifier
+    assert pass_at_k(8, 0, 8) == 0 and pass_at_k(8, 1, 8) == 1 and abs(pass_at_k(8, 2, 1) - 0.25) < 1e-12
+    good, bad = score(target, "Program: subtract(5829, 5735)\nAnswer: 94"), score(target, "no idea")
+    recs = [{"yes_no": False, "scores": [good] * 4 + [bad] * 4}, {"yes_no": False, "scores": [bad] * 8}]
+    s = summarize(recs)
+    assert s["accuracy"] == 0.5 and s["informative_share"] == 0.5 and s["pass@8"] == 0.5
+
+
+@pytest.mark.skipif(not DATA.exists(), reason="FinQA not downloaded")
+def test_the_three_worked_examples_pass_the_verifier():
+    from finreason.evaluate import score, shots_from
+    from finreason.finqa import load
+
+    for ex, completion in shots_from(load("train", path=Path("data/finqa/train.json"))):
+        assert score(ex, completion)["reward"] == 1.0, ex.id
