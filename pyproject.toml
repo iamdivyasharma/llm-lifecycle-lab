@@ -3,7 +3,7 @@ name = "llm-lifecycle-lab"
 version = "0.1.0"
 description = "The LLM lifecycle end to end on free GPUs: data curation, tokenizer, pre-training with a scaling study, continued pre-training, SFT, DPO, GRPO, evaluation, quantization and serving."
 requires-python = ">=3.10"
-dependencies = ["numpy>=1.26", "datasketch>=1.6", "tokenizers>=0.19"]
+dependencies = ["numpy>=1.26", "datasketch>=1.6", "tokenizers>=0.19,<1.0"]
 
 [project.optional-dependencies]
 gpu = ["torch", "transformers>=4.45", "peft>=0.12", "datasets>=2.20", "accelerate", "vllm"]
