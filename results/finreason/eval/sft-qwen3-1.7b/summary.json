@@ -1,0 +1,36 @@
+{
+ "questions": 1147,
+ "samples_per_question": 1,
+ "accuracy": 0.5597210113339146,
+ "accuracy_numeric": 0.5536823425022183,
+ "accuracy_plain_finqa_rule": 0.6800348735832606,
+ "accuracy_executed_answer": 0.6896251089799477,
+ "program_line_rate": 1.0,
+ "reasons": {
+  "correct": 642,
+  "wrong value": 350,
+  "Answer line disagrees with the program": 149,
+  "program error: row 'furniture fixtures and equipment' has non-numeric cells": 1,
+  "program error: not a number: '252.0 + 65.7 + 16.1'": 1,
+  "number not in the report: 938.55": 1,
+  "program error: not a number: '342.9 + 78.5'": 1,
+  "number not in the report: 11000000": 1,
+  "number not in the report: 2.572": 1
+ },
+ "config": {
+  "model": "Qwen3-1.7B + our LoRA SFT",
+  "split": "test",
+  "limit": 0,
+  "n": 1,
+  "temperature": 0.0,
+  "max_tokens": 512,
+  "base": false,
+  "shots": 0
+ },
+ "model": "Qwen3-1.7B + our LoRA SFT",
+ "split": "test",
+ "temperature": 0.0,
+ "wall_s": 15.203069013999993,
+ "output_tokens": 33982,
+ "output_tokens_per_s": 2235.206586821853
+}

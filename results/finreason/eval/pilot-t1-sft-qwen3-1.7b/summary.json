@@ -1,0 +1,38 @@
+{
+ "questions": 300,
+ "samples_per_question": 8,
+ "accuracy": 0.4866666666666667,
+ "accuracy_numeric": 0.4865771812080537,
+ "accuracy_plain_finqa_rule": 0.61,
+ "accuracy_executed_answer": 0.6066666666666667,
+ "program_line_rate": 1.0,
+ "reasons": {
+  "correct": 146,
+  "wrong value": 113,
+  "Answer line disagrees with the program": 36,
+  "program error: bad reference #3": 1,
+  "number not in the report: 73": 1,
+  "program error: no table row named '503215'": 1,
+  "number not in the report: 3.195": 1,
+  "program error: not a number: 'const_17%'": 1
+ },
+ "pass@8": 0.7114093959731543,
+ "mean_sample_accuracy": 0.47651006711409394,
+ "informative_share": 0.4463087248322148,
+ "config": {
+  "model": "Qwen3-1.7B + our LoRA SFT",
+  "split": "dev",
+  "limit": 300,
+  "n": 8,
+  "temperature": 1.0,
+  "max_tokens": 512,
+  "base": false,
+  "shots": 0
+ },
+ "model": "Qwen3-1.7B + our LoRA SFT",
+ "split": "dev",
+ "temperature": 1.0,
+ "wall_s": 14.289690230999895,
+ "output_tokens": 72478,
+ "output_tokens_per_s": 5072.0483669245
+}
