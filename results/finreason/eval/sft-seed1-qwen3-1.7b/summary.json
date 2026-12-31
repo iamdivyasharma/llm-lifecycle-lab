@@ -1,0 +1,37 @@
+{
+ "questions": 1147,
+ "samples_per_question": 1,
+ "accuracy": 0.5684394071490846,
+ "accuracy_numeric": 0.5616681455190772,
+ "accuracy_plain_finqa_rule": 0.6774193548387096,
+ "accuracy_executed_answer": 0.6878814298169137,
+ "program_line_rate": 1.0,
+ "reasons": {
+  "correct": 652,
+  "wrong value": 351,
+  "Answer line disagrees with the program": 137,
+  "number not in the report: 65": 1,
+  "program error: not a number: '1708928 + 3629455'": 1,
+  "program error: not a number: '342.9 + 78.5'": 1,
+  "program error: no table row named '32.9%'": 1,
+  "program error: not a number: '75*const_1000'": 1,
+  "number not in the report: 11000000": 1,
+  "number not in the report: 2.572": 1
+ },
+ "config": {
+  "model": "/content/model_sft_seed1",
+  "split": "test",
+  "limit": 0,
+  "n": 1,
+  "temperature": 0.0,
+  "max_tokens": 512,
+  "base": false,
+  "shots": 0
+ },
+ "model": "Qwen3-1.7B + SFT seed 1",
+ "split": "test",
+ "temperature": 0.0,
+ "wall_s": 91.468362824,
+ "output_tokens": 33885,
+ "output_tokens_per_s": 370.45595825520843
+}

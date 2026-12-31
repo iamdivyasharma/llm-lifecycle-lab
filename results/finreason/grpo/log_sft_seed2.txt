@@ -1,0 +1,33 @@
+
+===== Thu Dec 31 13:13:58 2026 python scripts/finqa_sft.py --model Qwen/Qwen3-1.7B --seed 2 --cache /content/drive/MyDrive/finreason_grpo/data --out /content/drive/MyDrive/finreason_grpo/sft_seed2 --merged-out /content/model_sft_seed2
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 6471.21it/s]
+/usr/local/lib/python3.13/dist-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+6145 examples (106 too long), 909 batches, 455 optimizer steps, bf16
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+{"step": 1, "loss": 3.6380865573883057, "lr": 3.0768864051528854e-05, "tokens_per_s": 1476.104802141609}
+{"step": 20, "loss": 0.4508601725101471, "lr": 0.00019904804439875633, "tokens_per_s": 1596.1475945302075}
+{"step": 40, "loss": 0.2919461131095886, "lr": 0.00019621030198436006, "tokens_per_s": 1602.4127533448716}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+{"step": 60, "loss": 0.13944773375988007, "lr": 0.00019154080085253666, "tokens_per_s": 1606.2279466111968}
+{"step": 80, "loss": 0.40929895639419556, "lr": 0.00018512844415843514, "tokens_per_s": 1607.7425819101759}
+{"step": 100, "loss": 0.28610479831695557, "lr": 0.00017709531747949796, "tokens_per_s": 1611.5000392987445}
+{"step": 120, "loss": 0.27016201615333557, "lr": 0.00016759436441447545, "tokens_per_s": 1610.3427782653112}
+{"step": 140, "loss": 0.17248883843421936, "lr": 0.0001568064746731156, "tokens_per_s": 1610.3673447736417}
+{"step": 160, "loss": 0.45661890506744385, "lr": 0.00014493704009671613, "tokens_per_s": 1607.2307532092857}
+{"step": 180, "loss": 0.24688346683979034, "lr": 0.00013221204417984908, "tokens_per_s": 1609.2606888740918}
+{"step": 200, "loss": 0.18879179656505585, "lr": 0.00011887375954529168, "tokens_per_s": 1609.153380608244}
+{"step": 220, "loss": 0.25809812545776367, "lr": 0.00010517613528842094, "tokens_per_s": 1611.0010329256822}
+{"step": 240, "loss": 0.1464676707983017, "lr": 9.137996201193808e-05, "tokens_per_s": 1611.4945469169913}
+{"step": 260, "loss": 0.31763768196105957, "lr": 7.774790660436858e-05, "tokens_per_s": 1612.380914505326}
+{"step": 280, "loss": 0.2876780033111572, "lr": 6.453951129574646e-05, "tokens_per_s": 1612.60312906383}
+{"step": 300, "loss": 0.20119710266590118, "lr": 5.200625220402139e-05, "tokens_per_s": 1613.7647265471678}
+{"step": 320, "loss": 0.4374369978904724, "lr": 4.038675145307747e-05, "tokens_per_s": 1613.665968759855}
+{"step": 340, "loss": 0.24139735102653503, "lr": 2.9902234019385057e-05, "tokens_per_s": 1612.888817932954}
+{"step": 360, "loss": 0.2770008444786072, "lr": 2.0752315804890953e-05, "tokens_per_s": 1612.2949440434572}
+{"step": 380, "loss": 0.1470944583415985, "lr": 1.311120312749935e-05, "tokens_per_s": 1612.1915881619577}
+{"step": 400, "loss": 0.21526776254177094, "lr": 7.124375987469767e-06, "tokens_per_s": 1611.8614835808046}
+{"step": 420, "loss": 0.2933928072452545, "lr": 2.905818257394799e-06, "tokens_per_s": 1611.564061014011}
+{"step": 440, "loss": 0.17567963898181915, "lr": 5.358475304807264e-07, "tokens_per_s": 1611.5456694158208}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:09<00:00,  9.66s/it]Writing model shards: 100%|██████████| 1/1 [00:09<00:00,  9.66s/it]
+merged model saved to /content/model_sft_seed2

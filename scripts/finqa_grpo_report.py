@@ -114,6 +114,8 @@ def main() -> None:
                      f"**{100 * statistics.mean(ex):.1f} +- {100 * statistics.stdev(ex):.1f}** |")
     if a.timings and a.timings.exists():
         t = json.loads(a.timings.read_text())
+        if "grpo" in t:  # a disconnect can kill a session before its time is written; the run's own log has the total
+            t["grpo"] = max(t["grpo"], meta["minutes"] * 60 + sum(d.get("seconds", 0) for d in meta.get("dev_curve", [])))
         total = sum(t.values())
         L += ["", "## Wall-clock time", "", "| Phase | Minutes |", "| --- | --- |"]
         L += [f"| {k} | {v / 60:.1f} |" for k, v in t.items()] + [f"| **total** | **{total / 60:.1f}** |"]

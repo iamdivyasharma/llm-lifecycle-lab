@@ -1,0 +1,65 @@
+{
+ "model": "/content/drive/MyDrive/finreason_sft/model_sft",
+ "steps_done": 84,
+ "settings": {
+  "model": "/content/drive/MyDrive/finreason_sft/model_sft",
+  "out": "/content/drive/MyDrive/finreason_grpo/grpo",
+  "merged_out": "/content/drive/MyDrive/finreason_grpo/model_grpo",
+  "cache": "/content/drive/MyDrive/finreason_grpo/data",
+  "steps": "150",
+  "prompts": "32",
+  "group": "8",
+  "temperature": "1.0",
+  "max_tokens": "256",
+  "max_model_len": "3072",
+  "lr": "2e-05",
+  "rank": "16",
+  "beta": "0.0",
+  "kl_every": "10",
+  "eval_every": "25",
+  "dev": "300",
+  "batch_tokens": "16384",
+  "gpu_mem": "0.35",
+  "max_minutes": "120.0",
+  "limit": "0",
+  "seed": "0",
+  "sampler": "vllm"
+ },
+ "training_questions": 6105,
+ "gpu": "NVIDIA L4",
+ "precision": "bf16",
+ "minutes": 120.82106487268334,
+ "best": {
+  "dev_accuracy": 0.6066666666666667,
+  "dev_accuracy_executed": 0.7166666666666667,
+  "step": 75,
+  "seconds": 33.91525826199995
+ },
+ "dev_curve": [
+  {
+   "dev_accuracy": 0.5733333333333334,
+   "dev_accuracy_executed": 0.6966666666666667,
+   "step": 0,
+   "seconds": 29.13743953400001
+  },
+  {
+   "dev_accuracy": 0.58,
+   "dev_accuracy_executed": 0.6966666666666667,
+   "step": 25,
+   "seconds": 33.95515673299997
+  },
+  {
+   "dev_accuracy": 0.6,
+   "dev_accuracy_executed": 0.71,
+   "step": 50,
+   "seconds": 33.94943232100013
+  },
+  {
+   "dev_accuracy": 0.6066666666666667,
+   "dev_accuracy_executed": 0.7166666666666667,
+   "step": 75,
+   "seconds": 33.91525826199995
+  }
+ ],
+ "peak_training_gpu_gb": 8.839830016
+}

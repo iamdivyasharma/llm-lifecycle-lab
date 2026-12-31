@@ -1,0 +1,33 @@
+{
+ "questions": 300,
+ "samples_per_question": 8,
+ "accuracy": 0.5766666666666667,
+ "accuracy_numeric": 0.5738255033557047,
+ "accuracy_plain_finqa_rule": 0.69,
+ "accuracy_executed_answer": 0.7066666666666667,
+ "program_line_rate": 1.0,
+ "reasons": {
+  "correct": 173,
+  "wrong value": 88,
+  "Answer line disagrees with the program": 39
+ },
+ "pass@8": 0.7080536912751678,
+ "mean_sample_accuracy": 0.5889261744966443,
+ "informative_share": 0.2080536912751678,
+ "config": {
+  "model": "Qwen3-1.7B + SFT + GRPO",
+  "split": "dev",
+  "limit": 300,
+  "n": 8,
+  "temperature": 1.0,
+  "max_tokens": 512,
+  "base": false,
+  "shots": 0
+ },
+ "model": "Qwen3-1.7B + SFT + GRPO",
+ "split": "dev",
+ "temperature": 1.0,
+ "wall_s": 56.43368058099986,
+ "output_tokens": 71791,
+ "output_tokens_per_s": 1272.1303884646973
+}
