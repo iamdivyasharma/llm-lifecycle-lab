@@ -50,12 +50,13 @@ def main() -> None:
     p.add_argument("--max-len", type=int, default=2048)
     p.add_argument("--batch-tokens", type=int, default=8192)
     p.add_argument("--accum", type=int, default=2)
+    p.add_argument("--seed", type=int, default=0, help="LoRA init and batch order")
     p.add_argument("--ckpt-every", type=int, default=50, help="optimizer steps between resumable checkpoints in OUT/ckpt")
     a = p.parse_args()
     from peft import LoraConfig, get_peft_model
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
-    torch.manual_seed(0)
+    torch.manual_seed(a.seed)
     dev = "cuda" if torch.cuda.is_available() else "cpu"
     bf16 = dev == "cuda" and torch.cuda.is_bf16_supported() and "T4" not in torch.cuda.get_device_name()
     tok = AutoTokenizer.from_pretrained(a.model)
@@ -68,7 +69,7 @@ def main() -> None:
     train = load("train", a.cache)
     train = train[: a.limit] if a.limit else train
     items = [r for r in (encode(tok, e, a.max_len) for e in train) if r]
-    bs = batches(items, a.batch_tokens)
+    bs = batches(items, a.batch_tokens, seed=a.seed)
     steps = math.ceil(len(bs) * a.epochs / a.accum)
     opt = torch.optim.AdamW([q for q in model.parameters() if q.requires_grad], lr=a.lr, weight_decay=0.0)
     warm = max(1, int(0.03 * steps))
@@ -150,7 +151,7 @@ def main() -> None:
                 (ck / "state.tmp").replace(ck / "state.pt")
     a.out.mkdir(parents=True, exist_ok=True)
     model.save_pretrained(a.out / "adapter")
-    meta = {"model": a.model, "examples": len(items), "steps": step, "epochs": a.epochs, "lr": a.lr, "rank": a.rank,
+    meta = {"model": a.model, "seed": a.seed, "examples": len(items), "steps": step, "epochs": a.epochs, "lr": a.lr, "rank": a.rank,
             "precision": "bf16" if bf16 else "fp32+fp16 autocast", "nonfinite_batches": bad, "oom_splits": splits,
             "minutes": (time.perf_counter() - t0) / 60, "log": log}
     if dev == "cuda":

@@ -200,3 +200,47 @@ def test_sft_targets_mask_the_prompt_and_batch_by_length():
     items = [{"input_ids": [0] * n, "labels": [0] * n} for n in (10, 11, 50, 52, 100)]
     bs = batches(items, max_tokens=110)
     assert sorted(len(b) for b in bs) == [1, 2, 2] and all(len(b) * max(len(r["input_ids"]) for r in b) <= 110 for b in bs)
+
+
+def test_grpo_reward_levels_and_group_advantages():
+    from finreason.grpo import EXECUTED_ONLY, FULL, group_advantages, reward
+
+    ex = Example("x", "what is the change?", (CTX,), (), (), "subtract(5829, 5735)", 94.0)
+    assert reward(ex, "Program: subtract(5829, 5735)\nAnswer: 94")[0] == FULL
+    assert reward(ex, "Program: subtract(5829, 5735)\nAnswer: 90")[0] == EXECUTED_ONLY  # right program, bad arithmetic
+    assert reward(ex, "Program: subtract(5829, 5000)\nAnswer: 829")[0] == 0.0
+    adv = group_advantages([1.0, 0.0, 0.0, 1.0, 0.5, 0.5, 0.5, 0.5], group=4)
+    assert adv[:4] == [0.5, -0.5, -0.5, 0.5] and adv[4:] == [0.0] * 4  # a uniform group carries no signal
+
+
+def test_grpo_step_raises_good_and_lowers_bad_completions():
+    import pytest
+
+    torch = pytest.importorskip("torch")
+    transformers = pytest.importorskip("transformers")
+    from finreason.grpo import pg_loss, token_logprobs, training_items
+    from finreason.sft import collate
+
+    torch.manual_seed(0)
+    cfg = transformers.Qwen3Config(vocab_size=50, hidden_size=32, intermediate_size=64, num_hidden_layers=2,
+                                   num_attention_heads=4, num_key_value_heads=2, head_dim=8)
+    model = transformers.Qwen3ForCausalLM(cfg)
+    prompt = [[1, 2, 3, 4]] * 2
+    comps = [[5, 6, 7], [8, 9, 10]]
+    items = training_items(prompt, comps, [1.0, -1.0])
+    ids, labels, mask = collate(items, 0)
+    adv = torch.tensor([1.0, -1.0])
+
+    def seq_logp():
+        with torch.no_grad():
+            lp, rows = token_logprobs(model, ids, mask, labels)
+        return [float(lp[rows == i].sum()) for i in range(2)]
+
+    before = seq_logp()
+    opt = torch.optim.SGD(model.parameters(), lr=0.5)
+    lp, rows = token_logprobs(model, ids, mask, labels)
+    loss, _ = pg_loss(lp, rows, adv)
+    (loss / len(lp)).backward()
+    opt.step()
+    after = seq_logp()
+    assert after[0] > before[0] and after[1] < before[1]
