@@ -144,9 +144,13 @@ def depends_on_report(program: str, table, ctx_nums: list[float] | None = None) 
     return not _close(float(base), float(moved), rel=1e-9)
 
 
+YES_NO = {"yes": ("yes", "true"), "no": ("no", "false")}
+
+
 def answer_agrees(answer_line: str, value, question: str) -> bool:
     if isinstance(value, str):
-        return value.lower() in answer_line.lower()
+        words = re.findall(r"[a-z]+", answer_line.lower())
+        return any(w in words for w in YES_NO.get(value.lower(), (value.lower(),)))
     nums = [str_to_num(m) for m in NUMBER.findall(answer_line.replace("$", ""))]
     nums = [n for n in nums if n is not None]
     if "%" in answer_line:

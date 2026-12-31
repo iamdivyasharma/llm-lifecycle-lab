@@ -172,3 +172,9 @@ def test_nested_calls_are_unfolded_and_references_keep_their_meaning():
     assert v2("Program: divide(subtract(5829, 5735), 5735), multiply(#0, 100)\nAnswer: 1.64%", 0.01639, question=q).correct
     with pytest.raises(ProgramError):
         execute("divide(subtract(5829, 5735), 5735")
+
+
+def test_true_false_count_as_yes_no():
+    ctx = "the index was 281.09 in 2019 and 286.22 in 2018 ."
+    r = verify("Program: greater(281.09, 286.22)\nAnswer: false", "no", None, version="v2", context=ctx, question="did it rise?")
+    assert r.correct

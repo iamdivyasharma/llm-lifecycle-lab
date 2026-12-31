@@ -1,0 +1,484 @@
+(MainProcess pid=1792) INFO 12-31 05:16:37 [startup.py:96] non-default args: {'dtype': 'float16', 'max_model_len': 6144, 'gpu_memory_utilization': 0.9, 'disable_log_stats': True, 'renderer_num_workers': 1, 'model': 'Qwen/Qwen2.5-1.5B-Instruct'}
+(MainProcess pid=1792) INFO 12-31 05:16:38 [model.py:800] Resolved architecture: Qwen2ForCausalLM
+(MainProcess pid=1792) WARNING 12-31 05:16:38 [model.py:2826] Casting torch.bfloat16 to torch.float16.
+(MainProcess pid=1792) INFO 12-31 05:16:38 [model.py:2479] Using max model len 6144
+(MainProcess pid=1792) INFO 12-31 05:16:39 [scheduler.py:422] Chunked prefill is enabled with max_num_batched_tokens=8192.
+(MainProcess pid=1792) INFO 12-31 05:16:39 [kernel.py:707] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['native'], rotary_embedding_query_only=['native'])
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files:  33%|███▎      | 3/9 [00:00<00:00, 25.23it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 36.71it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 34.98it/s]
+(MainProcess pid=1792) INFO 12-31 05:16:43 [numa_utils.py:576] Automatic NUMA binding unavailable on this host; starting unbound. Enable debug logging for the skip reason.
+(EngineCore pid=1830) INFO 12-31 05:16:43 [core.py:162] Initializing a V1 LLM engine (v0.36.0) with config: model='Qwen/Qwen2.5-1.5B-Instruct', speculative_config=None, tokenizer='Qwen/Qwen2.5-1.5B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=main, tokenizer_revision=main, trust_remote_code=False, dtype=torch.float16, max_seq_len=6144, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, compact_layers=False, max_bytes=None, object_key_prefix=None, object_store='mooncake', object_store_extra_config={}), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=Qwen/Qwen2.5-1.5B-Instruct, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::short_conv', 'vllm::zaya_cca', 'vllm::zaya_single_forward_attention', 'vllm::zaya_single_forward_attend', 'vllm::zaya_ar_decode_attention', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::qwen_gdn_attention_core_fused_norm_rocm', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::nemotron_shortcut_gdp', 'vllm::nemotron_shortcut_sdsa_indexer', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::step5_csa_attention', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'use_breakable_cudagraph': False, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'prefill_cudagraph_capture_token_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'max_prefill_cudagraph_capture_tokens': 512, 'decode_cudagraph_capture_request_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256], 'max_decode_cudagraph_capture_requests': 256, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_mla_dual_rms_norm': None, 'fuse_rope_kvcache': None, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['native'], rotary_embedding_query_only=['native']), enable_flashinfer_autotune=True, enable_flashinfer_mm_encoder_autotune=False, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, deepep_v2_do_expand=False, deepep_v2_do_cpu_sync=False, monokernel=False, amd_kernels=AmdKernelsConfig(enabled=True, serving_transient_gib=None, disabled_routes=[], indexer_max_ctx=0, prefill_warmup=True), moe_backend='auto', step5_attention_backend='native', sparse_indexer_topk_backend='auto', flashinfer_sparse_mla_kernel='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable', b12x_moe_uncompressed_scales=False)
+(EngineCore pid=1830) INFO 12-31 05:16:43 [parallel_state.py:2022] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_6288034c059d439e97610e97be2a1afc backend=nccl
+(EngineCore pid=1830) INFO 12-31 05:16:43 [parallel_state.py:2510] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(EngineCore pid=1830) INFO 12-31 05:16:44 [cuda.py:240] NVIDIA Confidential Computing not detected via NVML
+(EngineCore pid=1830) INFO 12-31 05:16:44 [model_runner.py:432] Loading model from scratch...
+(EngineCore pid=1830) INFO 12-31 05:16:44 [base.py:189] Using Transformers modeling backend.
+(EngineCore pid=1830) INFO 12-31 05:16:46 [base.py:799] Fused: q_proj + k_proj + v_proj (self_attn: Qwen2Attention) -> qkv_proj (QKVParallelLinear)
+(EngineCore pid=1830) INFO 12-31 05:16:46 [base.py:799] Found: self_attn (Qwen2Attention) -> attention interface
+(EngineCore pid=1830) INFO 12-31 05:16:46 [base.py:799] Fused: gate_proj + up_proj (mlp: Qwen2MLP) -> gate_up_proj (MergedColumnParallelLinear)
+(EngineCore pid=1830) INFO 12-31 05:16:46 [base.py:799] Fused: input_layernorm (Qwen2RMSNorm) -> RMSNorm (CustomOp)
+(EngineCore pid=1830) INFO 12-31 05:16:46 [base.py:799] Fused: post_attention_layernorm (Qwen2RMSNorm) -> RMSNorm (CustomOp)
+(EngineCore pid=1830) INFO 12-31 05:16:46 [base.py:799] Fused: norm (Qwen2RMSNorm) -> RMSNorm (CustomOp)
+(EngineCore pid=1830) WARNING 12-31 05:16:46 [fa_utils.py:209] FlashAttention 2 is not supported (FA2 is only supported on devices with compute capability >= 8); it will not be used.
+(EngineCore pid=1830) INFO 12-31 05:16:47 [base_loader.py:150] Initializing model took 2.121479 seconds
+(EngineCore pid=1830) INFO 12-31 05:17:07 [weight_utils.py:506] Time spent downloading weights for Qwen/Qwen2.5-1.5B-Instruct: 19.750814 seconds
+(EngineCore pid=1830) INFO 12-31 05:17:07 [weight_utils.py:1136] Filesystem type for checkpoints: OVERLAY. Checkpoint size: 2.88 GiB. Available RAM: 0.82 GiB.
+(EngineCore pid=1830) INFO 12-31 05:17:07 [weight_utils.py:1166] Auto-prefetch is disabled because the filesystem (OVERLAY) is not a recognized network FS (NFS/Lustre) and the checkpoint size (2.88 GiB) exceeds 90% of available RAM (0.82 GiB).
+Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+(EngineCore pid=1830) WARNING 12-31 05:17:07 [utils.py:344] Attempted to load weight model.embed_tokens.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:07 [utils.py:344] Attempted to load weight model.layers.0.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:07 [utils.py:344] Attempted to load weight model.layers.0.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:07 [utils.py:344] Attempted to load weight model.layers.0.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:07 [utils.py:344] Attempted to load weight model.layers.0.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:07 [utils.py:344] Attempted to load weight model.layers.1.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:07 [utils.py:344] Attempted to load weight model.layers.1.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:07 [utils.py:344] Attempted to load weight model.layers.1.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:07 [utils.py:344] Attempted to load weight model.layers.1.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:07 [utils.py:344] Attempted to load weight model.layers.10.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:07 [utils.py:344] Attempted to load weight model.layers.10.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:07 [utils.py:344] Attempted to load weight model.layers.10.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:07 [utils.py:344] Attempted to load weight model.layers.10.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:07 [utils.py:344] Attempted to load weight model.layers.11.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:07 [utils.py:344] Attempted to load weight model.layers.11.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:07 [utils.py:344] Attempted to load weight model.layers.11.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:07 [utils.py:344] Attempted to load weight model.layers.11.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:07 [utils.py:344] Attempted to load weight model.layers.12.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:07 [utils.py:344] Attempted to load weight model.layers.12.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:07 [utils.py:344] Attempted to load weight model.layers.12.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:07 [utils.py:344] Attempted to load weight model.layers.12.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:07 [utils.py:344] Attempted to load weight model.layers.13.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:07 [utils.py:344] Attempted to load weight model.layers.13.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:07 [utils.py:344] Attempted to load weight model.layers.13.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:07 [utils.py:344] Attempted to load weight model.layers.13.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:08 [utils.py:344] Attempted to load weight model.layers.14.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:08 [utils.py:344] Attempted to load weight model.layers.14.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:08 [utils.py:344] Attempted to load weight model.layers.14.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:08 [utils.py:344] Attempted to load weight model.layers.14.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:08 [utils.py:344] Attempted to load weight model.layers.15.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:08 [utils.py:344] Attempted to load weight model.layers.15.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:08 [utils.py:344] Attempted to load weight model.layers.15.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:08 [utils.py:344] Attempted to load weight model.layers.15.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:08 [utils.py:344] Attempted to load weight model.layers.16.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:08 [utils.py:344] Attempted to load weight model.layers.16.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:08 [utils.py:344] Attempted to load weight model.layers.16.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:08 [utils.py:344] Attempted to load weight model.layers.16.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:08 [utils.py:344] Attempted to load weight model.layers.17.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:08 [utils.py:344] Attempted to load weight model.layers.17.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:08 [utils.py:344] Attempted to load weight model.layers.17.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:08 [utils.py:344] Attempted to load weight model.layers.17.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:08 [utils.py:344] Attempted to load weight model.layers.18.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:08 [utils.py:344] Attempted to load weight model.layers.18.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:08 [utils.py:344] Attempted to load weight model.layers.18.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:08 [utils.py:344] Attempted to load weight model.layers.18.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:08 [utils.py:344] Attempted to load weight model.layers.19.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:08 [utils.py:344] Attempted to load weight model.layers.19.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:08 [utils.py:344] Attempted to load weight model.layers.19.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:08 [utils.py:344] Attempted to load weight model.layers.19.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:08 [utils.py:344] Attempted to load weight model.layers.2.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:08 [utils.py:344] Attempted to load weight model.layers.2.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:08 [utils.py:344] Attempted to load weight model.layers.2.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:08 [utils.py:344] Attempted to load weight model.layers.2.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:08 [utils.py:344] Attempted to load weight model.layers.20.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:08 [utils.py:344] Attempted to load weight model.layers.20.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:08 [utils.py:344] Attempted to load weight model.layers.20.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:08 [utils.py:344] Attempted to load weight model.layers.20.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:08 [utils.py:344] Attempted to load weight model.layers.21.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:08 [utils.py:344] Attempted to load weight model.layers.21.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:08 [utils.py:344] Attempted to load weight model.layers.21.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:08 [utils.py:344] Attempted to load weight model.layers.21.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:08 [utils.py:344] Attempted to load weight model.layers.22.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:08 [utils.py:344] Attempted to load weight model.layers.22.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:08 [utils.py:344] Attempted to load weight model.layers.22.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:08 [utils.py:344] Attempted to load weight model.layers.22.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:08 [utils.py:344] Attempted to load weight model.layers.23.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:08 [utils.py:344] Attempted to load weight model.layers.23.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:08 [utils.py:344] Attempted to load weight model.layers.23.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:08 [utils.py:344] Attempted to load weight model.layers.23.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:08 [utils.py:344] Attempted to load weight model.layers.24.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:08 [utils.py:344] Attempted to load weight model.layers.24.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:08 [utils.py:344] Attempted to load weight model.layers.24.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:08 [utils.py:344] Attempted to load weight model.layers.24.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:08 [utils.py:344] Attempted to load weight model.layers.25.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:08 [utils.py:344] Attempted to load weight model.layers.25.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:08 [utils.py:344] Attempted to load weight model.layers.25.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:08 [utils.py:344] Attempted to load weight model.layers.25.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:08 [utils.py:344] Attempted to load weight model.layers.26.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:08 [utils.py:344] Attempted to load weight model.layers.26.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:08 [utils.py:344] Attempted to load weight model.layers.26.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:08 [utils.py:344] Attempted to load weight model.layers.26.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:08 [utils.py:344] Attempted to load weight model.layers.27.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:08 [utils.py:344] Attempted to load weight model.layers.27.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:09 [utils.py:344] Attempted to load weight model.layers.27.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:09 [utils.py:344] Attempted to load weight model.layers.27.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:09 [utils.py:344] Attempted to load weight model.layers.3.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:09 [utils.py:344] Attempted to load weight model.layers.3.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:09 [utils.py:344] Attempted to load weight model.layers.3.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:09 [utils.py:344] Attempted to load weight model.layers.3.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:09 [utils.py:344] Attempted to load weight model.layers.4.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:09 [utils.py:344] Attempted to load weight model.layers.4.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:09 [utils.py:344] Attempted to load weight model.layers.4.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:09 [utils.py:344] Attempted to load weight model.layers.4.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:09 [utils.py:344] Attempted to load weight model.layers.5.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:09 [utils.py:344] Attempted to load weight model.layers.5.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:09 [utils.py:344] Attempted to load weight model.layers.5.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:09 [utils.py:344] Attempted to load weight model.layers.5.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:09 [utils.py:344] Attempted to load weight model.layers.6.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:09 [utils.py:344] Attempted to load weight model.layers.6.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:09 [utils.py:344] Attempted to load weight model.layers.6.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:09 [utils.py:344] Attempted to load weight model.layers.6.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:09 [utils.py:344] Attempted to load weight model.layers.7.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:09 [utils.py:344] Attempted to load weight model.layers.7.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:09 [utils.py:344] Attempted to load weight model.layers.7.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:09 [utils.py:344] Attempted to load weight model.layers.7.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:09 [utils.py:344] Attempted to load weight model.layers.8.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:09 [utils.py:344] Attempted to load weight model.layers.8.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:09 [utils.py:344] Attempted to load weight model.layers.8.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:09 [utils.py:344] Attempted to load weight model.layers.8.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:09 [utils.py:344] Attempted to load weight model.layers.9.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:09 [utils.py:344] Attempted to load weight model.layers.9.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:09 [utils.py:344] Attempted to load weight model.layers.9.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:09 [utils.py:344] Attempted to load weight model.layers.9.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=1830) WARNING 12-31 05:17:09 [utils.py:344] Attempted to load weight model.norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:02<00:00,  2.50s/it]
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:02<00:00,  2.50s/it]
+
+(EngineCore pid=1830) INFO 12-31 05:17:09 [default_loader.py:581] Loading weights took 2.52 seconds
+(EngineCore pid=1830) INFO 12-31 05:17:09 [utils.py:486] Backends selected for TransformersForCausalLM (Qwen/Qwen2.5-1.5B-Instruct):
+(EngineCore pid=1830) INFO 12-31 05:17:09 [utils.py:486]   layer     | count | backend                 | modules
+(EngineCore pid=1830) INFO 12-31 05:17:09 [utils.py:486]   attention |    28 | TRITON_ATTN             | model.layers.[0-27].self_attn.attn
+(EngineCore pid=1830) INFO 12-31 05:17:09 [utils.py:486]   linear    |   114 | unquantized [w=float16] | model.embed_tokens, model.layers.[0-27].self_attn.{o_proj,qkv_proj}, model.layers.[0-27].mlp.{down_proj,gate_up_proj}, lm_head
+(EngineCore pid=1830) INFO 12-31 05:17:09 [model_runner.py:472] Model loading took 2.97 GiB memory and 24.795390 seconds
+(EngineCore pid=1830) WARNING 12-31 05:17:09 [topk_topp_sampler.py:139] FlashInfer top-p/top-k sampling unavailable: unsupported compute capability 7.5; falling back. Set VLLM_USE_FLASHINFER_SAMPLER=0 to silence.
+(EngineCore pid=1830) INFO 12-31 05:17:09 [torch_utils.py:302] Reducing Torch threads from 2 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(EngineCore pid=1830) INFO 12-31 05:17:09 [utils.py:496] Using LBNHC KV cache layout.
+(EngineCore pid=1830) INFO 12-31 05:17:09 [monitor.py:48] [backbone] Starting torch.compile
+(EngineCore pid=1830) INFO 12-31 05:17:22 [backends.py:1065] [backbone] Using cache directory: /root/.cache/vllm/torch_compile_cache/46e873a5ec/rank_0_0/backbone for vLLM's torch.compile
+(EngineCore pid=1830) INFO 12-31 05:17:22 [backends.py:1122] [backbone] Dynamo bytecode transform time: 12.34 s
+[rank0]:W1231 05:17:27.902000 1830 torch/_inductor/utils.py:1806] [0/0] Not enough SMs to use max_autotune_gemm mode
+(EngineCore pid=1830) INFO 12-31 05:17:30 [backends.py:378] [backbone] Compiling a graph for compile range (1, 8192) takes 8.33 s
+(EngineCore pid=1830) INFO 12-31 05:17:31 [monitor.py:72] [backbone] torch.compile and initial profiling/warmup run together took 21.76 s in total
+(EngineCore pid=1830) INFO 12-31 05:17:35 [gpu_worker.py:905] Available KV cache memory: 8.53 GiB
+(EngineCore pid=1830) INFO 12-31 05:17:35 [kernel_warmup.py:298] JIT kernel warmup starting.
+(EngineCore pid=1830) INFO 12-31 05:17:35 [kernel_warmup.py:308] JIT kernel warmup finished in 0.00s.
+Capturing CUDA graphs (PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]Capturing CUDA graphs (PIECEWISE):   4%|▍         | 2/51 [00:00<00:04, 11.15it/s]Capturing CUDA graphs (PIECEWISE):   8%|▊         | 4/51 [00:00<00:04, 11.48it/s]Capturing CUDA graphs (PIECEWISE):  12%|█▏        | 6/51 [00:00<00:03, 11.68it/s]Capturing CUDA graphs (PIECEWISE):  16%|█▌        | 8/51 [00:00<00:03, 11.73it/s]Capturing CUDA graphs (PIECEWISE):  20%|█▉        | 10/51 [00:00<00:03, 11.98it/s]Capturing CUDA graphs (PIECEWISE):  24%|██▎       | 12/51 [00:01<00:03, 12.33it/s]Capturing CUDA graphs (PIECEWISE):  27%|██▋       | 14/51 [00:01<00:02, 12.37it/s]Capturing CUDA graphs (PIECEWISE):  31%|███▏      | 16/51 [00:01<00:02, 12.07it/s]Capturing CUDA graphs (PIECEWISE):  35%|███▌      | 18/51 [00:01<00:02, 12.42it/s]Capturing CUDA graphs (PIECEWISE):  39%|███▉      | 20/51 [00:01<00:02, 13.13it/s]Capturing CUDA graphs (PIECEWISE):  43%|████▎     | 22/51 [00:01<00:02, 13.73it/s]Capturing CUDA graphs (PIECEWISE):  47%|████▋     | 24/51 [00:01<00:01, 14.14it/s]Capturing CUDA graphs (PIECEWISE):  51%|█████     | 26/51 [00:02<00:01, 14.58it/s]Capturing CUDA graphs (PIECEWISE):  55%|█████▍    | 28/51 [00:02<00:01, 15.02it/s]Capturing CUDA graphs (PIECEWISE):  59%|█████▉    | 30/51 [00:02<00:01, 15.33it/s]Capturing CUDA graphs (PIECEWISE):  63%|██████▎   | 32/51 [00:02<00:01, 15.65it/s]Capturing CUDA graphs (PIECEWISE):  67%|██████▋   | 34/51 [00:02<00:01, 16.00it/s]Capturing CUDA graphs (PIECEWISE):  71%|███████   | 36/51 [00:02<00:00, 16.43it/s]Capturing CUDA graphs (PIECEWISE):  75%|███████▍  | 38/51 [00:02<00:00, 16.66it/s]Capturing CUDA graphs (PIECEWISE):  78%|███████▊  | 40/51 [00:02<00:00, 16.22it/s]Capturing CUDA graphs (PIECEWISE):  82%|████████▏ | 42/51 [00:03<00:01,  4.81it/s]Capturing CUDA graphs (PIECEWISE):  86%|████████▋ | 44/51 [00:04<00:01,  6.09it/s]Capturing CUDA graphs (PIECEWISE):  90%|█████████ | 46/51 [00:04<00:00,  7.47it/s]Capturing CUDA graphs (PIECEWISE):  94%|█████████▍| 48/51 [00:04<00:00,  8.90it/s]Capturing CUDA graphs (PIECEWISE):  98%|█████████▊| 50/51 [00:04<00:00, 10.30it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 51/51 [00:04<00:00, 11.30it/s]
+Capturing CUDA graphs (FULL):   0%|          | 0/35 [00:00<?, ?it/s]Capturing CUDA graphs (FULL):   6%|▌         | 2/35 [00:00<00:01, 16.51it/s]Capturing CUDA graphs (FULL):  11%|█▏        | 4/35 [00:00<00:01, 16.84it/s]Capturing CUDA graphs (FULL):  17%|█▋        | 6/35 [00:00<00:01, 17.34it/s]Capturing CUDA graphs (FULL):  23%|██▎       | 8/35 [00:00<00:01, 17.93it/s]Capturing CUDA graphs (FULL):  29%|██▊       | 10/35 [00:00<00:01, 18.46it/s]Capturing CUDA graphs (FULL):  34%|███▍      | 12/35 [00:00<00:01, 18.79it/s]Capturing CUDA graphs (FULL):  43%|████▎     | 15/35 [00:00<00:01, 19.36it/s]Capturing CUDA graphs (FULL):  51%|█████▏    | 18/35 [00:00<00:00, 19.96it/s]Capturing CUDA graphs (FULL):  60%|██████    | 21/35 [00:01<00:00, 20.70it/s]Capturing CUDA graphs (FULL):  69%|██████▊   | 24/35 [00:01<00:00, 21.23it/s]Capturing CUDA graphs (FULL):  77%|███████▋  | 27/35 [00:01<00:00, 20.85it/s]Capturing CUDA graphs (FULL):  86%|████████▌ | 30/35 [00:01<00:00, 20.57it/s]Capturing CUDA graphs (FULL):  94%|█████████▍| 33/35 [00:01<00:00, 20.83it/s]Capturing CUDA graphs (FULL): 100%|██████████| 35/35 [00:01<00:00, 19.96it/s]
+(EngineCore pid=1830) INFO 12-31 05:18:10 [model_runner.py:1295] Graph capturing finished in 7 secs, took 0.37 GiB
+(EngineCore pid=1830) INFO 12-31 05:18:10 [gpu_worker.py:1277] Free memory on device (14.39/14.56 GiB) on startup. Desired GPU memory utilization is (0.9, 13.11 GiB). Actual usage is 3.16 GiB for consumed memory (weights + non-torch), 1.41 GiB for peak activation, and 0.37 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=8612750029` (8.02 GiB) to fit into requested memory, or `--kv-cache-memory=9995081216` (9.31 GiB) to fully utilize gpu memory. Current kv cache memory in use is 8.53 GiB.
+(EngineCore pid=1830) INFO 12-31 05:18:11 [jit_monitor.py:87] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(EngineCore pid=1830) INFO 12-31 05:18:12 [extensible_kv_cache.py:734] Memory after warmup: 10.81 GiB free, 0.05 GiB committed to the KV cache, 1.41 GiB kept for transient activations (1.41 GiB allocated at peak, 0.68 GiB of torch reservation growth); 4768 KV cache blocks (8.15 GiB) fit within the requested 13.11 GiB. Torch may reserve up to 5.46 GiB.
+(EngineCore pid=1830) INFO 12-31 05:18:12 [kv_cache_utils.py:1200] GPU KV cache size: 305,152 tokens, Maximum concurrency for 6,144 tokens per request: 49.67x
+(EngineCore pid=1830) INFO 12-31 05:18:12 [extensible_kv_cache.py:577] Extended KV cache to 4768 blocks (8.15 GiB).
+(EngineCore pid=1830) INFO 12-31 05:18:12 [core.py:433] init engine (profile, create kv cache, warmup model) took 62.58 s (compilation: 21.76 s)
+(EngineCore pid=1830) INFO 12-31 05:18:12 [kernel.py:707] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['native'], rotary_embedding_query_only=['native'])
+(MainProcess pid=1792) INFO 12-31 05:18:12 [hf.py:772] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+Rendering conversations:   0%|          | 0/1147 [00:00<?, ?it/s]Rendering conversations:   1%|▏         | 16/1147 [00:00<00:07, 156.83it/s]Rendering conversations:   3%|▎         | 33/1147 [00:00<00:06, 160.33it/s]Rendering conversations:   4%|▍         | 50/1147 [00:00<00:06, 160.59it/s]Rendering conversations:   6%|▌         | 68/1147 [00:00<00:06, 166.61it/s]Rendering conversations:   7%|▋         | 86/1147 [00:00<00:06, 169.65it/s]Rendering conversations:   9%|▉         | 104/1147 [00:00<00:06, 171.97it/s]Rendering conversations:  11%|█         | 122/1147 [00:00<00:05, 171.04it/s]Rendering conversations:  12%|█▏        | 140/1147 [00:00<00:05, 172.03it/s]Rendering conversations:  14%|█▍        | 158/1147 [00:00<00:05, 171.55it/s]Rendering conversations:  15%|█▌        | 176/1147 [00:01<00:05, 172.84it/s]Rendering conversations:  17%|█▋        | 195/1147 [00:01<00:05, 174.47it/s]Rendering conversations:  19%|█▊        | 213/1147 [00:01<00:05, 163.36it/s]Rendering conversations:  20%|██        | 230/1147 [00:01<00:05, 162.53it/s](EngineCore pid=1830) WARNING 12-31 05:18:14 [jit_monitor.py:143] Triton kernel JIT compilation during inference: kernel_unified_attention. This causes a latency spike; consider extending warmup to cover this shape/config.
+Rendering conversations:  22%|██▏       | 247/1147 [00:01<00:05, 163.25it/s]Rendering conversations:  23%|██▎       | 264/1147 [00:01<00:05, 163.92it/s]Rendering conversations:  24%|██▍       | 281/1147 [00:01<00:05, 162.65it/s]Rendering conversations:  26%|██▌       | 299/1147 [00:01<00:05, 165.94it/s]Rendering conversations:  28%|██▊       | 316/1147 [00:01<00:05, 165.09it/s]Rendering conversations:  29%|██▉       | 335/1147 [00:02<00:04, 169.86it/s]Rendering conversations:  31%|███       | 353/1147 [00:02<00:04, 163.26it/s]Rendering conversations:  32%|███▏      | 372/1147 [00:02<00:04, 169.27it/s]Rendering conversations:  34%|███▍      | 390/1147 [00:02<00:04, 171.10it/s]Rendering conversations:  36%|███▌      | 408/1147 [00:02<00:04, 156.14it/s]Rendering conversations:  37%|███▋      | 424/1147 [00:02<00:04, 148.51it/s]Rendering conversations:  38%|███▊      | 440/1147 [00:02<00:05, 141.33it/s]Rendering conversations:  40%|███▉      | 455/1147 [00:02<00:05, 136.83it/s]Rendering conversations:  41%|████      | 469/1147 [00:02<00:05, 132.95it/s]Rendering conversations:  42%|████▏     | 487/1147 [00:03<00:04, 143.14it/s]Rendering conversations:  44%|████▍     | 504/1147 [00:03<00:04, 150.16it/s]Rendering conversations:  46%|████▌     | 523/1147 [00:03<00:03, 159.37it/s]Rendering conversations:  47%|████▋     | 541/1147 [00:03<00:03, 164.78it/s]Rendering conversations:  49%|████▊     | 558/1147 [00:03<00:03, 165.78it/s]Rendering conversations:  50%|█████     | 576/1147 [00:03<00:03, 168.86it/s]Rendering conversations:  52%|█████▏    | 594/1147 [00:03<00:03, 170.68it/s]Rendering conversations:  53%|█████▎    | 613/1147 [00:03<00:03, 175.75it/s]Rendering conversations:  55%|█████▌    | 631/1147 [00:03<00:02, 172.38it/s]Rendering conversations:  57%|█████▋    | 649/1147 [00:03<00:02, 174.50it/s]Rendering conversations:  58%|█████▊    | 667/1147 [00:04<00:02, 173.29it/s]Rendering conversations:  60%|█████▉    | 685/1147 [00:04<00:02, 170.69it/s]Rendering conversations:  61%|██████▏   | 703/1147 [00:04<00:02, 170.59it/s]Rendering conversations:  63%|██████▎   | 721/1147 [00:04<00:02, 172.12it/s]Rendering conversations:  64%|██████▍   | 739/1147 [00:04<00:02, 173.38it/s]Rendering conversations:  66%|██████▌   | 757/1147 [00:04<00:02, 175.30it/s]Rendering conversations:  68%|██████▊   | 775/1147 [00:04<00:02, 176.02it/s]Rendering conversations:  69%|██████▉   | 793/1147 [00:04<00:02, 172.37it/s]Rendering conversations:  71%|███████   | 811/1147 [00:04<00:01, 173.56it/s]Rendering conversations:  72%|███████▏  | 829/1147 [00:05<00:01, 174.14it/s]Rendering conversations:  74%|███████▍  | 849/1147 [00:05<00:01, 179.45it/s]Rendering conversations:  76%|███████▌  | 867/1147 [00:05<00:01, 177.12it/s]Rendering conversations:  77%|███████▋  | 885/1147 [00:05<00:01, 173.37it/s]Rendering conversations:  79%|███████▊  | 903/1147 [00:05<00:01, 173.58it/s]Rendering conversations:  80%|████████  | 921/1147 [00:05<00:01, 173.03it/s]Rendering conversations:  82%|████████▏ | 939/1147 [00:05<00:01, 169.74it/s]Rendering conversations:  83%|████████▎ | 957/1147 [00:05<00:01, 169.58it/s]Rendering conversations:  85%|████████▌ | 975/1147 [00:05<00:01, 170.77it/s]Rendering conversations:  87%|████████▋ | 993/1147 [00:05<00:00, 171.22it/s]Rendering conversations:  88%|████████▊ | 1011/1147 [00:06<00:00, 171.65it/s]Rendering conversations:  90%|████████▉ | 1030/1147 [00:06<00:00, 175.72it/s]Rendering conversations:  91%|█████████▏| 1048/1147 [00:06<00:00, 171.37it/s]Rendering conversations:  93%|█████████▎| 1066/1147 [00:06<00:00, 167.06it/s]Rendering conversations:  94%|█████████▍| 1083/1147 [00:06<00:00, 164.69it/s]Rendering conversations:  96%|█████████▌| 1100/1147 [00:06<00:00, 164.44it/s]Rendering conversations:  97%|█████████▋| 1117/1147 [00:06<00:00, 162.38it/s]Rendering conversations:  99%|█████████▉| 1134/1147 [00:06<00:00, 162.25it/s]Rendering conversations: 100%|██████████| 1147/1147 [00:06<00:00, 166.27it/s]
+Processed prompts:   0%|          | 0/1147 [00:00<?, ?it/s, est. speed input: 0.00 toks/s, output: 0.00 toks/s]Processed prompts:   0%|          | 1/1147 [01:29<28:28:08, 89.43s/it, est. speed input: 21.54 toks/s, output: 0.20 toks/s]Processed prompts:   0%|          | 2/1147 [01:34<12:45:04, 40.09s/it, est. speed input: 44.27 toks/s, output: 0.38 toks/s]Processed prompts:   0%|          | 3/1147 [01:50<9:09:53, 28.84s/it, est. speed input: 56.74 toks/s, output: 0.50 toks/s] Processed prompts:   1%|          | 6/1147 [01:55<3:27:44, 10.92s/it, est. speed input: 113.89 toks/s, output: 0.92 toks/s]Processed prompts:   1%|          | 8/1147 [02:00<2:26:25,  7.71s/it, est. speed input: 137.20 toks/s, output: 1.23 toks/s]Processed prompts:   1%|          | 9/1147 [02:06<2:18:02,  7.28s/it, est. speed input: 145.28 toks/s, output: 1.39 toks/s]Processed prompts:   1%|          | 13/1147 [02:07<1:02:28,  3.31s/it, est. speed input: 208.76 toks/s, output: 2.11 toks/s]Processed prompts:   1%|          | 14/1147 [02:08<57:25,  3.04s/it, est. speed input: 219.34 toks/s, output: 2.26 toks/s]  Processed prompts:   1%|▏         | 16/1147 [02:09<42:23,  2.25s/it, est. speed input: 251.09 toks/s, output: 2.62 toks/s]Processed prompts:   2%|▏         | 20/1147 [02:10<24:16,  1.29s/it, est. speed input: 300.08 toks/s, output: 3.34 toks/s]Processed prompts:   2%|▏         | 22/1147 [02:12<20:46,  1.11s/it, est. speed input: 321.52 toks/s, output: 3.70 toks/s]Processed prompts:   2%|▏         | 23/1147 [02:14<25:45,  1.37s/it, est. speed input: 327.50 toks/s, output: 3.85 toks/s]Processed prompts:   2%|▏         | 26/1147 [02:16<18:55,  1.01s/it, est. speed input: 373.03 toks/s, output: 4.32 toks/s]Processed prompts:   2%|▏         | 28/1147 [02:17<15:52,  1.17it/s, est. speed input: 401.91 toks/s, output: 4.58 toks/s]Processed prompts:   3%|▎         | 29/1147 [02:17<15:33,  1.20it/s, est. speed input: 413.79 toks/s, output: 4.75 toks/s]Processed prompts:   3%|▎         | 32/1147 [02:18<11:35,  1.60it/s, est. speed input: 456.67 toks/s, output: 5.30 toks/s]Processed prompts:   3%|▎         | 38/1147 [02:19<06:41,  2.76it/s, est. speed input: 540.32 toks/s, output: 6.34 toks/s]Processed prompts:   3%|▎         | 39/1147 [02:22<11:53,  1.55it/s, est. speed input: 546.99 toks/s, output: 6.39 toks/s]Processed prompts:   4%|▎         | 41/1147 [02:22<09:56,  1.85it/s, est. speed input: 574.33 toks/s, output: 6.79 toks/s]Processed prompts:   4%|▍         | 45/1147 [02:24<07:58,  2.30it/s, est. speed input: 621.59 toks/s, output: 7.59 toks/s]Processed prompts:   4%|▍         | 48/1147 [02:26<09:55,  1.84it/s, est. speed input: 650.67 toks/s, output: 8.07 toks/s]Processed prompts:   5%|▍         | 54/1147 [02:26<06:03,  3.01it/s, est. speed input: 729.87 toks/s, output: 9.39 toks/s]Processed prompts:   5%|▌         | 60/1147 [02:29<06:21,  2.85it/s, est. speed input: 800.43 toks/s, output: 10.51 toks/s]Processed prompts:   6%|▌         | 66/1147 [02:33<08:21,  2.15it/s, est. speed input: 851.36 toks/s, output: 11.41 toks/s]Processed prompts:   6%|▌         | 68/1147 [02:35<10:21,  1.74it/s, est. speed input: 859.71 toks/s, output: 11.75 toks/s]Processed prompts:   6%|▋         | 74/1147 [02:36<07:37,  2.35it/s, est. speed input: 928.29 toks/s, output: 12.90 toks/s]Processed prompts:   7%|▋         | 81/1147 [02:38<06:40,  2.66it/s, est. speed input: 1005.26 toks/s, output: 14.29 toks/s]Processed prompts:   7%|▋         | 86/1147 [02:41<07:02,  2.51it/s, est. speed input: 1047.89 toks/s, output: 15.13 toks/s]Processed prompts:   8%|▊         | 90/1147 [02:43<07:19,  2.40it/s, est. speed input: 1073.61 toks/s, output: 15.76 toks/s]Processed prompts:   8%|▊         | 96/1147 [02:45<07:03,  2.48it/s, est. speed input: 1127.20 toks/s, output: 16.86 toks/s]Processed prompts:   9%|▊         | 100/1147 [02:47<07:39,  2.28it/s, est. speed input: 1165.99 toks/s, output: 17.52 toks/s]Processed prompts:   9%|▉         | 105/1147 [02:48<06:47,  2.55it/s, est. speed input: 1215.48 toks/s, output: 18.52 toks/s]Processed prompts:  10%|▉         | 113/1147 [02:51<06:28,  2.66it/s, est. speed input: 1285.92 toks/s, output: 19.99 toks/s]Processed prompts:  10%|█         | 117/1147 [02:54<07:23,  2.32it/s, est. speed input: 1313.34 toks/s, output: 20.63 toks/s]Processed prompts:  11%|█         | 125/1147 [02:55<05:19,  3.20it/s, est. speed input: 1397.80 toks/s, output: 22.45 toks/s]Processed prompts:  11%|█▏        | 131/1147 [02:58<06:38,  2.55it/s, est. speed input: 1429.68 toks/s, output: 23.36 toks/s]Processed prompts:  12%|█▏        | 139/1147 [03:00<05:30,  3.05it/s, est. speed input: 1503.83 toks/s, output: 25.00 toks/s]Processed prompts:  13%|█▎        | 145/1147 [03:02<05:42,  2.92it/s, est. speed input: 1543.67 toks/s, output: 26.02 toks/s]Processed prompts:  13%|█▎        | 150/1147 [03:04<05:55,  2.81it/s, est. speed input: 1581.49 toks/s, output: 27.10 toks/s]Processed prompts:  14%|█▎        | 156/1147 [03:06<05:32,  2.98it/s, est. speed input: 1634.24 toks/s, output: 28.34 toks/s]Processed prompts:  14%|█▍        | 165/1147 [03:08<04:33,  3.60it/s, est. speed input: 1714.11 toks/s, output: 30.15 toks/s]Processed prompts:  15%|█▍        | 170/1147 [03:11<06:19,  2.57it/s, est. speed input: 1721.22 toks/s, output: 30.72 toks/s]Processed prompts:  15%|█▌        | 176/1147 [03:12<05:06,  3.16it/s, est. speed input: 1774.65 toks/s, output: 31.84 toks/s]Processed prompts:  15%|█▌        | 177/1147 [03:15<07:46,  2.08it/s, est. speed input: 1757.22 toks/s, output: 31.67 toks/s]Processed prompts:  16%|█▌        | 181/1147 [03:16<06:28,  2.48it/s, est. speed input: 1781.43 toks/s, output: 32.64 toks/s]Processed prompts:  17%|█▋        | 191/1147 [03:16<03:43,  4.28it/s, est. speed input: 1875.47 toks/s, output: 34.73 toks/s]Processed prompts:  17%|█▋        | 197/1147 [03:19<04:56,  3.20it/s, est. speed input: 1906.31 toks/s, output: 35.86 toks/s]Processed prompts:  18%|█▊        | 204/1147 [03:21<04:17,  3.66it/s, est. speed input: 1961.64 toks/s, output: 37.01 toks/s]Processed prompts:  18%|█▊        | 208/1147 [03:23<05:26,  2.87it/s, est. speed input: 1975.68 toks/s, output: 37.34 toks/s]Processed prompts:  19%|█▊        | 214/1147 [03:26<05:33,  2.80it/s, est. speed input: 2007.73 toks/s, output: 38.50 toks/s]Processed prompts:  19%|█▉        | 220/1147 [03:27<04:53,  3.16it/s, est. speed input: 2050.76 toks/s, output: 39.44 toks/s]Processed prompts:  20%|█▉        | 226/1147 [03:29<05:17,  2.90it/s, est. speed input: 2081.85 toks/s, output: 40.27 toks/s]Processed prompts:  20%|█▉        | 229/1147 [03:31<05:46,  2.65it/s, est. speed input: 2091.36 toks/s, output: 40.64 toks/s]Processed prompts:  20%|██        | 235/1147 [03:33<05:44,  2.64it/s, est. speed input: 2126.65 toks/s, output: 41.66 toks/s]Processed prompts:  21%|██        | 239/1147 [03:35<06:25,  2.36it/s, est. speed input: 2138.82 toks/s, output: 42.22 toks/s]Processed prompts:  21%|██        | 243/1147 [03:38<06:47,  2.22it/s, est. speed input: 2154.22 toks/s, output: 42.83 toks/s]Processed prompts:  22%|██▏       | 250/1147 [03:40<05:50,  2.56it/s, est. speed input: 2187.66 toks/s, output: 43.44 toks/s]Processed prompts:  22%|██▏       | 256/1147 [03:43<06:16,  2.37it/s, est. speed input: 2216.17 toks/s, output: 44.48 toks/s]Processed prompts:  23%|██▎       | 261/1147 [03:45<06:40,  2.21it/s, est. speed input: 2236.90 toks/s, output: 45.23 toks/s]Processed prompts:  23%|██▎       | 264/1147 [03:46<06:14,  2.36it/s, est. speed input: 2255.04 toks/s, output: 45.71 toks/s]Processed prompts:  23%|██▎       | 268/1147 [03:48<06:04,  2.41it/s, est. speed input: 2273.46 toks/s, output: 46.20 toks/s]Processed prompts:  24%|██▍       | 273/1147 [03:50<05:48,  2.51it/s, est. speed input: 2292.86 toks/s, output: 46.78 toks/s]Processed prompts:  24%|██▍       | 280/1147 [03:51<04:25,  3.26it/s, est. speed input: 2346.90 toks/s, output: 48.13 toks/s]Processed prompts:  25%|██▌       | 289/1147 [03:53<04:03,  3.53it/s, est. speed input: 2399.52 toks/s, output: 49.68 toks/s]Processed prompts:  26%|██▌       | 296/1147 [03:55<04:07,  3.44it/s, est. speed input: 2437.58 toks/s, output: 50.51 toks/s]Processed prompts:  26%|██▋       | 303/1147 [03:58<04:26,  3.17it/s, est. speed input: 2464.52 toks/s, output: 51.14 toks/s]Processed prompts:  27%|██▋       | 309/1147 [03:59<04:10,  3.35it/s, est. speed input: 2497.76 toks/s, output: 51.96 toks/s]Processed prompts:  28%|██▊       | 319/1147 [04:00<03:03,  4.52it/s, est. speed input: 2566.08 toks/s, output: 53.81 toks/s]Processed prompts:  28%|██▊       | 325/1147 [04:04<04:10,  3.28it/s, est. speed input: 2575.70 toks/s, output: 54.31 toks/s]Processed prompts:  29%|██▊       | 328/1147 [04:06<04:55,  2.77it/s, est. speed input: 2577.64 toks/s, output: 54.41 toks/s]Processed prompts:  29%|██▉       | 332/1147 [04:07<04:35,  2.96it/s, est. speed input: 2593.90 toks/s, output: 54.92 toks/s]Processed prompts:  29%|██▉       | 336/1147 [04:09<05:47,  2.33it/s, est. speed input: 2601.47 toks/s, output: 55.17 toks/s]Processed prompts:  30%|██▉       | 340/1147 [04:11<05:28,  2.46it/s, est. speed input: 2619.85 toks/s, output: 55.57 toks/s]Processed prompts:  30%|██▉       | 344/1147 [04:13<05:37,  2.38it/s, est. speed input: 2630.45 toks/s, output: 55.64 toks/s]Processed prompts:  30%|███       | 349/1147 [04:15<05:29,  2.42it/s, est. speed input: 2652.48 toks/s, output: 56.16 toks/s]Processed prompts:  31%|███       | 357/1147 [04:16<04:21,  3.02it/s, est. speed input: 2693.80 toks/s, output: 57.26 toks/s]Processed prompts:  32%|███▏      | 364/1147 [04:19<04:40,  2.79it/s, est. speed input: 2710.77 toks/s, output: 58.03 toks/s]Processed prompts:  32%|███▏      | 372/1147 [04:21<03:57,  3.27it/s, est. speed input: 2752.05 toks/s, output: 58.87 toks/s]Processed prompts:  33%|███▎      | 381/1147 [04:22<03:12,  3.98it/s, est. speed input: 2805.22 toks/s, output: 60.07 toks/s]Processed prompts:  34%|███▎      | 386/1147 [04:24<03:17,  3.86it/s, est. speed input: 2825.93 toks/s, output: 60.69 toks/s]Processed prompts:  34%|███▍      | 392/1147 [04:25<03:14,  3.88it/s, est. speed input: 2850.72 toks/s, output: 61.31 toks/s]Processed prompts:  35%|███▍      | 396/1147 [04:28<04:33,  2.74it/s, est. speed input: 2843.00 toks/s, output: 61.38 toks/s]Processed prompts:  35%|███▌      | 402/1147 [04:30<04:08,  3.00it/s, est. speed input: 2873.89 toks/s, output: 61.93 toks/s]Processed prompts:  35%|███▌      | 406/1147 [04:32<04:46,  2.59it/s, est. speed input: 2875.39 toks/s, output: 61.99 toks/s]Processed prompts:  36%|███▌      | 415/1147 [04:34<03:35,  3.40it/s, est. speed input: 2924.86 toks/s, output: 62.94 toks/s]Processed prompts:  36%|███▋      | 418/1147 [04:37<04:54,  2.48it/s, est. speed input: 2918.12 toks/s, output: 62.64 toks/s]Processed prompts:  37%|███▋      | 422/1147 [04:38<04:24,  2.74it/s, est. speed input: 2933.08 toks/s, output: 62.84 toks/s]Processed prompts:  37%|███▋      | 424/1147 [04:38<04:11,  2.88it/s, est. speed input: 2939.81 toks/s, output: 63.02 toks/s]Processed prompts:  37%|███▋      | 427/1147 [04:39<03:36,  3.32it/s, est. speed input: 2954.65 toks/s, output: 63.42 toks/s]Processed prompts:  37%|███▋      | 429/1147 [04:40<04:13,  2.83it/s, est. speed input: 2958.04 toks/s, output: 63.44 toks/s]Processed prompts:  38%|███▊      | 436/1147 [04:40<02:32,  4.67it/s, est. speed input: 3000.13 toks/s, output: 64.05 toks/s]Processed prompts:  39%|███▊      | 444/1147 [04:41<02:07,  5.51it/s, est. speed input: 3039.98 toks/s, output: 65.08 toks/s]Processed prompts:  39%|███▉      | 448/1147 [04:45<04:15,  2.73it/s, est. speed input: 3027.65 toks/s, output: 65.03 toks/s]Processed prompts:  39%|███▉      | 452/1147 [04:47<04:20,  2.67it/s, est. speed input: 3036.16 toks/s, output: 65.48 toks/s]Processed prompts:  40%|████      | 460/1147 [04:49<03:56,  2.90it/s, est. speed input: 3062.48 toks/s, output: 66.29 toks/s]Processed prompts:  41%|████      | 465/1147 [04:52<04:49,  2.36it/s, est. speed input: 3061.19 toks/s, output: 66.26 toks/s]Processed prompts:  41%|████      | 473/1147 [04:53<03:21,  3.35it/s, est. speed input: 3108.59 toks/s, output: 67.34 toks/s]Processed prompts:  42%|████▏     | 478/1147 [04:55<03:26,  3.24it/s, est. speed input: 3122.84 toks/s, output: 67.73 toks/s]Processed prompts:  42%|████▏     | 480/1147 [04:56<03:46,  2.95it/s, est. speed input: 3124.14 toks/s, output: 67.74 toks/s]Processed prompts:  42%|████▏     | 483/1147 [04:57<03:50,  2.88it/s, est. speed input: 3128.43 toks/s, output: 67.94 toks/s]Processed prompts:  43%|████▎     | 488/1147 [04:59<03:47,  2.90it/s, est. speed input: 3140.91 toks/s, output: 68.34 toks/s]Processed prompts:  43%|████▎     | 490/1147 [05:00<04:04,  2.68it/s, est. speed input: 3147.12 toks/s, output: 68.44 toks/s]Processed prompts:  43%|████▎     | 497/1147 [05:01<03:01,  3.59it/s, est. speed input: 3182.08 toks/s, output: 69.30 toks/s]Processed prompts:  44%|████▍     | 508/1147 [05:03<02:16,  4.67it/s, est. speed input: 3242.30 toks/s, output: 70.53 toks/s]Processed prompts:  45%|████▍     | 516/1147 [05:05<02:22,  4.43it/s, est. speed input: 3269.45 toks/s, output: 71.27 toks/s]Processed prompts:  45%|████▌     | 520/1147 [05:07<03:21,  3.11it/s, est. speed input: 3264.98 toks/s, output: 71.41 toks/s]Processed prompts:  46%|████▌     | 525/1147 [05:08<02:43,  3.80it/s, est. speed input: 3288.82 toks/s, output: 72.03 toks/s]Processed prompts:  46%|████▌     | 530/1147 [05:09<02:30,  4.11it/s, est. speed input: 3310.14 toks/s, output: 72.55 toks/s]Processed prompts:  46%|████▋     | 532/1147 [05:09<02:30,  4.09it/s, est. speed input: 3316.81 toks/s, output: 72.75 toks/s]Processed prompts:  47%|████▋     | 535/1147 [05:10<02:17,  4.44it/s, est. speed input: 3330.56 toks/s, output: 72.99 toks/s]Processed prompts:  47%|████▋     | 537/1147 [05:11<02:40,  3.80it/s, est. speed input: 3333.32 toks/s, output: 73.02 toks/s]Processed prompts:  47%|████▋     | 539/1147 [05:12<03:10,  3.19it/s, est. speed input: 3335.17 toks/s, output: 73.14 toks/s]Processed prompts:  47%|████▋     | 541/1147 [05:13<03:59,  2.53it/s, est. speed input: 3334.05 toks/s, output: 73.25 toks/s]Processed prompts:  48%|████▊     | 546/1147 [05:13<02:35,  3.87it/s, est. speed input: 3362.74 toks/s, output: 73.94 toks/s]Processed prompts:  48%|████▊     | 550/1147 [05:15<02:39,  3.74it/s, est. speed input: 3372.98 toks/s, output: 74.42 toks/s]Processed prompts:  49%|████▉     | 562/1147 [05:16<01:41,  5.77it/s, est. speed input: 3428.63 toks/s, output: 75.82 toks/s]Processed prompts:  50%|████▉     | 570/1147 [05:20<02:44,  3.50it/s, est. speed input: 3434.15 toks/s, output: 76.08 toks/s]Processed prompts:  50%|█████     | 577/1147 [05:23<03:09,  3.00it/s, est. speed input: 3441.17 toks/s, output: 76.46 toks/s]Processed prompts:  51%|█████     | 584/1147 [05:26<03:21,  2.79it/s, est. speed input: 3451.71 toks/s, output: 76.63 toks/s]Processed prompts:  52%|█████▏    | 594/1147 [05:28<02:50,  3.24it/s, est. speed input: 3481.36 toks/s, output: 77.51 toks/s]Processed prompts:  52%|█████▏    | 599/1147 [05:31<03:15,  2.81it/s, est. speed input: 3482.10 toks/s, output: 77.80 toks/s]Processed prompts:  53%|█████▎    | 605/1147 [05:32<02:54,  3.11it/s, est. speed input: 3501.97 toks/s, output: 78.46 toks/s]Processed prompts:  53%|█████▎    | 611/1147 [05:34<02:51,  3.13it/s, est. speed input: 3520.12 toks/s, output: 78.78 toks/s]Processed prompts:  53%|█████▎    | 613/1147 [05:37<04:05,  2.17it/s, est. speed input: 3501.00 toks/s, output: 78.42 toks/s]Processed prompts:  54%|█████▍    | 620/1147 [05:37<02:45,  3.18it/s, est. speed input: 3539.58 toks/s, output: 79.35 toks/s]Processed prompts:  54%|█████▍    | 623/1147 [05:41<03:59,  2.19it/s, est. speed input: 3523.09 toks/s, output: 78.92 toks/s]Processed prompts:  55%|█████▌    | 631/1147 [05:42<02:48,  3.06it/s, est. speed input: 3557.07 toks/s, output: 79.70 toks/s]Processed prompts:  55%|█████▌    | 634/1147 [05:44<03:18,  2.58it/s, est. speed input: 3552.40 toks/s, output: 79.67 toks/s]Processed prompts:  56%|█████▌    | 639/1147 [05:44<02:33,  3.32it/s, est. speed input: 3576.31 toks/s, output: 80.06 toks/s]Processed prompts:  56%|█████▌    | 640/1147 [05:46<03:28,  2.43it/s, est. speed input: 3565.00 toks/s, output: 79.94 toks/s]Processed prompts:  56%|█████▌    | 642/1147 [05:47<03:36,  2.34it/s, est. speed input: 3564.96 toks/s, output: 80.02 toks/s]Processed prompts:  56%|█████▋    | 646/1147 [05:47<02:39,  3.14it/s, est. speed input: 3583.72 toks/s, output: 80.48 toks/s]Processed prompts:  57%|█████▋    | 656/1147 [05:48<01:34,  5.17it/s, est. speed input: 3626.98 toks/s, output: 81.65 toks/s]Processed prompts:  57%|█████▋    | 659/1147 [05:51<02:32,  3.20it/s, est. speed input: 3618.73 toks/s, output: 81.73 toks/s]Processed prompts:  58%|█████▊    | 666/1147 [05:52<01:49,  4.39it/s, est. speed input: 3650.31 toks/s, output: 82.58 toks/s]Processed prompts:  58%|█████▊    | 670/1147 [05:54<02:27,  3.23it/s, est. speed input: 3648.32 toks/s, output: 82.51 toks/s]Processed prompts:  59%|█████▉    | 674/1147 [05:55<02:29,  3.16it/s, est. speed input: 3655.10 toks/s, output: 82.67 toks/s]Processed prompts:  59%|█████▉    | 679/1147 [05:56<02:12,  3.53it/s, est. speed input: 3670.02 toks/s, output: 83.16 toks/s]Processed prompts:  60%|█████▉    | 685/1147 [05:58<02:26,  3.16it/s, est. speed input: 3680.64 toks/s, output: 83.41 toks/s]Processed prompts:  60%|██████    | 689/1147 [06:00<02:37,  2.91it/s, est. speed input: 3688.11 toks/s, output: 83.53 toks/s]Processed prompts:  60%|██████    | 692/1147 [06:02<03:16,  2.32it/s, est. speed input: 3682.59 toks/s, output: 83.41 toks/s]Processed prompts:  61%|██████▏   | 703/1147 [06:04<02:07,  3.49it/s, est. speed input: 3720.08 toks/s, output: 84.41 toks/s]Processed prompts:  62%|██████▏   | 712/1147 [06:08<02:26,  2.98it/s, est. speed input: 3733.86 toks/s, output: 84.63 toks/s]Processed prompts:  63%|██████▎   | 718/1147 [06:12<03:03,  2.34it/s, est. speed input: 3721.05 toks/s, output: 84.50 toks/s]Processed prompts:  63%|██████▎   | 723/1147 [06:13<02:46,  2.54it/s, est. speed input: 3734.58 toks/s, output: 84.72 toks/s]Processed prompts:  63%|██████▎   | 728/1147 [06:16<02:51,  2.45it/s, est. speed input: 3737.65 toks/s, output: 84.72 toks/s]Processed prompts:  64%|██████▍   | 736/1147 [06:18<02:36,  2.63it/s, est. speed input: 3753.33 toks/s, output: 85.25 toks/s]Processed prompts:  65%|██████▍   | 742/1147 [06:20<02:20,  2.89it/s, est. speed input: 3769.36 toks/s, output: 85.71 toks/s]Processed prompts:  65%|██████▍   | 744/1147 [06:22<02:57,  2.27it/s, est. speed input: 3760.56 toks/s, output: 85.45 toks/s]Processed prompts:  65%|██████▌   | 751/1147 [06:23<02:00,  3.28it/s, est. speed input: 3789.59 toks/s, output: 86.24 toks/s]Processed prompts:  66%|██████▌   | 759/1147 [06:25<01:48,  3.59it/s, est. speed input: 3813.38 toks/s, output: 86.67 toks/s]Processed prompts:  67%|██████▋   | 765/1147 [06:27<01:52,  3.40it/s, est. speed input: 3823.30 toks/s, output: 86.94 toks/s]Processed prompts:  67%|██████▋   | 771/1147 [06:29<02:03,  3.05it/s, est. speed input: 3828.08 toks/s, output: 87.11 toks/s]Processed prompts:  68%|██████▊   | 778/1147 [06:30<01:40,  3.66it/s, est. speed input: 3849.40 toks/s, output: 87.58 toks/s]Processed prompts:  68%|██████▊   | 782/1147 [06:32<02:02,  2.98it/s, est. speed input: 3845.03 toks/s, output: 87.56 toks/s]Processed prompts:  69%|██████▊   | 787/1147 [06:34<01:55,  3.11it/s, est. speed input: 3855.91 toks/s, output: 87.71 toks/s]Processed prompts:  69%|██████▉   | 791/1147 [06:35<01:51,  3.20it/s, est. speed input: 3864.59 toks/s, output: 87.95 toks/s]Processed prompts:  70%|██████▉   | 799/1147 [06:37<01:41,  3.43it/s, est. speed input: 3887.62 toks/s, output: 88.57 toks/s]Processed prompts:  70%|███████   | 805/1147 [06:40<02:01,  2.80it/s, est. speed input: 3888.05 toks/s, output: 88.70 toks/s]Processed prompts:  71%|███████   | 811/1147 [06:42<01:52,  2.98it/s, est. speed input: 3897.90 toks/s, output: 88.93 toks/s]Processed prompts:  71%|███████   | 816/1147 [06:44<02:01,  2.73it/s, est. speed input: 3900.54 toks/s, output: 88.83 toks/s]Processed prompts:  71%|███████▏  | 820/1147 [06:46<02:13,  2.45it/s, est. speed input: 3895.91 toks/s, output: 88.83 toks/s]Processed prompts:  72%|███████▏  | 824/1147 [06:48<02:06,  2.56it/s, est. speed input: 3902.53 toks/s, output: 88.91 toks/s]Processed prompts:  72%|███████▏  | 828/1147 [06:49<01:55,  2.76it/s, est. speed input: 3911.67 toks/s, output: 89.06 toks/s]Processed prompts:  73%|███████▎  | 834/1147 [06:50<01:30,  3.47it/s, est. speed input: 3931.01 toks/s, output: 89.44 toks/s]Processed prompts:  73%|███████▎  | 839/1147 [06:51<01:24,  3.66it/s, est. speed input: 3939.73 toks/s, output: 89.68 toks/s]Processed prompts:  74%|███████▍  | 846/1147 [06:53<01:32,  3.26it/s, est. speed input: 3949.14 toks/s, output: 89.93 toks/s]Processed prompts:  74%|███████▍  | 849/1147 [06:54<01:32,  3.23it/s, est. speed input: 3954.75 toks/s, output: 90.11 toks/s]Processed prompts:  74%|███████▍  | 853/1147 [06:57<01:48,  2.72it/s, est. speed input: 3955.17 toks/s, output: 90.18 toks/s]Processed prompts:  75%|███████▍  | 856/1147 [06:59<02:24,  2.02it/s, est. speed input: 3942.56 toks/s, output: 89.81 toks/s]Processed prompts:  75%|███████▍  | 860/1147 [07:00<01:51,  2.57it/s, est. speed input: 3955.14 toks/s, output: 90.12 toks/s]Processed prompts:  75%|███████▌  | 863/1147 [07:01<01:38,  2.88it/s, est. speed input: 3962.34 toks/s, output: 90.32 toks/s]Processed prompts:  76%|███████▌  | 871/1147 [07:01<00:57,  4.76it/s, est. speed input: 3990.44 toks/s, output: 91.09 toks/s]Processed prompts:  77%|███████▋  | 878/1147 [07:03<01:02,  4.30it/s, est. speed input: 4002.74 toks/s, output: 91.37 toks/s]Processed prompts:  77%|███████▋  | 880/1147 [07:04<01:15,  3.52it/s, est. speed input: 3997.70 toks/s, output: 91.38 toks/s]Processed prompts:  77%|███████▋  | 885/1147 [07:05<00:57,  4.53it/s, est. speed input: 4015.96 toks/s, output: 91.88 toks/s]Processed prompts:  78%|███████▊  | 889/1147 [07:06<00:59,  4.32it/s, est. speed input: 4023.68 toks/s, output: 92.05 toks/s]Processed prompts:  78%|███████▊  | 893/1147 [07:06<00:52,  4.88it/s, est. speed input: 4036.64 toks/s, output: 92.31 toks/s]Processed prompts:  78%|███████▊  | 895/1147 [07:07<00:52,  4.80it/s, est. speed input: 4044.11 toks/s, output: 92.46 toks/s]Processed prompts:  79%|███████▉  | 904/1147 [07:07<00:29,  8.14it/s, est. speed input: 4078.93 toks/s, output: 93.27 toks/s]Processed prompts:  79%|███████▉  | 909/1147 [07:07<00:25,  9.19it/s, est. speed input: 4095.90 toks/s, output: 93.74 toks/s]Processed prompts:  79%|███████▉  | 911/1147 [07:08<00:28,  8.38it/s, est. speed input: 4101.39 toks/s, output: 93.92 toks/s]Processed prompts:  80%|███████▉  | 916/1147 [07:08<00:23,  9.66it/s, est. speed input: 4120.34 toks/s, output: 94.41 toks/s]Processed prompts:  80%|████████  | 922/1147 [07:08<00:19, 11.43it/s, est. speed input: 4145.48 toks/s, output: 95.14 toks/s]Processed prompts:  81%|████████  | 926/1147 [07:09<00:19, 11.41it/s, est. speed input: 4162.58 toks/s, output: 95.42 toks/s]Processed prompts:  81%|████████▏ | 934/1147 [07:09<00:14, 14.56it/s, est. speed input: 4192.51 toks/s, output: 96.26 toks/s]Processed prompts:  82%|████████▏ | 936/1147 [07:10<00:17, 12.24it/s, est. speed input: 4197.90 toks/s, output: 96.42 toks/s]Processed prompts:  82%|████████▏ | 940/1147 [07:10<00:16, 12.18it/s, est. speed input: 4211.51 toks/s, output: 96.68 toks/s]Processed prompts:  82%|████████▏ | 944/1147 [07:10<00:16, 12.21it/s, est. speed input: 4222.51 toks/s, output: 97.21 toks/s]Processed prompts:  83%|████████▎ | 949/1147 [07:10<00:15, 13.14it/s, est. speed input: 4243.66 toks/s, output: 97.65 toks/s]Processed prompts:  83%|████████▎ | 951/1147 [07:11<00:17, 11.22it/s, est. speed input: 4251.44 toks/s, output: 97.73 toks/s]Processed prompts:  83%|████████▎ | 955/1147 [07:11<00:16, 11.67it/s, est. speed input: 4265.15 toks/s, output: 98.07 toks/s]Processed prompts:  84%|████████▍ | 963/1147 [07:11<00:11, 15.80it/s, est. speed input: 4295.64 toks/s, output: 98.76 toks/s]Processed prompts:  85%|████████▍ | 970/1147 [07:12<00:09, 17.98it/s, est. speed input: 4324.15 toks/s, output: 99.48 toks/s]Processed prompts:  85%|████████▌ | 976/1147 [07:12<00:09, 18.79it/s, est. speed input: 4348.26 toks/s, output: 100.26 toks/s]Processed prompts:  86%|████████▌ | 984/1147 [07:12<00:07, 21.45it/s, est. speed input: 4380.54 toks/s, output: 101.06 toks/s]Processed prompts:  86%|████████▋ | 992/1147 [07:13<00:06, 23.70it/s, est. speed input: 4412.15 toks/s, output: 101.90 toks/s]Processed prompts:  87%|████████▋ | 999/1147 [07:13<00:06, 24.65it/s, est. speed input: 4442.17 toks/s, output: 102.60 toks/s]Processed prompts:  88%|████████▊ | 1011/1147 [07:13<00:04, 31.20it/s, est. speed input: 4498.57 toks/s, output: 103.77 toks/s]Processed prompts:  88%|████████▊ | 1015/1147 [07:13<00:04, 27.52it/s, est. speed input: 4514.76 toks/s, output: 104.27 toks/s]Processed prompts:  89%|████████▉ | 1018/1147 [07:14<00:05, 23.51it/s, est. speed input: 4527.16 toks/s, output: 104.48 toks/s]Processed prompts:  89%|████████▉ | 1023/1147 [07:14<00:05, 23.23it/s, est. speed input: 4547.59 toks/s, output: 104.90 toks/s]Processed prompts:  90%|████████▉ | 1031/1147 [07:14<00:04, 27.26it/s, est. speed input: 4580.42 toks/s, output: 105.70 toks/s]Processed prompts:  91%|█████████ | 1040/1147 [07:14<00:04, 25.57it/s, est. speed input: 4617.54 toks/s, output: 106.61 toks/s]Processed prompts:  91%|█████████▏| 1047/1147 [07:15<00:03, 28.24it/s, est. speed input: 4646.55 toks/s, output: 107.46 toks/s]Processed prompts:  92%|█████████▏| 1050/1147 [07:15<00:03, 25.60it/s, est. speed input: 4660.14 toks/s, output: 107.75 toks/s]Processed prompts:  92%|█████████▏| 1053/1147 [07:15<00:03, 23.58it/s, est. speed input: 4671.51 toks/s, output: 108.15 toks/s]Processed prompts:  92%|█████████▏| 1058/1147 [07:15<00:03, 25.00it/s, est. speed input: 4694.95 toks/s, output: 108.70 toks/s]Processed prompts:  93%|█████████▎| 1062/1147 [07:15<00:03, 24.99it/s, est. speed input: 4711.80 toks/s, output: 109.03 toks/s]Processed prompts:  93%|█████████▎| 1065/1147 [07:15<00:03, 23.47it/s, est. speed input: 4724.25 toks/s, output: 109.36 toks/s]Processed prompts:  93%|█████████▎| 1072/1147 [07:16<00:02, 29.47it/s, est. speed input: 4755.58 toks/s, output: 110.12 toks/s]Processed prompts:  94%|█████████▍| 1076/1147 [07:16<00:02, 29.19it/s, est. speed input: 4773.84 toks/s, output: 110.61 toks/s]Processed prompts:  94%|█████████▍| 1080/1147 [07:16<00:02, 29.27it/s, est. speed input: 4792.09 toks/s, output: 111.06 toks/s]Processed prompts:  95%|█████████▍| 1084/1147 [07:16<00:02, 29.78it/s, est. speed input: 4809.60 toks/s, output: 111.54 toks/s]Processed prompts:  95%|█████████▍| 1088/1147 [07:16<00:02, 25.04it/s, est. speed input: 4826.74 toks/s, output: 111.95 toks/s]Processed prompts:  95%|█████████▌| 1091/1147 [07:16<00:03, 18.14it/s, est. speed input: 4838.28 toks/s, output: 112.22 toks/s]Processed prompts:  95%|█████████▌| 1094/1147 [07:17<00:03, 17.18it/s, est. speed input: 4851.10 toks/s, output: 112.69 toks/s]Processed prompts:  96%|█████████▌| 1103/1147 [07:17<00:01, 25.78it/s, est. speed input: 4888.94 toks/s, output: 114.05 toks/s]Processed prompts:  97%|█████████▋| 1107/1147 [07:17<00:01, 25.13it/s, est. speed input: 4904.12 toks/s, output: 114.60 toks/s]Processed prompts:  97%|█████████▋| 1111/1147 [07:17<00:01, 25.13it/s, est. speed input: 4918.80 toks/s, output: 115.16 toks/s]Processed prompts:  97%|█████████▋| 1115/1147 [07:17<00:01, 25.58it/s, est. speed input: 4935.34 toks/s, output: 115.77 toks/s]Processed prompts:  97%|█████████▋| 1118/1147 [07:17<00:01, 24.59it/s, est. speed input: 4948.70 toks/s, output: 116.26 toks/s]Processed prompts:  98%|█████████▊| 1123/1147 [07:18<00:00, 28.49it/s, est. speed input: 4971.58 toks/s, output: 116.96 toks/s]Processed prompts:  98%|█████████▊| 1126/1147 [07:18<00:00, 28.06it/s, est. speed input: 4983.49 toks/s, output: 117.44 toks/s]Processed prompts:  98%|█████████▊| 1129/1147 [07:18<00:00, 28.03it/s, est. speed input: 4996.60 toks/s, output: 117.99 toks/s]Processed prompts:  99%|█████████▉| 1133/1147 [07:18<00:00, 24.11it/s, est. speed input: 5011.53 toks/s, output: 118.60 toks/s]Processed prompts:  99%|█████████▉| 1136/1147 [07:18<00:00, 16.06it/s, est. speed input: 5022.62 toks/s, output: 119.09 toks/s]Processed prompts:  99%|█████████▉| 1139/1147 [07:19<00:00, 12.79it/s, est. speed input: 5032.08 toks/s, output: 119.67 toks/s]Processed prompts:  99%|█████████▉| 1141/1147 [07:20<00:01,  4.91it/s, est. speed input: 5025.82 toks/s, output: 119.89 toks/s]Processed prompts: 100%|█████████▉| 1143/1147 [07:28<00:03,  1.01it/s, est. speed input: 4950.91 toks/s, output: 120.19 toks/s]Processed prompts: 100%|█████████▉| 1144/1147 [07:28<00:02,  1.08it/s, est. speed input: 4949.98 toks/s, output: 121.20 toks/s]Processed prompts: 100%|█████████▉| 1146/1147 [07:28<00:00,  1.40it/s, est. speed input: 4954.99 toks/s, output: 123.38 toks/s]Processed prompts: 100%|██████████| 1147/1147 [07:29<00:00,  1.52it/s, est. speed input: 4955.67 toks/s, output: 124.42 toks/s]Processed prompts: 100%|██████████| 1147/1147 [07:29<00:00,  1.52it/s, est. speed input: 4955.67 toks/s, output: 124.42 toks/s]Processed prompts: 100%|██████████| 1147/1147 [07:29<00:00,  2.55it/s, est. speed input: 4955.67 toks/s, output: 124.42 toks/s]
+{
+ "questions": 1147,
+ "samples_per_question": 1,
+ "accuracy": 0.09328683522231909,
+ "accuracy_numeric": 0.0940550133096717,
+ "accuracy_plain_finqa_rule": 0.13862249346120314,
+ "program_line_rate": 0.987794245858762,
+ "reasons": {
+  "wrong value": 309,
+  "program error: bad reference #0": 147,
+  "correct": 107,
+  "Answer line disagrees with the program": 58,
+  "program error: bad reference #3": 45,
+  "program error: bad reference #1": 45,
+  "program error: cannot parse near: 'divide(#0, #1) * 100'": 32,
+  "program error: add takes 2 arguments, got 3": 19,
+  "program error: unbalanced parentheses": 16,
+  "program error: cannot parse near: 'divide(#1, #2) * 100'": 15,
+  "no Program line": 14,
+  "program error: bad reference #2": 12,
+  "program error: cannot parse near: 'divide(#2, #1) * 100'": 10,
+  "program error: no table row named 'intrinsic value'": 6,
+  "program error: cannot parse near: 'divide(#3, #5) * 100'": 4,
+  "program error: cannot parse near: 'divide(#3, #2) * 100'": 4,
+  "program error: cannot parse near: 'divide(#0, 4612) * 100'": 3,
+  "number not in the report: 0": 3,
+  "program error: unknown operation: min": 3,
+  "program error: add takes 2 arguments, got 5": 3,
+  "program error: cannot parse near: 'divide(#0, 705.4) * 100'": 3,
+  "program error: add takes 2 arguments, got 4": 3,
+  "program error: unknown operation: max": 2,
+  "program error: unknown operation: exponent": 2,
+  "program error: row 'furniture fixtures and equipment' has non-numeric cells": 2,
+  "program error: no table row named 'total revenues from real estate assets'": 2,
+  "program error: row 'non-vested shares' has non-numeric cells": 2,
+  "program error: cannot parse near: 'divide(2327.2, 13981.9) * 100'": 2,
+  "program error: bad reference #3629455": 2,
+  "program error: cannot parse near: 'divide(#0, 148.8) * 100'": 2,
+  "program error: unknown operation: compare": 2,
+  "program error: not a number: 'trading liabilities 2013 derivative payables'": 2,
+  "program error: cannot parse near: 'divide(-14.9, 531.6) * 100'": 2,
+  "number not in the report: 1.05": 2,
+  "program error: cannot parse near: 'divide(#2007, #2365) * 100'": 2,
+  "program error: cannot parse near: 'divide(#0, 23556) * 100'": 2,
+  "program error: cannot parse near: 'divide(#0, 1676) * 100'": 2,
+  "program error: no table row named 'approximate size in square feet'": 2,
+  "program error: bad reference #4": 2,
+  "program error: multiply takes 2 arguments, got 1": 2,
+  "program too long": 2,
+  "program error: cannot parse near: 'divide(#0, 291) * 100'": 2,
+  "program error: cannot parse near: 'divide(301, 2575) * 100'": 1,
+  "program error: no table row named 'net changes in discounted future net cash flows'": 1,
+  "program error: cannot parse near: 'table_sum(destination, continents) / 7'": 1,
+  "program error: no table row named 'securities with a fair value of 9.7 billion and 10.2 billion'": 1,
+  "program error: cannot parse near: '(101.88 - 93.21) / 101.88 * 100'": 1,
+  "program error: bad reference #14700": 1,
+  "program error: cannot parse near: 'subtract(201808, 2017) / 2017 * 100'": 1,
+  "program error: cannot parse near: 'divide(#0, 55687) * 100'": 1,
+  "program error: no table row named 'unrecognized tax benefits'": 1,
+  "program error: cannot parse near: 'divide(#0, 254000) * 100'": 1,
+  "program error: cannot parse near: 'divide(#0, 219000) * 100'": 1,
+  "program error: no table row named 'number of performance share awards'": 1,
+  "program error: bad reference #19.3": 1,
+  "program error: no table row named 'exercise price'": 1,
+  "program error: no table row named '411636'": 1,
+  "program error: cannot parse near: 'divide(#0, 8.8) * 100'": 1,
+  "program error: bad reference #292": 1,
+  "program error: bad reference #2018": 1,
+  "program error: cannot parse near: 'table_sum(other long-term liabilities, n'": 1,
+  "program error: cannot parse near: 'divide(#34.3, #44.0) * 100'": 1,
+  "program error: cannot parse near: 'divide(#0, 45686) * 100'": 1,
+  "number not in the report: 4960000000": 1,
+  "program error: cannot parse near: 'table_sum(disca, december 312009, decemb'": 1,
+  "program error: subtract takes 2 arguments, got 1": 1,
+  "program error: no table row named 'net undeveloped acres expiring'": 1,
+  "program error: no table row named 'after-tax total'": 1,
+  "program error: no table row named 'capital leases'": 1,
+  "number not in the report: 151700000": 1,
+  "program error: cannot parse near: 'table_sum(disca, december 31 2008, decem'": 1,
+  "program error: bad reference #2008": 1,
+  "program error: not a number: '187 + 95 + 107 + 32 + 35 + 14'": 1,
+  "program error: cannot parse near: 'divide(955, 895) * 100'": 1,
+  "program error: cannot parse near: 'divide(#2014, #2015) * 100'": 1,
+  "program error: cannot parse near: '100000 * (1 + 127.94/100 + 138.29/100 + '": 1,
+  "program error: cannot parse near: 'divide(#0, $1178) * 100'": 1,
+  "program error: no table row named 'common stock'": 1,
+  "program error: cannot parse near: 'divide(#0, $29 million) * 100'": 1,
+  "program error: cannot parse near: '(44.11 - 39.03) / 39.03 * 100'": 1,
+  "program error: cannot parse near: 'divide(14684, 53584) * 100'": 1,
+  "program error: no table row named 'minimum capital requirement'": 1,
+  "program error: no table row named 'column a'": 1,
+  "program error: no table row named '380'": 1,
+  "program error: cannot parse near: '(426932 - 341003) / 341003 * 100'": 1,
+  "program error: cannot parse near: 'divide(#15900, #23000) * 100'": 1,
+  "program error: no table row named '1.0'": 1,
+  "program error: cannot parse near: 'table_sum(other current assets) / table_'": 1,
+  "program error: cannot parse near: 'divide(#0, 11664) * 100'": 1,
+  "program error: no table row named '2018'": 1,
+  "program error: no table row named 'before tax charge related to adopting fin no. 47'": 1,
+  "program error: no table row named 'pre-tax earnings'": 1,
+  "program error: cannot parse near: 'divide(#4935, #6324) * 100'": 1,
+  "program error: cannot parse near: 'divide(955, 4925) * 100'": 1,
+  "program error: no table row named '19.8'": 1,
+  "program error: cannot parse near: 'divide(126, 992) * 100'": 1,
+  "program error: no table row named 'amount ( in thousands)'": 1,
+  "program error: cannot parse near: 'divide(#0 - 5735, 5735) * 100'": 1,
+  "program error: cannot parse near: 'divide(#0, 2473) * 100'": 1,
+  "program error: no table row named 'berths'": 1,
+  "program error: cannot parse near: 'divide(24700, 101500) * 100'": 1,
+  "program error: cannot parse near: 'table_sum(increases related to current y'": 1,
+  "program error: cannot parse near: 'divide(#0, 127.1) * 100'": 1,
+  "program error: no table row named 'retiree medical and other'": 1,
+  "program error: cannot parse near: '(572.93 - 527.37) / 527.37 * 100'": 1,
+  "program error: cannot parse near: 'divide(#4, #5) * 100'": 1,
+  "program error: cannot parse near: 'divide(19, sum(26, 19, 22, 57, 9, 8, 7, '": 1,
+  "program error: no table row named '1224'": 1,
+  "program error: cannot parse near: 'divide(126, 988) * 100'": 1,
+  "program error: not a number: 'basel iii cet1'": 1,
+  "program error: no table row named 'capitalized to assets associated with compensation expense related to our long-term compensation plans'": 1,
+  "program error: cannot parse near: 'divide(2672, 22258) * 100'": 1,
+  "program error: cannot parse near: 'table_sum(employee severance, 2004) + ta'": 1,
+  "program error: cannot parse near: 'table_sum(location, europe) / table_sum('": 1,
+  "program error: not a number: '1.2 billion'": 1,
+  "number not in the report: 10069000": 1,
+  "program error: bad reference #200.79": 1,
+  "program error: cannot parse near: '77.0'": 1,
+  "program error: not a number: '2006 expense'": 1,
+  "program error: no table row named '1400000'": 1,
+  "program error: no table row named '47'": 1,
+  "program error: no table row named 'total assets'": 1,
+  "program error: cannot parse near: 'divide(#0, 5051) * 100'": 1,
+  "program error: cannot parse near: 'divide(subtract(#0, 216), 216) * 100'": 1,
+  "program error: no table row named 'average price paid per share'": 1,
+  "program error: cannot parse near: '100000 * (118.21/100.00) * (175.76/116.0'": 1,
+  "program error: cannot parse near: 'divide(#0, $83659) * 100'": 1,
+  "program error: cannot parse near: 'table_sum(current year business combinat'": 1,
+  "program error: cannot parse near: 'divide(45826, 182650) * 100'": 1,
+  "program error: no table row named 'other principal transactions revenues'": 1,
+  "program error: cannot parse near: 'divide(#0, 2239) * 100'": 1,
+  "program error: no table row named '0.6'": 1,
+  "program error: no table row named 'weighted averagegrant-datefair value'": 1,
+  "program error: no table row named 'net interest income'": 1,
+  "program error: not a number: 'income tax expense'": 1,
+  "program error: cannot parse near: 'table_sum(number of locations ( 1 ), sta'": 1,
+  "program error: no table row named '4091'": 1,
+  "number not in the report: 168550": 1,
+  "number not in the report: 2525000000": 1,
+  "program error: no table row named 'unrecognized compensation cost related to unvested restricted stock awards'": 1,
+  "program error: no table row named 'net income'": 1,
+  "program error: no table row named 'market making revenues'": 1,
+  "program error: cannot parse near: '40% * 7.75% + 42% * 3.00% + 18% * 8.25%'": 1,
+  "program error: no table row named 'in unpaid principal balance of our unresolved home equity indemnification and repurchase claims at december 31'": 1,
+  "program error: row 'land improvements' has non-numeric cells": 1,
+  "program error: cannot parse near: 'divide(13400, 101500) * 100'": 1,
+  "program error: cannot parse near: '800'": 1,
+  "number not in the report: 2018": 1,
+  "number not in the report: 1.01": 1,
+  "program error: no table row named 'reserve for losses'": 1,
+  "program error: cannot parse near: 'divide(#0, 24000) * 100'": 1,
+  "program error: no table row named 'amortization expense'": 1,
+  "program error: cannot parse near: 'divide(45410, 179633) * 100'": 1,
+  "program error: cannot parse near: 'divide(#0, 280) * 100'": 1,
+  "program error: cannot parse near: 'divide(#36, 145) * 100'": 1,
+  "program error: cannot parse near: 'table_sum(discb, december 312010, decemb'": 1,
+  "program error: bad reference #34": 1,
+  "program error: no table row named 'volume and support incentives'": 1,
+  "program error: cannot parse near: 'divide(4800, 17900) * 100'": 1,
+  "program error: bad reference #172.8": 1,
+  "program error: cannot parse near: 'divide(45410, 182650) * 100'": 1,
+  "program error: cannot parse near: 'divide(#0, 3772) * 100'": 1,
+  "program error: cannot parse near: 'table_average(goldman sachs group inc., '": 1,
+  "number not in the report: 4.2": 1,
+  "program error: cannot parse near: 'divide(#0, 563220) * 100'": 1,
+  "program error: not a number: 'deferral of revenue'": 1,
+  "program error: no table row named '2.3'": 1,
+  "program error: cannot parse near: 'table_sum(structured commercial loan veh'": 1,
+  "program error: cannot parse near: 'divide(#0, 3480) * 100'": 1,
+  "program error: bad reference #3515": 1,
+  "program error: row 'in millions' has non-numeric cells": 1,
+  "program error: cannot parse near: 'divide(#0, 426.6) * 100'": 1,
+  "program error: bad reference #15900": 1,
+  "program error: no table row named 'gross'": 1,
+  "program error: no table row named '385'": 1,
+  "program error: not a number: '39-40'": 1,
+  "program error: no table row named 'other long-term liabilities'": 1,
+  "program error: cannot parse near: 'divide(#3, #4) * 100'": 1,
+  "program error: no table row named 'repurchase shares of common stock'": 1,
+  "program error: bad reference #10": 1,
+  "program error: no table row named 'discounted ending cash flow balance'": 1,
+  "program error: cannot parse near: 'divide(#2, #3) * 100'": 1,
+  "program error: cannot parse near: 'table_sum(109.8 million, 912100) / 91210'": 1,
+  "program error: cannot parse near: 'table_average(united parcel service inc.'": 1,
+  "program error: bad reference #318.5": 1,
+  "program error: no table row named 'dividends paid to shareholders'": 1,
+  "program error: bad reference #8": 1,
+  "program error: cannot parse near: '258.6'": 1,
+  "program error: cannot parse near: 'select column(2)'": 1,
+  "program error: cannot parse near: 'divide(4, 158) * 100'": 1,
+  "program error: no table row named 'penalties'": 1,
+  "program error: cannot parse near: 'table_average(discb, december 31 2008) *'": 1,
+  "program error: cannot parse near: 'divide(1819, 22258) * 100'": 1,
+  "program error: bad reference #27": 1,
+  "program error: cannot parse near: 'table_sum(1392, 1294) / 100'": 1,
+  "program error: cannot parse near: 'divide(#0, 83659) * 100'": 1,
+  "program error: cannot parse near: 'divide(#0, 61600) * 100'": 1,
+  "program error: cannot parse near: 'divide(#4, #1178) * 100'": 1,
+  "program error: cannot parse near: 'divide(46984, 172095) * 100'": 1,
+  "program error: cannot parse near: 'divide(4960000000, 7135000000) * 100'": 1,
+  "program error: no table row named 'rental expense'": 1,
+  "program error: bad reference #11": 1,
+  "program error: cannot parse near: 'add(60.15, 41.30) / 2'": 1,
+  "program error: no table row named 'borrowing rate'": 1,
+  "program error: no table row named 'outstanding shares'": 1,
+  "program error: cannot parse near: 'table_sum(purchase prices, 2.2 million) '": 1,
+  "program error: row 'capital lease obligations [b]' has non-numeric cells": 1,
+  "program error: cannot parse near: 'divide(#0, 28114) * 100'": 1,
+  "program error: cannot parse near: 'table_sum(uncertain tax positions, 2016,'": 1,
+  "program error: no table row named 'guarantees and comfort letters'": 1,
+  "program error: cannot parse near: 'table_sum(main line, branch line) / tabl'": 1,
+  "program error: cannot parse near: 'divide(#0, 798018) * 100'": 1,
+  "number not in the report: 100000000": 1,
+  "number not in the report: 43900000": 1,
+  "program error: no table row named 'column(a)'": 1,
+  "program error: not a number: '(40.4 - 42.4) / 42.4'": 1,
+  "program error: cannot parse near: 'divide(#3465, #562) * 100'": 1,
+  "number not in the report: 1.13": 1,
+  "program error: cannot parse near: '(151 - 136) / 136 * 100'": 1,
+  "program error: cannot parse near: 'divide(#0, 2797.0) * 100'": 1,
+  "program error: cannot parse near: 'divide(#0, 335.9) * 100'": 1,
+  "program error: cannot parse near: 'table_sum(discontinued operations, total'": 1,
+  "program error: cannot parse near: 'divide(#0, 777443) * 100'": 1,
+  "program error: cannot parse near: 'divide(#0, 2912456) * 100'": 1,
+  "program error: cannot parse near: 'table_sum(settlements, none) / 3'": 1,
+  "program error: bad reference #1019953": 1,
+  "program error: no table row named 'total cost'": 1,
+  "program error: no table row named 'impairment charges included in sg&a expense'": 1,
+  "program error: bad reference #16200": 1,
+  "program error: no table row named 'fixed rate notes due february 2014 par value'": 1,
+  "number not in the report: 470000000": 1,
+  "program error: cannot parse near: 'divide(#0, 51596) * 100'": 1,
+  "program error: cannot parse near: '(masco / 100) * 100'": 1,
+  "program error: cannot parse near: 'divide(4250, 9241) * 100'": 1,
+  "number not in the report: 3118100": 1,
+  "program error: cannot parse near: 'divide(26053, 32070) * 100'": 1,
+  "program error: cannot parse near: '(2.6 - 0.4) / 0.4 * 100'": 1,
+  "program error: cannot parse near: 'divide(#0, 14773) * 100'": 1,
+  "program error: cannot parse near: 'divide(1900, 31300) * 100'": 1,
+  "program error: bad reference #370.32": 1,
+  "program error: cannot parse near: 'divide(#0, 95112) * 100'": 1,
+  "program error: no table row named 'non cash assets'": 1,
+  "program error: cannot parse near: 'table_sum(2015, 2016, 2017) / 2018'": 1,
+  "program error: cannot parse near: 'divide(#0, 5829) * 100'": 1,
+  "program error: cannot parse near: 'divide(#0, 153258) * 100'": 1,
+  "program error: not a number: '2005 impairment charges and net losses'": 1,
+  "program error: cannot parse near: 'divide(250, 2129) * 100'": 1,
+  "program error: cannot parse near: '13450'": 1,
+  "program error: no table row named 'average for theyear ended december 2016'": 1,
+  "program error: cannot parse near: 'divide(#0, 138930) * 100'": 1,
+  "program error: not a number: 'disca'": 1,
+  "program error: no table row named 'payments volume'": 1,
+  "program error: cannot parse near: 'table_sum(non-voting common stock, none)'": 1,
+  "program error: bad reference #2016actualassetallocation": 1,
+  "program error: no table row named 'fair value of the securities and certain overnight cash deposits'": 1,
+  "program error: no table row named '64'": 1,
+  "program error: cannot parse near: 'table_average(balance at end of fiscal y'": 1,
+  "program error: not a number: 'beginning balance as of december 1 2007'": 1,
+  "program error: no table row named 'weighted-average grantdate fairvalue per share'": 1,
+  "program error: no table row named '6'": 1,
+  "number not in the report: 58532000000": 1,
+  "program error: cannot parse near: 'divide(#0, 5873) * 100'": 1,
+  "program error: no table row named 'cash flow provided from operating activities'": 1,
+  "program error: cannot parse near: 'divide(26064, 32084) * 100'": 1,
+  "program error: cannot parse near: 'divide(#0, 2728290) * 100'": 1,
+  "program error: not a number: 'balance at december 31 2012'": 1,
+  "program error: cannot parse near: 'divide(#2, #4) * 100'": 1,
+  "program error: cannot parse near: 'divide(#0, 4277) * 100'": 1,
+  "program error: no table row named '2006 pretax total'": 1,
+  "program error: cannot parse near: 'table_sum(2002, 2003, 2004, 2005, 2006) '": 1,
+  "program error: no table row named 'research and development'": 1,
+  "number not in the report: 284000": 1,
+  "program error: cannot parse near: 'divide(1088, 4944) * 100'": 1,
+  "program error: bad reference #26751.0": 1,
+  "program error: cannot parse near: 'divide(3474, 21813) * 100'": 1,
+  "program error: cannot parse near: 'divide(#0, 1410.5) * 100'": 1,
+  "program error: cannot parse near: '(64350 - 40000) / 40000 * 100'": 1,
+  "program error: cannot parse near: 'divide(#0, 747) * 100'": 1,
+  "program error: cannot parse near: '(1840/1730)*100'": 1,
+  "program error: cannot parse near: 'table_sum(coal, 2014, 2015, 2016) / tabl'": 1,
+  "program error: cannot parse near: 'divide(1381518, 4915507) * 100'": 1,
+  "program error: cannot parse near: 'table_sum(intermodal, 2014) / table_sum('": 1,
+  "program error: no table row named '2010 through 2019'": 1,
+  "program error: cannot parse near: 'table_sum(intermodal, 2015) / table_sum('": 1,
+  "program error: cannot parse near: 'divide(#0, 692) * 100'": 1,
+  "program error: no table row named 'rental expense for operating leases'": 1,
+  "program error: cannot parse near: 'divide(#2975, #24166) * 100'": 1,
+  "program error: no table row named 'european papers net sales'": 1
+ },
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "split": "test",
+ "temperature": 0.0,
+ "wall_s": 456.28226782599995,
+ "output_tokens": 55904,
+ "output_tokens_per_s": 122.52064991777983
+}
+(MainProcess pid=1792) INFO 12-31 05:25:49 [utils.py:753] [shutdown] Process manager: send sigterm to process EngineCore
+(EngineCore pid=1830) INFO 12-31 05:25:49 [core.py:1752] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=1830) INFO 12-31 05:25:49 [core.py:1982] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=1830) INFO 12-31 05:25:49 [core.py:2015] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=1830) INFO 12-31 05:25:49 [core.py:1800] [shutdown] EngineCore: exiting busy loop

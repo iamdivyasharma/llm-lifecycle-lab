@@ -33,8 +33,11 @@ def main() -> None:
     p.add_argument("--cache", default="data/finqa")
     p.add_argument("--out", type=Path, required=True)
     a = p.parse_args()
-    if (a.out / "summary.json").exists():
-        print("already done:", a.out)
+    config = {"model": a.model, "split": a.split, "limit": a.limit, "n": a.n, "temperature": a.temperature,
+              "max_tokens": a.max_tokens, "base": a.base}
+    done = a.out / "summary.json"
+    if done.exists() and json.loads(done.read_text()).get("config") == config:
+        print("already done with the same settings:", a.out)
         return
     from vllm import LLM, SamplingParams
 
@@ -59,7 +62,7 @@ def main() -> None:
         records.append({"id": e.id, "yes_no": isinstance(e.answer, str), "gold": e.answer,
                         "completions": texts, "scores": [score(e, t_) for t_ in texts]})
     s = summarize(records)
-    s.update({"model": a.model, "split": a.split, "temperature": a.temperature, "wall_s": wall,
+    s.update({"config": config, "model": a.model, "split": a.split, "temperature": a.temperature, "wall_s": wall,
               "output_tokens": gen_tokens, "output_tokens_per_s": gen_tokens / wall})
     a.out.mkdir(parents=True, exist_ok=True)
     with open(a.out / "records.jsonl", "w", encoding="utf-8") as f:
