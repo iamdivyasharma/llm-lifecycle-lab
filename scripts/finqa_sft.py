@@ -1,6 +1,10 @@
-"""LoRA SFT of a small model on FinQA train (gold calculations), then merge for vLLM evaluation.
+"""SFT of a small model on FinQA train (gold calculations), then a merged 16-bit model for vLLM evaluation.
 
-    python scripts/finqa_sft.py --model Qwen/Qwen3-1.7B --out runs/sft --merged-out /kaggle/working/model_sft
+    python scripts/finqa_sft.py --model Qwen/Qwen3-1.7B --method lora --out runs/sft --merged-out /kaggle/working/model_sft
+
+--method: lora (16-bit base, adapters on every linear layer), qlora (the same adapters on a 4-bit NF4 base, double
+quantization, as in Dettmers et al. 2023; merged into the 16-bit base afterwards, the usual way to deploy), or
+full (every weight trained: fp32 master weights, bf16 autocast, 8-bit AdamW states). Same data, batches and loss.
 
 On GPUs without bf16 (T4) the weights stay in fp32 and matrix multiplies run in fp16 autocast with loss scaling;
 training stops with a clear message if the loss stops being finite.
@@ -45,7 +49,8 @@ def main() -> None:
     p.add_argument("--cache", default="data/finqa")
     p.add_argument("--limit", type=int, default=0)
     p.add_argument("--epochs", type=float, default=1.0)
-    p.add_argument("--lr", type=float, default=2e-4)
+    p.add_argument("--method", choices=["lora", "qlora", "full"], default="lora")
+    p.add_argument("--lr", type=float, default=None, help="default: 2e-4 for lora/qlora, 1e-5 for full")
     p.add_argument("--rank", type=int, default=16)
     p.add_argument("--max-len", type=int, default=2048)
     p.add_argument("--batch-tokens", type=int, default=8192)
@@ -59,29 +64,56 @@ def main() -> None:
     torch.manual_seed(a.seed)
     dev = "cuda" if torch.cuda.is_available() else "cpu"
     bf16 = dev == "cuda" and torch.cuda.is_bf16_supported() and "T4" not in torch.cuda.get_device_name()
+    if a.lr is None:
+        a.lr = 1e-5 if a.method == "full" else 2e-4
+    if a.method == "full":
+        a.ckpt_every = 0  # a full checkpoint is ~10 GB of weights and optimizer state: not worth writing to Drive
     tok = AutoTokenizer.from_pretrained(a.model)
-    model = AutoModelForCausalLM.from_pretrained(a.model, dtype=torch.bfloat16 if bf16 else torch.float32).to(dev)
-    model.gradient_checkpointing_enable()
-    model.enable_input_require_grads()
-    model = get_peft_model(model, LoraConfig(r=a.rank, lora_alpha=2 * a.rank, lora_dropout=0.05, task_type="CAUSAL_LM",
-                                             target_modules=["q_proj", "k_proj", "v_proj", "o_proj",
-                                                             "gate_proj", "up_proj", "down_proj"]))
+    lora_cfg = LoraConfig(r=a.rank, lora_alpha=2 * a.rank, lora_dropout=0.05, task_type="CAUSAL_LM",
+                          target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"])
+    half = torch.bfloat16 if bf16 else torch.float16
+    if a.method == "qlora":
+        from peft import prepare_model_for_kbit_training
+        from transformers import BitsAndBytesConfig
+
+        q = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_use_double_quant=True,
+                               bnb_4bit_compute_dtype=half)
+        model = AutoModelForCausalLM.from_pretrained(a.model, quantization_config=q, dtype=half, device_map={"": 0})
+        model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=True)
+        model = get_peft_model(model, lora_cfg)
+    elif a.method == "full":
+        model = AutoModelForCausalLM.from_pretrained(a.model, dtype=torch.float32).to(dev)
+        model.gradient_checkpointing_enable()
+    else:
+        model = AutoModelForCausalLM.from_pretrained(a.model, dtype=torch.bfloat16 if bf16 else torch.float32).to(dev)
+        model.gradient_checkpointing_enable()
+        model.enable_input_require_grads()
+        model = get_peft_model(model, lora_cfg)
+    peft_model = a.method != "full"
+    trainable = sum(q.numel() for q in model.parameters() if q.requires_grad)
+    total = sum(q.numel() for q in model.parameters())
     train = load("train", a.cache)
     train = train[: a.limit] if a.limit else train
     items = [r for r in (encode(tok, e, a.max_len) for e in train) if r]
     bs = batches(items, a.batch_tokens, seed=a.seed)
     steps = math.ceil(len(bs) * a.epochs / a.accum)
-    opt = torch.optim.AdamW([q for q in model.parameters() if q.requires_grad], lr=a.lr, weight_decay=0.0)
+    params = [q for q in model.parameters() if q.requires_grad]
+    if a.method == "full" and dev == "cuda":
+        import bitsandbytes as bnb
+
+        opt = bnb.optim.AdamW8bit(params, lr=a.lr, weight_decay=0.0)  # 2 bytes of state per weight instead of 8
+    else:
+        opt = torch.optim.AdamW(params, lr=a.lr, weight_decay=0.0)
     warm = max(1, int(0.03 * steps))
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1.0, (s + 1) / warm) * 0.5 * (1 + math.cos(math.pi * min(s, steps) / steps)))
-    scaler = torch.amp.GradScaler(enabled=dev == "cuda" and not bf16)
+    scaler = torch.amp.GradScaler(enabled=dev == "cuda" and not bf16 and a.method != "qlora")
     amp = torch.bfloat16 if bf16 else torch.float16
     print(f"{len(items)} examples ({len(train) - len(items)} too long), {len(bs)} batches, {steps} optimizer steps, "
           f"{'bf16' if bf16 else 'fp32 weights + fp16 autocast'}", flush=True)
     model.train()
     log, t0, seen, bad, step = [], time.perf_counter(), 0, 0, 0
     order = (bs * math.ceil(a.epochs))[: steps * a.accum]
-    core = model.get_base_model()
+    core = model.get_base_model() if peft_model else model
     pad = tok.pad_token_id if tok.pad_token_id is not None else tok.eos_token_id
     splits, start = 0, 0
     ck = a.out / "ckpt"
@@ -150,9 +182,10 @@ def main() -> None:
                             "rng": torch.get_rng_state(), "cuda_rng": torch.cuda.get_rng_state_all() if dev == "cuda" else None}, ck / "state.tmp")
                 (ck / "state.tmp").replace(ck / "state.pt")
     a.out.mkdir(parents=True, exist_ok=True)
-    model.save_pretrained(a.out / "adapter")
-    meta = {"model": a.model, "seed": a.seed, "examples": len(items), "steps": step, "epochs": a.epochs, "lr": a.lr, "rank": a.rank,
-            "precision": "bf16" if bf16 else "fp32+fp16 autocast", "nonfinite_batches": bad, "oom_splits": splits,
+    if peft_model:
+        model.save_pretrained(a.out / "adapter")
+    meta = {"model": a.model, "gpu": torch.cuda.get_device_name() if dev == "cuda" else "cpu", "method": a.method, "trainable_params": trainable, "total_params": total, "seed": a.seed, "examples": len(items), "steps": step, "epochs": a.epochs, "lr": a.lr, "rank": a.rank,
+            "precision": {"qlora": "4-bit NF4 base, " + ("bf16" if bf16 else "fp16") + " compute", "full": "fp32 weights, " + ("bf16" if bf16 else "fp16") + " autocast, 8-bit AdamW"}.get(a.method, "bf16" if bf16 else "fp32+fp16 autocast"), "nonfinite_batches": bad, "oom_splits": splits,
             "minutes": (time.perf_counter() - t0) / 60, "log": log}
     if dev == "cuda":
         meta["peak_gpu_gb"] = torch.cuda.max_memory_allocated() / 1e9
@@ -161,11 +194,24 @@ def main() -> None:
         import shutil
         shutil.rmtree(ck)  # finished: a later run must not resume from a stale checkpoint
     if a.merged_out:
-        merged = model.merge_and_unload()
+        if a.method == "full":
+            merged = model
+        elif a.method == "qlora":  # adapters were trained against the 4-bit base; merge them into the 16-bit base
+            from peft import PeftModel
+
+            del model
+            torch.cuda.empty_cache()
+            base = AutoModelForCausalLM.from_pretrained(a.model, dtype=half).to(dev)
+            merged = PeftModel.from_pretrained(base, a.out / "adapter").merge_and_unload()
+        else:
+            merged = model.merge_and_unload()
         merged.to(torch.float16).save_pretrained(a.merged_out, safe_serialization=True)
         tok.save_pretrained(a.merged_out)
+        size = sum(f.stat().st_size for f in Path(a.merged_out).glob("*.safetensors"))
+        adapter = sum(f.stat().st_size for f in (a.out / "adapter").glob("*.safetensors")) if peft_model else size
+        meta |= {"merged_gb": size / 1e9, "trained_artifact_mb": adapter / 1e6}
+        (a.out / "train_meta.json").write_text(json.dumps(meta, indent=1))
         print("merged model saved to", a.merged_out)
-
 
 if __name__ == "__main__":
     main()

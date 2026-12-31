@@ -37,7 +37,7 @@ def main() -> None:
             fails = {k: v for k, v in r["reasons"].items() if k != "correct"}
             top = max(fails, key=fails.get) if fails else "-"
             L.append(f"| {name(r)} | {shots(r)} | {r['split']} | {r['questions']:,} | {100 * r['accuracy']:.1f}% | {100 * r.get('accuracy_executed_answer', float('nan')):.1f}% | "
-                     f"{100 * r['accuracy_plain_finqa_rule']:.1f}% | {100 * r['program_line_rate']:.0f}% | {r['output_tokens_per_s']:,.0f} | {top} |")
+                     f"{100 * r.get('accuracy_plain_finqa_rule', float('nan')):.1f}% | {100 * r.get('program_line_rate', float('nan')):.0f}% | {r.get('output_tokens_per_s', float('nan')):,.0f} | {top} |")
     if sampled:
         L += ["", "## Student pilot (sampled, numeric questions)", "",
               "| Model | Worked examples | Temperature | Split | Questions | Samples | Mean sample accuracy | pass@8 | Questions with a learning signal |",

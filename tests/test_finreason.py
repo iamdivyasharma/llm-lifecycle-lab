@@ -244,3 +244,16 @@ def test_grpo_step_raises_good_and_lowers_bad_completions():
     opt.step()
     after = seq_logp()
     assert after[0] > before[0] and after[1] < before[1]
+
+
+def test_tatqa_scoring_handles_percent_units_and_two_decimal_gold():
+    from finreason.tatqa import score, tat_match
+
+    ex = Example("t", "What is the percentage change in Other in 2019 from 2018?", ("Other was 44.1 in 2019 and 56.7 in 2018.",),
+                 (), (), "(44.1-56.7)/56.7", -22.22)
+    prog = "Program: subtract(44.1, 56.7), divide(#0, 56.7)\n"
+    assert score(ex, "percent", prog + "Answer: -22.22%") == {"reward": 1.0, "correct_executed": True, "reason": "correct"}
+    assert score(ex, "percent", prog + "Answer: 3")["reason"] == "Answer line disagrees with the program"
+    assert not score(ex, "percent", "Program: subtract(44.1, 99.9), divide(#0, 56.7)\nAnswer: -1")["correct_executed"]
+    assert tat_match(-0.22222, -22.22, "percent") and not tat_match(-0.22222, -22.22, "million")
+    assert tat_match(-12.6000001, -12.6, "million") and not tat_match(-12.7, -12.6, "million")
