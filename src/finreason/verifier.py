@@ -16,7 +16,8 @@ v2  hardened after red-teaming v1:
     - dependent: a program that uses constants must give a result that changes when its report numbers change, so
       cancelling the report out and building the answer from constants (subtract(x, x), add(#0, const_100)) earns
       nothing; programs made only of report numbers are grounded already and skip this check;
-    - consistent: the Answer line must agree with the executed value, so the text shown to a user is not junk;
+    - consistent: the Answer line must agree with the executed value, so the text shown to a user is not junk
+      (check_answer=False drops this rule, to measure a system that shows the executed value instead);
     - bounded: at most 20 steps and 1,000 characters, so the executor cannot be made slow;
     - percent-scale tolerant: 1.64 and 0.0164 both match a gold 0.0164 when the question asks for a percentage,
       because FinQA stores percentages as fractions and a correct answer in percent units is not wrong.
@@ -160,7 +161,8 @@ def answer_agrees(answer_line: str, value, question: str) -> bool:
                for n in nums)
 
 
-def verify(completion: str, gold, table=None, *, version: str = "v2", context: str = "", question: str = "") -> Verdict:
+def verify(completion: str, gold, table=None, *, version: str = "v2", context: str = "", question: str = "",
+           check_answer: bool = True) -> Verdict:
     progs = PROGRAM.findall(completion)
     if not progs:
         return Verdict(0.0, False, False, False, None, "no Program line")
@@ -191,6 +193,6 @@ def verify(completion: str, gold, table=None, *, version: str = "v2", context: s
         return Verdict(0.0, False, formatted, True, value, "result does not depend on the report")
     if not matches(value, gold, question):
         return Verdict(0.0, False, formatted, True, value, "wrong value")
-    if not formatted or not answer_agrees(answers[-1], value, question):
+    if check_answer and (not formatted or not answer_agrees(answers[-1], value, question)):
         return Verdict(0.0, False, formatted, True, value, "Answer line disagrees with the program")
     return Verdict(1.0, True, formatted, True, value, "correct")

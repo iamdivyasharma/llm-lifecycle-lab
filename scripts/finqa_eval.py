@@ -30,11 +30,12 @@ def main() -> None:
     p.add_argument("--tp", type=int, default=1)
     p.add_argument("--gpu-mem", type=float, default=0.90)
     p.add_argument("--base", action="store_true", help="base model: plain-text prompt instead of a chat template")
+    p.add_argument("--shots", type=int, default=3, help="worked examples in the prompt (0 for a fine-tuned model)")
     p.add_argument("--cache", default="data/finqa")
     p.add_argument("--out", type=Path, required=True)
     a = p.parse_args()
     config = {"model": a.model, "split": a.split, "limit": a.limit, "n": a.n, "temperature": a.temperature,
-              "max_tokens": a.max_tokens, "base": a.base}
+              "max_tokens": a.max_tokens, "base": a.base, "shots": a.shots}
     done = a.out / "summary.json"
     if done.exists() and json.loads(done.read_text()).get("config") == config:
         print("already done with the same settings:", a.out)
@@ -43,7 +44,7 @@ def main() -> None:
 
     exs = load(a.split, a.cache)
     exs = exs[: a.limit] if a.limit else exs
-    shots = shots_from(load("train", a.cache))
+    shots = shots_from(load("train", a.cache))[: a.shots]
     llm = LLM(model=a.model, dtype="float16", tensor_parallel_size=a.tp, max_model_len=a.max_model_len,
               gpu_memory_utilization=a.gpu_mem, enforce_eager=False, seed=0)
     sp = SamplingParams(n=a.n, temperature=a.temperature, top_p=0.95 if a.temperature > 0 else 1.0,

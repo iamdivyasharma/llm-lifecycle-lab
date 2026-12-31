@@ -4,6 +4,7 @@
  "accuracy": 0.2632955536181343,
  "accuracy_numeric": 0.25554569653948533,
  "accuracy_plain_finqa_rule": 0.35919790758500436,
+ "accuracy_executed_answer": 0.36617262423714037,
  "program_line_rate": 0.9895379250217959,
  "reasons": {
   "wrong value": 439,

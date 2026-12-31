@@ -22,12 +22,12 @@ def main() -> None:
     L = ["# FinQA results (hardened verifier v2; same prompt and 3 worked examples for every model)", ""]
     if greedy:
         L += ["## Greedy accuracy", "",
-              "| Model | Split | Questions | Accuracy | Numeric only | Plain FinQA rule | Program line given | Output tokens/s | Top failure |",
+              "| Model | Split | Questions | Accuracy | Answer taken from the executed program | Plain FinQA rule | Program line given | Output tokens/s | Top failure |",
               "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
         for r in greedy:
             fails = {k: v for k, v in r["reasons"].items() if k != "correct"}
             top = max(fails, key=fails.get) if fails else "-"
-            L.append(f"| {r['model']} | {r['split']} | {r['questions']:,} | {100 * r['accuracy']:.1f}% | {100 * r['accuracy_numeric']:.1f}% | "
+            L.append(f"| {r['model']} | {r['split']} | {r['questions']:,} | {100 * r['accuracy']:.1f}% | {100 * r.get('accuracy_executed_answer', float('nan')):.1f}% | "
                      f"{100 * r['accuracy_plain_finqa_rule']:.1f}% | {100 * r['program_line_rate']:.0f}% | {r['output_tokens_per_s']:,.0f} | {top} |")
     if sampled:
         L += ["", "## Student pilot (sampled, numeric questions)", "",

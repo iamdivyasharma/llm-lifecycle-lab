@@ -51,7 +51,10 @@ def text_prompt(ex: Example, shots: list[tuple[Example, str]]) -> str:
 def score(ex: Example, completion: str) -> dict:
     v2 = verify(completion, ex.answer, ex.table_lists, version="v2", context=context(ex), question=ex.question)
     v1 = verify(completion, ex.answer, ex.table_lists, version="v1")
-    return {"reward": v2.reward, "correct_v1": v1.correct, "has_program": v2.reason != "no Program line",
+    ex_ans = verify(completion, ex.answer, ex.table_lists, version="v2", context=context(ex), question=ex.question,
+                    check_answer=False)
+    return {"reward": v2.reward, "correct_v1": v1.correct, "correct_executed": ex_ans.correct,
+            "has_program": v2.reason != "no Program line",
             "formatted": v2.formatted, "reason": v2.reason}
 
 
@@ -72,6 +75,7 @@ def summarize(records: list[dict], k: int = 8) -> dict:
         "questions": len(records), "samples_per_question": n_s,
         "accuracy": acc(records), "accuracy_numeric": acc(numeric),
         "accuracy_plain_finqa_rule": sum(r["scores"][0]["correct_v1"] for r in records) / max(len(records), 1),
+        "accuracy_executed_answer": sum(r["scores"][0].get("correct_executed", False) for r in records) / max(len(records), 1),
         "program_line_rate": sum(r["scores"][0]["has_program"] for r in records) / max(len(records), 1),
         "reasons": dict(Counter(r["scores"][0]["reason"] for r in records).most_common()),
     }

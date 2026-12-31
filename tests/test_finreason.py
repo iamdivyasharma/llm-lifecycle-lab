@@ -178,3 +178,25 @@ def test_true_false_count_as_yes_no():
     ctx = "the index was 281.09 in 2019 and 286.22 in 2018 ."
     r = verify("Program: greater(281.09, 286.22)\nAnswer: false", "no", None, version="v2", context=ctx, question="did it rise?")
     assert r.correct
+
+
+def test_sft_targets_mask_the_prompt_and_batch_by_length():
+    from finreason.sft import IGNORE, batches, encode, target
+
+    class Tok:  # a character-level stand-in for a chat tokenizer
+        eos_token = "|"
+
+        def apply_chat_template(self, msgs, add_generation_prompt, tokenize, enable_thinking):
+            return "".join(m["content"] for m in msgs) + ">"
+
+        def __call__(self, text, add_special_tokens):
+            return {"input_ids": [ord(c) for c in text]}
+
+    ex = Example("x", "what is the change?", (CTX,), (), (), "subtract(5829, 5735)", 94.0)
+    r = encode(Tok(), ex, max_len=10_000)
+    learned = "".join(chr(t) for t, lab in zip(r["input_ids"], r["labels"], strict=True) if lab != IGNORE)
+    assert learned == target(ex) + "|" == "Program: subtract(5829, 5735)\nAnswer: 94|"
+    assert encode(Tok(), ex, max_len=50) is None
+    items = [{"input_ids": [0] * n, "labels": [0] * n} for n in (10, 11, 50, 52, 100)]
+    bs = batches(items, max_tokens=110)
+    assert sorted(len(b) for b in bs) == [1, 2, 2] and all(len(b) * max(len(r["input_ids"]) for r in b) <= 110 for b in bs)

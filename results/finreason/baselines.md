@@ -2,13 +2,13 @@
 
 ## Greedy accuracy
 
-| Model | Split | Questions | Accuracy | Numeric only | Plain FinQA rule | Program line given | Output tokens/s | Top failure |
+| Model | Split | Questions | Accuracy | Answer taken from the executed program | Plain FinQA rule | Program line given | Output tokens/s | Top failure |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Qwen/Qwen3-8B-AWQ | test | 1,147 | 57.0% | 57.0% | 53.4% | 99% | 24 | wrong value |
-| Qwen/Qwen3-4B-Instruct-2507 | test | 1,147 | 46.8% | 46.3% | 32.8% | 95% | 33 | wrong value |
-| hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4 | test | 1,147 | 40.5% | 40.5% | 34.4% | 100% | 30 | wrong value |
-| Qwen/Qwen3-1.7B | test | 1,147 | 26.3% | 25.6% | 35.9% | 99% | 48 | wrong value |
-| Qwen/Qwen2.5-1.5B-Instruct | test | 1,147 | 9.5% | 9.4% | 13.9% | 99% | 123 | wrong value |
+| Qwen/Qwen3-8B-AWQ | test | 1,147 | 57.0% | 61.1% | 53.4% | 99% | 24 | wrong value |
+| Qwen/Qwen3-4B-Instruct-2507 | test | 1,147 | 46.8% | 49.0% | 32.8% | 95% | 33 | wrong value |
+| hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4 | test | 1,147 | 40.5% | 45.6% | 34.4% | 100% | 30 | wrong value |
+| Qwen/Qwen3-1.7B | test | 1,147 | 26.3% | 36.6% | 35.9% | 99% | 48 | wrong value |
+| Qwen/Qwen2.5-1.5B-Instruct | test | 1,147 | 9.5% | 14.4% | 13.9% | 99% | 123 | wrong value |
 
 ## Student pilot (sampled, numeric questions)
 
