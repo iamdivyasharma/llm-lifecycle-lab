@@ -12,27 +12,29 @@ S&P 500 earnings reports, each with a gold calculation): a grader that cannot be
 8B, SFT, GRPO, full fine-tuning vs LoRA vs QLoRA, a larger student, and an out-of-distribution test on TAT-QA. Every
 comparison is paired on the same questions with a 95% bootstrap interval and an exact McNemar test.
 
-| Result (FinQA test, 1,147 questions, greedy) | Strict | Answer from executed program |
+| Result (FinQA test, 1,147 questions) | Strict | Answer from executed program |
 | --- | --- | --- |
 | Qwen3-1.7B, prompted with 3 worked examples | 26.3% | 36.6% |
 | Qwen3-8B (AWQ), prompted with 3 worked examples | 57.0% | 61.1% |
-| **Qwen3-1.7B after LoRA SFT** (3 seeds) | **56.7 +- 0.7%**: ties the 8B | **69.0 +- 0.2%**: +7.8 over the 8B |
-| Qwen3-1.7B after SFT + GRPO | 56.8% | 69.7% (no significant gain greedy; see 7) |
+| **Qwen3-1.7B after LoRA SFT** (3 seeds) | **56.7 ± 0.7%**: ties the 8B | **69.0 ± 0.2%**: +7.8 over the 8B |
+| Qwen3-1.7B after SFT + GRPO | 56.8% | 69.7% (+0.7 over SFT, not significant; see section 7) |
 | **Qwen3-4B after LoRA SFT** | **73.8%**: +16.8 over the 8B | **75.3%** |
 
 ![FinQA test accuracy: fine-tuned small models vs prompted larger ones](results/finreason/figures/finqa_models.png)
 
-"Answer from executed program" takes the number from running the model's calculation, as a system with a calculator
-tool would, instead of the number the model typed; the two differ when the model writes the right calculation and
-does the arithmetic wrong.
+How to read the two columns: **Strict** counts an answer as right only if both the calculation the model writes and
+the final number it types are right. **Answer from executed program** runs the model's calculation and uses that
+result, as a system with a calculator tool would; it is higher when the model writes the right calculation but does
+the arithmetic wrong. All test scores use the model's single most likely answer (greedy decoding).
 
 Headline findings:
-- A fine-tuned 1.7B matches a prompted 8B; a fine-tuned 4B beats it by 17 points. Training the small model took 17
-  minutes on an A100 (72 on an L4); it serves at a fraction of the cost.
+- A fine-tuned 1.7B matches a prompted 8B; a fine-tuned 4B beats it by 17 points. Training the 1.7B took 17 minutes
+  on an A100 (72 on an L4), and the resulting model is about 5x smaller than the 8B it matches.
 - LoRA matches full fine-tuning (+1.0 for full, not significant) at 1/3.5 of the memory and a 70 MB file instead of
   3.4 GB. QLoRA lost 3.6 points (p < 0.001) to save 0.3 GB: at this size it is the wrong tool.
-- GRPO sharpened the model rather than teaching it new problems: each sampled answer became 12 points more reliable,
-  pass@8 did not grow, so greedy accuracy barely moved. One sample after GRPO equals an 8-sample vote before it.
+- GRPO (reinforcement learning) made the model more consistent rather than teaching it new problems: each randomly
+  sampled answer became 12 points more accurate, but the share of questions solved in any of 8 tries (pass@8) did not
+  grow, so the single most likely answer barely changed. One sample after GRPO is as good as a vote over 8 before it.
 - Out of distribution (TAT-QA, other companies' reports), fine-tuning first looked harmful (52.8% -> 30.5%). The cause
   was a format the training data never had: thousands separators, which the fine-tuned models copied into their
   programs. With them stripped, the fine-tuned 1.7B reaches 72.3% (+15.2 over its untuned self) and the 4B 77.7%
@@ -46,7 +48,9 @@ answer (official rule: equal after rounding to 5 decimals), never from the numbe
 - Executor (`program.py`): FinQA's 10 operations, step references (`#0`), constants, table-row operations, nested calls.
 - Label audit ([label_audit.md](results/finreason/label_audit.md)): executing every gold program reproduces 8,279 of
   8,281 gold answers (dev and test: all). The 2 exceptions come from one table with two rows named "fourth quarter".
-- Splits: 6,251 train / 883 dev / 1,147 test. Data is downloaded on first use and not stored here.
+- Splits: 6,251 train / 883 dev / 1,147 test. Dev questions are used for every choice made during the work (which
+  student, which training step); the test set is used only for the final scores. Data is downloaded on first use and
+  not stored here.
 
 ### 2. Red-teaming the grader
 
@@ -100,7 +104,7 @@ samples are right and some wrong. Qwen3-0.6B solved 6.7% of questions in 8 tries
 LoRA (rank 16, every linear layer), 1 epoch on the 6,145 training questions that fit in 2,048 tokens, loss on the
 answer tokens only, no worked examples at test time. Qwen3-1.7B: 26.3% -> 56.0% strict (+29.6, CI +26.7 to +32.6),
 36.6% -> 69.0% executed. Against Qwen3-8B: -1.0 strict (p = 0.53, a tie), +7.8 executed (p = 1e-8). Three seeds:
-56.7 +- 0.7% strict, 69.0 +- 0.2% executed. No test question comes from a report page used in training.
+56.7 ± 0.7% strict, 69.0 ± 0.2% executed. No test question comes from a report page used in training.
 
 The first Kaggle run ran out of memory: a full causal-LM loss scores every position against the 151k-word vocabulary
 (about 3.7 GB of logits per batch), although only the ~40 answer tokens carry labels. Projecting to the vocabulary
@@ -178,7 +182,8 @@ normalisation step before execution.
 
 ### What I would do next
 - Add number-format variety to the SFT data and re-test TAT-QA without any post-hoc fix.
-- GRPO on the 4B student, whose pass@8 leaves 8 points of headroom above its greedy accuracy.
+- GRPO on the 4B student, which solves more questions in 8 tries than it answers right reliably, the gap GRPO closed
+  for the 1.7B.
 - Share the prompt's forward pass across each GRPO group to cut training time per step.
 
 ### Reproduce
