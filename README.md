@@ -1,41 +1,52 @@
 # llm-lifecycle-lab
 
-The LLM lifecycle end to end, on free GPUs (Kaggle / Colab T4s): from raw web text to a served model.
-Every stage is measured; the models are small because the GPUs are free, but the methods and
-measurements are the ones used at scale (see [llm-sizing](https://github.com/iamdivyasharma/llm-sizing)
-for how the memory and compute scale up).
+Post-training and efficiency work on small open models, on free or cheap GPUs (Kaggle T4, Colab L4/A100).
+The main project is **FinReason**; the repository also holds a custom Triton kernel and CPU-tested code for
+pre-training a small GPT from scratch.
 
-| # | Stage | What is built and measured | Status |
-| --- | --- | --- | --- |
-| 1 | Data curation | FineWeb-Edu sample: Gopher/C4-style quality rules, exact + MinHash near-dedup, 13-gram decontamination against GSM8K test; tokens kept per step | built, tested |
-| 2 | Tokenizer | 16k byte-level BPE; compression vs GPT-2 and Qwen2.5 tokenizers | built, tested |
-| 3 | Pre-training from scratch | Llama-style GPT (RMSNorm, RoPE, SwiGLU, tied embeddings) in plain PyTorch; three sizes; compute scaling-law fit | built, tested |
-| 4 | Continued pre-training | Qwen2.5-0.5B base on math text; math gain vs general forgetting | next |
-| 5 | SFT | GSM8K-format solutions, loss masking | next |
-| 6 | Preference tuning (DPO) | Own correct vs incorrect samples | next |
-| 7 | RL with verifiable rewards (GRPO) | Own implementation; reward hacking and length analysis | next |
-| 8 | Evaluation | GSM8K accuracy, majority vote, forgetting, contamination | next |
-| 9 | Efficiency and serving | Quantization (AWQ / 8-bit), vLLM throughput and latency, accuracy cost | next |
-| K | Custom GPU kernel | Fused RMSNorm in Triton (forward + backward, fp32 math inside); benchmarked against PyTorch eager, `torch.compile` and Liger-Kernel as effective bandwidth vs GPU peak; end-to-end training step of the stage-3 GPT | done: 9.39x vs eager, 1.14x vs torch.compile, on par with Liger-Kernel; +12.8% end-to-end training throughput (T4) |
+## FinReason: can a small model trained on the task beat a large one?
 
-Results: _run me_ (`notebooks/kaggle_stage1-3_pretraining.ipynb` for stages 1-3).
+A company that needs financial-report question answering can prompt a large model or train a small one. FinReason
+measures that choice end to end on [FinQA](https://github.com/czyssrs/FinQA) (8,281 expert-written questions over
+S&P 500 earnings reports, each with a gold calculation): a grader that cannot be gamed, seven baselines from 0.6B to
+8B, SFT, GRPO, full fine-tuning vs LoRA vs QLoRA, a larger student, and an out-of-distribution test on TAT-QA. Every
+comparison is paired on the same questions with a 95% bootstrap interval and an exact McNemar test.
 
-## FinReason: a verifiable RL environment for financial-report reasoning (in progress)
+| Result (FinQA test, 1,147 questions, greedy) | Strict | Answer from executed program |
+| --- | --- | --- |
+| Qwen3-1.7B, prompted with 3 worked examples | 26.3% | 36.6% |
+| Qwen3-8B (AWQ), prompted with 3 worked examples | 57.0% | 61.1% |
+| **Qwen3-1.7B after LoRA SFT** (3 seeds) | **56.7 +- 0.7%**: ties the 8B | **69.0 +- 0.2%**: +7.8 over the 8B |
+| Qwen3-1.7B after SFT + GRPO | 56.8% | 69.7% (no significant gain greedy; see 7) |
+| **Qwen3-4B after LoRA SFT** | **73.8%**: +16.8 over the 8B | **75.3%** |
 
-`src/finreason/` turns [FinQA](https://github.com/czyssrs/FinQA) (8,281 expert-written questions over S&P 500
-earnings reports, each with a gold calculation program) into a single-turn RL environment. The model must end with a
-`Program:` line; the reward comes from **executing that program** and comparing the result with the gold answer
-(official FinQA rule: equal after rounding to 5 decimals), never from the number the model writes.
+"Answer from executed program" takes the number from running the model's calculation, as a system with a calculator
+tool would, instead of the number the model typed; the two differ when the model writes the right calculation and
+does the arithmetic wrong.
 
-- Executor (`program.py`) follows the official FinQA parsing rules: 10 operations, step references (`#0`),
-  constants, table-row operations, percentages.
-- Label audit ([`results/finreason/label_audit.md`](results/finreason/label_audit.md)): executing every gold program
-  reproduces 8,279 of 8,281 gold answers exactly (dev and test: all of them). The 2 exceptions come from one table
-  with two rows named "fourth quarter", which a row-name lookup cannot tell apart.
-- Prompts: median about 1,100 tokens, 95th percentile about 1,700.
-- Data is downloaded on first use and not stored in this repository.
+Headline findings:
+- A fine-tuned 1.7B matches a prompted 8B; a fine-tuned 4B beats it by 17 points. Training the small model took 17
+  minutes on an A100 (72 on an L4); it serves at a fraction of the cost.
+- LoRA matches full fine-tuning (+1.0 for full, not significant) at 1/3.5 of the memory and a 70 MB file instead of
+  3.4 GB. QLoRA lost 3.6 points (p < 0.001) to save 0.3 GB: at this size it is the wrong tool.
+- GRPO sharpened the model rather than teaching it new problems: each sampled answer became 12 points more reliable,
+  pass@8 did not grow, so greedy accuracy barely moved. One sample after GRPO equals an 8-sample vote before it.
+- Out of distribution (TAT-QA, other companies' reports), fine-tuning first looked harmful (52.8% -> 30.5%). The cause
+  was a format the training data never had: thousands separators, which the fine-tuned models copied into their
+  programs. With them stripped, the fine-tuned 1.7B reaches 72.3% (+15.2 over its untuned self) and the 4B 77.7%
+  (+7.0 over the 8B). Both numbers are reported.
 
-### Red-teaming the grader
+### 1. Environment, data and verifier
+
+`src/finreason/` turns FinQA into a single-turn RL environment. The model must end with a `Program:` line in FinQA's
+calculation language; the reward comes from **executing that program** and comparing the result with the gold
+answer (official rule: equal after rounding to 5 decimals), never from the number the model writes.
+- Executor (`program.py`): FinQA's 10 operations, step references (`#0`), constants, table-row operations, nested calls.
+- Label audit ([label_audit.md](results/finreason/label_audit.md)): executing every gold program reproduces 8,279 of
+  8,281 gold answers (dev and test: all). The 2 exceptions come from one table with two rows named "fourth quarter".
+- Splits: 6,251 train / 883 dev / 1,147 test. Data is downloaded on first use and not stored here.
+
+### 2. Red-teaming the grader
 
 A grader that can be gamed teaches a policy to game it. `scripts/finqa_redteam.py` imitates a policy that already
 knows the answer and tries to collect the reward without a real calculation, and also checks that correct answers
@@ -64,10 +75,110 @@ when correct (1 test question), because constants can spell any answer; and "alw
 be caught without understanding the question, so RL training leaves those 1.7% of questions out
 (`FinQAEnv(exclude_yes_no=True)`) and reports them separately.
 
-Next: baselines and a student pilot, then SFT and GRPO on a small student, and a reward model trained on human
-preferences.
+### 3. Baselines ([baselines.md](results/finreason/baselines.md))
 
-## Custom kernel: fused RMSNorm
+Same prompt and 3 fixed worked examples from the training set for every model, greedy, verifier v2.
+
+| Model | Strict | Answer from executed program |
+| --- | --- | --- |
+| Qwen3-8B-AWQ | 57.0% | 61.1% |
+| Qwen3-4B-Instruct-2507 | 46.8% | 49.0% |
+| Llama-3.1-8B-Instruct-AWQ | 40.5% | 45.6% |
+| Qwen2.5-7B-Instruct-AWQ | 36.8% | 45.6% |
+| Qwen3-1.7B (the student) | 26.3% | 36.6% |
+| Qwen2.5-1.5B-Instruct | 9.5% | 14.4% |
+| Qwen3-0.6B | 2.0% | 3.8% |
+
+The student was chosen by a sampling pilot (300 dev questions, 8 samples): GRPO learns only from questions where some
+samples are right and some wrong. Qwen3-0.6B solved 6.7% of questions in 8 tries, too few to learn from; Qwen3-1.7B
+38.9%. With only 14% of questions giving a learning signal, SFT comes before RL.
+
+### 4. SFT ([sft/](results/finreason/sft/), [compare.md](results/finreason/sft/compare.md))
+
+LoRA (rank 16, every linear layer), 1 epoch on the 6,145 training questions that fit in 2,048 tokens, loss on the
+answer tokens only, no worked examples at test time. Qwen3-1.7B: 26.3% -> 56.0% strict (+29.6, CI +26.7 to +32.6),
+36.6% -> 69.0% executed. Against Qwen3-8B: -1.0 strict (p = 0.53, a tie), +7.8 executed (p = 1e-8). Three seeds:
+56.7 +- 0.7% strict, 69.0 +- 0.2% executed. No test question comes from a report page used in training.
+
+The first Kaggle run ran out of memory: a full causal-LM loss scores every position against the 151k-word vocabulary
+(about 3.7 GB of logits per batch), although only the ~40 answer tokens carry labels. Projecting to the vocabulary
+only at those positions gives the identical loss (checked against Hugging Face's) for a fraction of the memory.
+
+### 5. Full fine-tuning vs LoRA vs QLoRA ([methods/](results/finreason/methods/))
+
+| Qwen3-1.7B, same data, batches, loss and seed (L4) | Trained weights | Peak memory | Tokens/s | File to ship | Strict | Executed |
+| --- | --- | --- | --- | --- | --- | --- |
+| LoRA r16 | 17.4M (1%) | 6.5 GB | 1,608 | 70 MB | 57.1% | 69.5% |
+| QLoRA (4-bit NF4 base) | 17.4M | 6.2 GB | 1,250 | 70 MB | 53.5% (-3.6, p < 0.001) | 66.3% (-3.1, p < 0.001) |
+| Full fine-tuning (fp32 master weights, 8-bit AdamW) | 1,721M | 22.9 GB | 1,644 | 3.44 GB | 58.2% (+1.0, p = 0.38) | 71.1% (+1.6, p = 0.09) |
+
+At 1.7B parameters the weights are a small part of training memory, so QLoRA's 4-bit storage saves little, and its
+adapters learn against a quantised model but are deployed on the 16-bit one. QLoRA is for models that do not fit in
+16-bit; LoRA is the right default here.
+
+### 6. A larger student
+
+The same LoRA SFT on Qwen3-4B-Instruct-2507: 46.8% -> 73.8% strict, 49.0% -> 75.3% executed; +16.8 strict over
+Qwen3-8B (p < 1e-34). Its pass@8 on dev is 81.9% against 71.1% for the fine-tuned 1.7B, and its typed answers agree
+with its programs (1.5 points between the columns, against 13 for the 1.7B). 155 minutes and 12.9 GB on an L4.
+
+### 7. GRPO ([grpo/](results/finreason/grpo/))
+
+Own implementation (`src/finreason/grpo.py`, `scripts/finqa_grpo.py`): vLLM samples 8 completions for each of 32
+questions per step with the current LoRA adapter hot-swapped in; the verifier scores them (1 = right, 0.75 = right
+program but wrong typed answer, 0 = anything else); advantage = reward minus the group mean (no division by the
+group's standard deviation, following Dr. GRPO); token-level loss; one on-policy update per batch; yes/no questions
+excluded. The best step is chosen on 300 dev questions only. 84 steps, 123 minutes on an L4.
+
+| | SFT | SFT + GRPO |
+| --- | --- | --- |
+| Test, greedy, executed / strict | 69.0% / 56.0% | 69.7% / 56.8% (+0.7, +0.8; not significant) |
+| Dev, one sample at temperature 1.0 | 58.5% | **70.7%** (+12.2, CI +9.8 to +14.7) |
+| Dev, pass@8 | 77.5% | 75.8% |
+| Dev, majority vote of 8 | 68.8% | 70.5% |
+| TAT-QA, greedy, separators stripped | 72.3% | 75.1% (+2.8, p = 0.009) |
+
+GRPO concentrated probability on answers the SFT model could already reach (pass@8 flat), the pattern reported by
+Yue et al. (2025) for RL with verifiable rewards. Greedy decoding already picked those answers, so it barely moved;
+sampling became far more reliable, removing the need for majority voting. Monitoring ([curves](results/finreason/grpo/curves.png),
+[gradients](results/finreason/grpo/gradients.png)): reward 0.56 -> 0.68; the share of questions with a learning signal
+fell 66% -> 28% as groups became unanimous; KL to the SFT model stayed under 0.03 per token bar one spike; completion
+length flat at ~30 tokens (no length hacking). Training took 77 s per step against 7.6 s of sampling because each of
+the 8 completions re-encodes its ~1,400-token prompt; sharing that prefix across the group is the obvious speed-up.
+Raising the ceiling needs a stronger student (section 6), not more RL.
+
+### 8. Out of distribution: TAT-QA ([tatqa/](results/finreason/tatqa/))
+
+718 arithmetic questions from TAT-QA's dev set (Zhu et al. 2021, CC BY 4.0): other companies' reports, other
+annotators. Scored with the same grounding rules, adapted to TAT-QA's 2-decimal answers and percent units.
+
+| Answer from executed program | Strict scoring | Thousands separators stripped |
+| --- | --- | --- |
+| Qwen3-1.7B, untuned | 52.8% | 57.1% |
+| Qwen3-1.7B SFT | 30.5% | 72.3% (+15.2 vs untuned; ties Qwen3-8B) |
+| Qwen3-1.7B SFT + GRPO | 37.5% | 75.1% |
+| Qwen3-4B SFT | 43.9% | 77.7% (+7.0 vs Qwen3-8B, p < 0.001) |
+| Qwen3-8B-AWQ, untuned | 67.4% | 70.8% |
+
+53% of the fine-tuned 1.7B's programs were malformed, e.g. `subtract(73,260, 57,768)`: TAT-QA writes thousands
+separators, FinQA never does, and the program language reads each comma as a new argument. The reasoning transferred;
+a surface convention missing from the training data did not. The stripped scores are post-hoc (the fix came from this
+error analysis), so both are reported; the remedy belongs in training (numbers in several formats) or in a
+normalisation step before execution.
+
+### What I would do next
+- Add number-format variety to the SFT data and re-test TAT-QA without any post-hoc fix.
+- GRPO on the 4B student, whose pass@8 leaves 8 points of headroom above its greedy accuracy.
+- Share the prompt's forward pass across each GRPO group to cut training time per step.
+
+### Reproduce
+Notebooks: `kaggle_finreason_baselines`, `colab_finreason_sft`, `colab_finreason_grpo`, `colab_finreason_more`
+(each with a smoke mode; results land in Google Drive and resume after a disconnect). Scripts: `finqa_eval.py`,
+`finqa_sft.py` (`--method lora|qlora|full`), `finqa_grpo.py`, `tatqa_eval.py`, `finqa_compare.py` (paired tests).
+Output tokens/s in the result tables depends on the GPU (Kaggle T4 for the baselines, Colab A100/L4 for the rest),
+so compare speed only within one GPU.
+
+## Custom kernel: fused RMSNorm in Triton
 
 `src/lifecycle/kernels/rmsnorm.py` fuses RMSNorm into one forward and one backward kernel. RMSNorm is memory-bound: PyTorch eager runs it as several kernels, each reading and writing the whole tensor, so fusing it cuts memory traffic. The backward reduces the weight gradient without atomics (strided rows per program, partial sums, one final sum).
 
@@ -88,10 +199,16 @@ preferences.
   large sizes, but trails at smaller token counts. Run: `python scripts/bench_rmsnorm.py` (notebook
   `notebooks/kaggle_triton_rmsnorm.ipynb`).
 
+## Pre-training code (built and tested on CPU, not run at scale)
+`src/lifecycle/`: data curation (quality rules, MinHash near-dedup, 13-gram decontamination), a 16k byte-level BPE
+tokenizer, and a Llama-style GPT (RMSNorm, RoPE, SwiGLU) with a compute scaling-law fit; the kernel above was
+benchmarked inside this GPT's training step.
+
 ## Layout
 ```
-src/lifecycle/   curate.py (stage 1), tokenizer.py (2), model.py + scaling.py (3)
-src/rllab/       reward, data and GRPO math for stages 5-8
-scripts/         prepare_data.py, pretrain.py, scaling_report.py
-tests/           every stage tested on CPU (causal masking, RoPE, learning, scaling fit, filters, dedup, decontamination)
+src/finreason/   program.py (executor), finqa.py, tatqa.py, verifier.py, env.py, evaluate.py, sft.py, grpo.py
+src/lifecycle/   curate.py, tokenizer.py, model.py, scaling.py, kernels/rmsnorm.py
+scripts/         finqa_* and tatqa_* (audit, red-team, eval, SFT, GRPO, reports, paired comparisons), bench_rmsnorm.py
+notebooks/       Kaggle and Colab runners with smoke modes
+tests/           CPU tests: executor, verifier exploits, rewards, SFT masking, GRPO update direction, TAT-QA scoring, kernels
 ```
