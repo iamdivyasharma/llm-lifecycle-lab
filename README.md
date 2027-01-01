@@ -20,6 +20,8 @@ comparison is paired on the same questions with a 95% bootstrap interval and an 
 | Qwen3-1.7B after SFT + GRPO | 56.8% | 69.7% (no significant gain greedy; see 7) |
 | **Qwen3-4B after LoRA SFT** | **73.8%**: +16.8 over the 8B | **75.3%** |
 
+![FinQA test accuracy: fine-tuned small models vs prompted larger ones](results/finreason/figures/finqa_models.png)
+
 "Answer from executed program" takes the number from running the model's calculation, as a system with a calculator
 tool would, instead of the number the model typed; the two differ when the model writes the right calculation and
 does the arithmetic wrong.
@@ -116,6 +118,8 @@ At 1.7B parameters the weights are a small part of training memory, so QLoRA's 4
 adapters learn against a quantised model but are deployed on the 16-bit one. QLoRA is for models that do not fit in
 16-bit; LoRA is the right default here.
 
+![Full fine-tuning vs LoRA vs QLoRA: accuracy, memory and file size](results/finreason/figures/finetuning_methods.png)
+
 ### 6. A larger student
 
 The same LoRA SFT on Qwen3-4B-Instruct-2507: 46.8% -> 73.8% strict, 49.0% -> 75.3% executed; +16.8 strict over
@@ -138,6 +142,8 @@ excluded. The best step is chosen on 300 dev questions only. 84 steps, 123 minut
 | Dev, majority vote of 8 | 68.8% | 70.5% |
 | TAT-QA, greedy, separators stripped | 72.3% | 75.1% (+2.8, p = 0.009) |
 
+![GRPO raised per-sample accuracy but not pass@8](results/finreason/figures/grpo_sharpening.png)
+
 GRPO concentrated probability on answers the SFT model could already reach (pass@8 flat), the pattern reported by
 Yue et al. (2025) for RL with verifiable rewards. Greedy decoding already picked those answers, so it barely moved;
 sampling became far more reliable, removing the need for majority voting. Monitoring ([curves](results/finreason/grpo/curves.png),
@@ -146,6 +152,8 @@ fell 66% -> 28% as groups became unanimous; KL to the SFT model stayed under 0.0
 length flat at ~30 tokens (no length hacking). Training took 77 s per step against 7.6 s of sampling because each of
 the 8 completions re-encodes its ~1,400-token prompt; sharing that prefix across the group is the obvious speed-up.
 Raising the ceiling needs a stronger student (section 6), not more RL.
+
+![GRPO training curves: reward, learning signal, gradient norm, length, KL, dev accuracy](results/finreason/grpo/curves.png)
 
 ### 8. Out of distribution: TAT-QA ([tatqa/](results/finreason/tatqa/))
 
@@ -159,6 +167,8 @@ annotators. Scored with the same grounding rules, adapted to TAT-QA's 2-decimal 
 | Qwen3-1.7B SFT + GRPO | 37.5% | 75.1% |
 | Qwen3-4B SFT | 43.9% | 77.7% (+7.0 vs Qwen3-8B, p < 0.001) |
 | Qwen3-8B-AWQ, untuned | 67.4% | 70.8% |
+
+![TAT-QA: strict scoring vs thousands separators stripped](results/finreason/figures/tatqa_transfer.png)
 
 53% of the fine-tuned 1.7B's programs were malformed, e.g. `subtract(73,260, 57,768)`: TAT-QA writes thousands
 separators, FinQA never does, and the program language reads each comma as a new argument. The reasoning transferred;
@@ -193,6 +203,8 @@ so compare speed only within one GPU.
 | Effective bandwidth | 67-76% of the T4's 320 GB/s peak; eager reaches about 8% |
 | Max abs error vs an fp32 reference | 2.0e-3 (eager: 3.6e-3 to 4.1e-3) |
 | End to end: one training step of the size-L GPT, batch 16 | 246.8 to 218.8 ms, +12.8% tokens/s |
+
+![Effective bandwidth of RMSNorm implementations on a T4](results/kernels/rmsnorm_bandwidth.png)
 
   Eager runs RMSNorm as several kernels, each reading and writing the whole tensor, plus fp32 casts; the fused kernel
   reads and writes once, which is why it sits near the bandwidth roof. `torch.compile` also fuses and nearly matches at
