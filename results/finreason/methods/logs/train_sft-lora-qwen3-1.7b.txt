@@ -1,0 +1,34 @@
+
+===== Thu Dec 31 16:57:02 2026 NVIDIA L4 python scripts/finqa_sft.py --model Qwen/Qwen3-1.7B --method lora   --cache /content/drive/MyDrive/finreason_more/data --out /content/drive/MyDrive/finreason_more/runs/sft-lora-qwen3-1.7b --merged-out /content/drive/MyDrive/finreason_more/models/sft-lora-qwen3-1.7b
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [00:12<00:12, 12.97s/it]Fetching 2 files: 100%|██████████| 2/2 [00:12<00:00,  6.48s/it]
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 5370.34it/s]
+/usr/local/lib/python3.13/dist-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+6145 examples (106 too long), 909 batches, 455 optimizer steps, bf16
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+{"step": 1, "loss": 4.740093231201172, "lr": 3.0768864051528854e-05, "tokens_per_s": 1418.561650379434}
+{"step": 20, "loss": 0.4186164438724518, "lr": 0.00019904804439875633, "tokens_per_s": 1607.41504993976}
+{"step": 40, "loss": 0.20605994760990143, "lr": 0.00019621030198436006, "tokens_per_s": 1610.4005149421039}
+{"step": 60, "loss": 0.14757847785949707, "lr": 0.00019154080085253666, "tokens_per_s": 1610.2735791653581}
+{"step": 80, "loss": 0.2763051688671112, "lr": 0.00018512844415843514, "tokens_per_s": 1609.4673696009368}
+{"step": 100, "loss": 0.20282740890979767, "lr": 0.00017709531747949796, "tokens_per_s": 1606.9834448154206}
+{"step": 120, "loss": 0.1660614013671875, "lr": 0.00016759436441447545, "tokens_per_s": 1606.178365959108}
+{"step": 140, "loss": 0.19129222631454468, "lr": 0.0001568064746731156, "tokens_per_s": 1611.4882093252902}
+{"step": 160, "loss": 0.3397243320941925, "lr": 0.00014493704009671613, "tokens_per_s": 1606.7944867694894}
+{"step": 180, "loss": 0.12868502736091614, "lr": 0.00013221204417984908, "tokens_per_s": 1610.6676623427918}
+{"step": 200, "loss": 0.11822112649679184, "lr": 0.00011887375954529168, "tokens_per_s": 1612.9968850811129}
+{"step": 220, "loss": 0.1969827562570572, "lr": 0.00010517613528842094, "tokens_per_s": 1611.0704623818765}
+{"step": 240, "loss": 0.23818178474903107, "lr": 9.137996201193808e-05, "tokens_per_s": 1611.3172936848523}
+{"step": 260, "loss": 0.2670115530490875, "lr": 7.774790660436858e-05, "tokens_per_s": 1609.7487120892033}
+{"step": 280, "loss": 0.222517192363739, "lr": 6.453951129574646e-05, "tokens_per_s": 1610.9832331129933}
+{"step": 300, "loss": 0.34317994117736816, "lr": 5.200625220402139e-05, "tokens_per_s": 1612.8449880751007}
+{"step": 320, "loss": 0.2150740623474121, "lr": 4.038675145307747e-05, "tokens_per_s": 1611.0315460587765}
+{"step": 340, "loss": 0.4047260880470276, "lr": 2.9902234019385057e-05, "tokens_per_s": 1611.1762807043385}
+{"step": 360, "loss": 0.29744067788124084, "lr": 2.0752315804890953e-05, "tokens_per_s": 1610.6691016225448}
+{"step": 380, "loss": 0.23845544457435608, "lr": 1.311120312749935e-05, "tokens_per_s": 1608.737832865071}
+{"step": 400, "loss": 0.14619922637939453, "lr": 7.124375987469767e-06, "tokens_per_s": 1608.3807923384854}
+{"step": 420, "loss": 0.10710114985704422, "lr": 2.905818257394799e-06, "tokens_per_s": 1607.0997079160054}
+{"step": 440, "loss": 0.2290564477443695, "lr": 5.358475304807264e-07, "tokens_per_s": 1608.206749213407}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:12<00:00, 12.57s/it]Writing model shards: 100%|██████████| 1/1 [00:12<00:00, 12.57s/it]
+merged model saved to /content/drive/MyDrive/finreason_more/models/sft-lora-qwen3-1.7b

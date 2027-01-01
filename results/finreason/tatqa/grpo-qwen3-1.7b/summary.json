@@ -1,0 +1,80 @@
+{
+ "config": {
+  "model": "/content/drive/MyDrive/finreason_grpo/model_grpo",
+  "shots": 0,
+  "limit": 0,
+  "max_tokens": 512,
+  "dataset": "tatqa-dev-arithmetic"
+ },
+ "model": "Qwen3-1.7B + SFT + GRPO",
+ "questions": 718,
+ "split": "tatqa-dev",
+ "samples_per_question": 1,
+ "accuracy": 0.30362116991643456,
+ "accuracy_executed_answer": 0.3746518105849582,
+ "executed_by_scale": {
+  "billion": [
+   0.7142857142857143,
+   7
+  ],
+  "million": [
+   0.5153374233128835,
+   163
+  ],
+  "none": [
+   0.28431372549019607,
+   102
+  ],
+  "percent": [
+   0.4674329501915709,
+   261
+  ],
+  "thousand": [
+   0.15675675675675677,
+   185
+  ]
+ },
+ "program_line_rate": 1.0,
+ "output_tokens_per_s": 977.0977590555229,
+ "reasons": {
+  "correct": 218,
+  "program error: subtract takes 2 arguments, got 4": 180,
+  "program error: add takes 2 arguments, got 4": 92,
+  "wrong value": 83,
+  "Answer line disagrees with the program": 51,
+  "program error: divide takes 2 arguments, got 4": 15,
+  "program error: subtract takes 2 arguments, got 6": 13,
+  "program error: add takes 2 arguments, got 3": 10,
+  "program error: divide takes 2 arguments, got 3": 7,
+  "program error: subtract takes 2 arguments, got 3": 6,
+  "program error: subtract takes 2 arguments, got 5": 6,
+  "program error: add takes 2 arguments, got 6": 5,
+  "program error: divide takes 2 arguments, got 5": 4,
+  "program error: divide takes 2 arguments, got 6": 3,
+  "number not in the report: 0": 2,
+  "program error: no table row named 'Selling'": 1,
+  "program error: row 'Tax exempt interest income' has non-numeric cells": 1,
+  "number not in the report: 3.444": 1,
+  "number not in the report: 11": 1,
+  "number not in the report: 55": 1,
+  "number not in the report: 1.0389": 1,
+  "number not in the report: 914.4": 1,
+  "number not in the report: 12.533": 1,
+  "program error: row 'Depreciation and amortization' has non-numeric cells": 1,
+  "uses no number from the report": 1,
+  "number not in the report: 12": 1,
+  "program error: row 'Net cash used in investing activities' has non-numeric cells": 1,
+  "number not in the report: 366": 1,
+  "program error: row 'Cost of sales' has non-numeric cells": 1,
+  "program error: row 'Gross profit' has non-numeric cells": 1,
+  "program error: row 'Gross margin (as percentage of net revenues)' has non-numeric cells": 1,
+  "program error: no table row named 'Low'": 1,
+  "number not in the report: 344": 1,
+  "number not in the report: 496": 1,
+  "number not in the report: 1.429": 1,
+  "program error: multiply takes 2 arguments, got 3": 1,
+  "number not in the report: 303.6": 1,
+  "program error: row 'GAAP-based Professional Service and Other Gross Margin %' has non-numeric cells": 1
+ },
+ "wall_s": 22.933222179999575
+}

@@ -13,6 +13,7 @@ while FinQA-style programs give fractions (-0.2222).
 from __future__ import annotations
 
 import json
+import re
 import urllib.request
 from pathlib import Path
 
@@ -51,6 +52,25 @@ def tat_match(value: float, gold: float, scale: str) -> bool:
     tol = 0.5 * 10 ** -_decimals(gold) + 1e-9
     cands = [value, value * 100] if scale == "percent" else [value]
     return any(abs(c - gold) <= tol for c in cands)
+
+
+_THOUSANDS = re.compile(r"(?<![\d.])\d{1,3}(?:,\d{3})+(?:\.\d+)?(?!\d)")
+
+
+def strip_thousands(completion: str) -> str:
+    """Remove thousands separators inside the Program line only (73,260 -> 73260).
+
+    TAT-QA tables write numbers with separators and FinQA's never do, so FinQA-trained models copy them into
+    subtract(73,260, 57,768), which the program language reads as four arguments. Found by error analysis of
+    the TAT-QA results, so it is reported as a separate, post-hoc number next to the strict score; a deployed
+    system would apply it before executing, like the calculator itself.
+    """
+    out = []
+    for ln in completion.splitlines():
+        if ln.strip().lower().startswith("program:"):
+            ln = _THOUSANDS.sub(lambda m: m.group(0).replace(",", ""), ln)
+        out.append(ln)
+    return "\n".join(out)
 
 
 def score(ex: Example, scale: str, completion: str) -> dict:

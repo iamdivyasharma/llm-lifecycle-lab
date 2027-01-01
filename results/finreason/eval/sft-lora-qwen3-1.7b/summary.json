@@ -1,0 +1,34 @@
+{
+ "questions": 1147,
+ "samples_per_question": 1,
+ "accuracy": 0.5710549258936356,
+ "accuracy_numeric": 0.5643300798580302,
+ "accuracy_plain_finqa_rule": 0.6843940714908456,
+ "accuracy_executed_answer": 0.6948561464690497,
+ "program_line_rate": 1.0,
+ "reasons": {
+  "correct": 655,
+  "wrong value": 346,
+  "Answer line disagrees with the program": 142,
+  "program error: row 'furniture fixtures and equipment' has non-numeric cells": 1,
+  "result does not depend on the report": 1,
+  "number not in the report: 938.55": 1,
+  "program error: bad reference #5": 1
+ },
+ "config": {
+  "model": "/content/drive/MyDrive/finreason_more/models/sft-lora-qwen3-1.7b",
+  "split": "test",
+  "limit": 0,
+  "n": 1,
+  "temperature": 0.0,
+  "max_tokens": 512,
+  "base": false,
+  "shots": 0
+ },
+ "model": "fine-tuned: sft-lora-qwen3-1.7b",
+ "split": "test",
+ "temperature": 0.0,
+ "wall_s": 89.20547159499984,
+ "output_tokens": 33996,
+ "output_tokens_per_s": 381.097699414052
+}

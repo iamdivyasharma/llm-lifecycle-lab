@@ -1,0 +1,87 @@
+{
+ "config": {
+  "model": "/content/drive/MyDrive/finreason_more/models/sft-qwen3-4b",
+  "shots": 0,
+  "limit": 0,
+  "max_tokens": 512,
+  "dataset": "tatqa-dev-arithmetic"
+ },
+ "model": "fine-tuned: sft-qwen3-4b",
+ "questions": 718,
+ "split": "tatqa-dev",
+ "samples_per_question": 1,
+ "accuracy": 0.4233983286908078,
+ "accuracy_executed_answer": 0.4387186629526462,
+ "executed_by_scale": {
+  "billion": [
+   0.7142857142857143,
+   7
+  ],
+  "million": [
+   0.5276073619631901,
+   163
+  ],
+  "none": [
+   0.3333333333333333,
+   102
+  ],
+  "percent": [
+   0.5670498084291188,
+   261
+  ],
+  "thousand": [
+   0.22702702702702704,
+   185
+  ]
+ },
+ "program_line_rate": 1.0,
+ "output_tokens_per_s": 427.7642204282372,
+ "reasons": {
+  "correct": 304,
+  "program error: subtract takes 2 arguments, got 4": 162,
+  "program error: add takes 2 arguments, got 4": 79,
+  "wrong value": 72,
+  "program error: divide takes 2 arguments, got 4": 19,
+  "program error: subtract takes 2 arguments, got 6": 12,
+  "Answer line disagrees with the program": 11,
+  "program error: add takes 2 arguments, got 3": 7,
+  "program error: subtract takes 2 arguments, got 3": 5,
+  "program error: divide takes 2 arguments, got 5": 4,
+  "program error: add takes 2 arguments, got 6": 4,
+  "program error: multiply takes 2 arguments, got 3": 2,
+  "number not in the report: 1791.790": 2,
+  "program error: subtract takes 2 arguments, got 5": 2,
+  "number not in the report: 944.468": 2,
+  "program error: divide takes 2 arguments, got 3": 2,
+  "number not in the report: 9.819": 1,
+  "program error: no table row named 'Selling'": 1,
+  "number not in the report: 0": 1,
+  "program error: row 'Tax exempt interest income' has non-numeric cells": 1,
+  "number not in the report: 1.686902": 1,
+  "program error: row 'Net cash used in financing activities' has non-numeric cells": 1,
+  "program error: no table row named 'Common Stock Price Range 2018'": 1,
+  "number not in the report: 9.75": 1,
+  "program error: row 'Realized losses' has non-numeric cells": 1,
+  "number not in the report: 7.496012": 1,
+  "number not in the report: 175.450": 1,
+  "number not in the report: 1.389": 1,
+  "program error: no table row named 'Cash'": 1,
+  "number not in the report: 9.5384": 1,
+  "number not in the report: 60.080": 1,
+  "number not in the report: 360.855": 1,
+  "program error: row 'depreciation and amortization' has non-numeric cells": 1,
+  "number not in the report: 1.910": 1,
+  "number not in the report: 14.740": 1,
+  "program error: row 'Allowance for doubtful accounts' has non-numeric cells": 1,
+  "program error: row 'Net cash used in investing activities' has non-numeric cells": 1,
+  "program error: subtract takes 2 arguments, got 8": 1,
+  "program error: row 'Cost of sales' has non-numeric cells": 1,
+  "program error: row 'Gross profit' has non-numeric cells": 1,
+  "program error: row 'gross margin (as percentage of net revenues)' has non-numeric cells": 1,
+  "program error: no table row named '2019'": 1,
+  "program error: divide takes 2 arguments, got 6": 1,
+  "program error: multiply takes 2 arguments, got 6": 1,
+  "program error: row 'GAAP-based Professional Service and Other Gross Margin %' has non-numeric cells": 1
+ },
+ "wall_s": 52.12918457199703
+}

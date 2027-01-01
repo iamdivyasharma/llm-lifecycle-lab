@@ -1,0 +1,19 @@
+{
+ "train_sft-lora-qwen3-1.7b": 4367.397322654724,
+ "test_sft-lora-qwen3-1.7b": 331.19669365882874,
+ "train_sft-qlora-qwen3-1.7b": 2567.110651731491,
+ "test_sft-qlora-qwen3-1.7b": 319.9371500015259,
+ "train_sft-full-qwen3-1.7b": 4241.777456283569,
+ "test_sft-full-qwen3-1.7b": 204.67744493484497,
+ "tatqa_qwen3-1.7b": 137.7221806049347,
+ "tatqa_qwen3-8b-awq": 263.1774230003357,
+ "tatqa_qwen3-4b-instruct-2507": 226.1603102684021,
+ "tatqa_sft-qwen3-1.7b": 181.08918499946594,
+ "tatqa_grpo-qwen3-1.7b": 167.19739770889282,
+ "tatqa_sft-full-qwen3-1.7b": 102.88609099388123,
+ "tatqa_sft-qlora-qwen3-1.7b": 62.123223304748535,
+ "train_sft-qwen3-4b": 9370.41904091835,
+ "test_sft-qwen3-4b": 356.7807002067566,
+ "pilot_sft-qwen3-4b": 195.3869183063507,
+ "tatqa_sft-qwen3-4b": 102.59396243095398
+}

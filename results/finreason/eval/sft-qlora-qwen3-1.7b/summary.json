@@ -1,0 +1,36 @@
+{
+ "questions": 1147,
+ "samples_per_question": 1,
+ "accuracy": 0.5353095030514385,
+ "accuracy_numeric": 0.5279503105590062,
+ "accuracy_plain_finqa_rule": 0.6495204882301656,
+ "accuracy_executed_answer": 0.6634699215344376,
+ "program_line_rate": 1.0,
+ "reasons": {
+  "correct": 614,
+  "wrong value": 380,
+  "Answer line disagrees with the program": 147,
+  "result does not depend on the report": 1,
+  "number not in the report: 42.4": 1,
+  "program error: not a number: '252.0 + 65.7 + 16.1'": 1,
+  "number not in the report: 938.55": 1,
+  "number not in the report: 5.2": 1,
+  "program error: bad reference #2": 1
+ },
+ "config": {
+  "model": "/content/drive/MyDrive/finreason_more/models/sft-qlora-qwen3-1.7b",
+  "split": "test",
+  "limit": 0,
+  "n": 1,
+  "temperature": 0.0,
+  "max_tokens": 512,
+  "base": false,
+  "shots": 0
+ },
+ "model": "fine-tuned: sft-qlora-qwen3-1.7b",
+ "split": "test",
+ "temperature": 0.0,
+ "wall_s": 93.91649127900018,
+ "output_tokens": 34166,
+ "output_tokens_per_s": 363.791273872255
+}

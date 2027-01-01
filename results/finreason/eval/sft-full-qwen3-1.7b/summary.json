@@ -1,0 +1,35 @@
+{
+ "questions": 1147,
+ "samples_per_question": 1,
+ "accuracy": 0.5815170008718396,
+ "accuracy_numeric": 0.5758651286601597,
+ "accuracy_plain_finqa_rule": 0.7000871839581517,
+ "accuracy_executed_answer": 0.7105492589363557,
+ "program_line_rate": 1.0,
+ "reasons": {
+  "correct": 667,
+  "wrong value": 325,
+  "Answer line disagrees with the program": 148,
+  "result does not depend on the report": 3,
+  "program error: no table row named 'commercial mortgage recourse obligations'": 1,
+  "number not in the report: 938.55": 1,
+  "number not in the report: 0.001": 1,
+  "number not in the report: 11000000": 1
+ },
+ "config": {
+  "model": "/content/drive/MyDrive/finreason_more/models/sft-full-qwen3-1.7b",
+  "split": "test",
+  "limit": 0,
+  "n": 1,
+  "temperature": 0.0,
+  "max_tokens": 512,
+  "base": false,
+  "shots": 0
+ },
+ "model": "fine-tuned: sft-full-qwen3-1.7b",
+ "split": "test",
+ "temperature": 0.0,
+ "wall_s": 98.97961145599947,
+ "output_tokens": 34726,
+ "output_tokens_per_s": 350.83993045817465
+}

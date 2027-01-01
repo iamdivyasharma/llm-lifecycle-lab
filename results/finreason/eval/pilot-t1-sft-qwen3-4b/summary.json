@@ -1,0 +1,36 @@
+{
+ "questions": 300,
+ "samples_per_question": 8,
+ "accuracy": 0.6466666666666666,
+ "accuracy_numeric": 0.6476510067114094,
+ "accuracy_plain_finqa_rule": 0.6533333333333333,
+ "accuracy_executed_answer": 0.67,
+ "program_line_rate": 1.0,
+ "reasons": {
+  "correct": 194,
+  "wrong value": 96,
+  "Answer line disagrees with the program": 7,
+  "program error: not a number: 'const_0.2%'": 1,
+  "program error: not a number: 'const_6.9%'": 1,
+  "number not in the report: 1216": 1
+ },
+ "pass@8": 0.8187919463087249,
+ "mean_sample_accuracy": 0.6216442953020134,
+ "informative_share": 0.4597315436241611,
+ "config": {
+  "model": "/content/drive/MyDrive/finreason_more/models/sft-qwen3-4b",
+  "split": "dev",
+  "limit": 300,
+  "n": 8,
+  "temperature": 1.0,
+  "max_tokens": 512,
+  "base": false,
+  "shots": 0
+ },
+ "model": "fine-tuned: sft-qwen3-4b",
+ "split": "dev",
+ "temperature": 1.0,
+ "wall_s": 142.61299866599802,
+ "output_tokens": 73542,
+ "output_tokens_per_s": 515.6752938926455
+}

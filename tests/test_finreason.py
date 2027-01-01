@@ -257,3 +257,12 @@ def test_tatqa_scoring_handles_percent_units_and_two_decimal_gold():
     assert not score(ex, "percent", "Program: subtract(44.1, 99.9), divide(#0, 56.7)\nAnswer: -1")["correct_executed"]
     assert tat_match(-0.22222, -22.22, "percent") and not tat_match(-0.22222, -22.22, "million")
     assert tat_match(-12.6000001, -12.6, "million") and not tat_match(-12.7, -12.6, "million")
+
+
+def test_tatqa_thousands_separators_are_stripped_only_in_the_program_line():
+    from finreason.tatqa import strip_thousands
+
+    t = "Program: subtract(73,260, 57,768), divide(#0, 57,768)\nAnswer: 15,492"
+    assert strip_thousands(t) == "Program: subtract(73260, 57768), divide(#0, 57768)\nAnswer: 15,492"
+    assert strip_thousands("Program: add(1.5, 2), multiply(#0, 1,000.25)") == "Program: add(1.5, 2), multiply(#0, 1000.25)"
+    assert strip_thousands("Program: subtract(12, 345)") == "Program: subtract(12, 345)"  # ordinary arguments untouched

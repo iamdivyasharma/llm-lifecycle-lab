@@ -1,0 +1,42 @@
+
+===== Thu Dec 31 18:15:18 2026 NVIDIA L4 python scripts/finqa_sft.py --model Qwen/Qwen3-1.7B --method qlora   --cache /content/drive/MyDrive/finreason_more/data --out /content/drive/MyDrive/finreason_more/runs/sft-qlora-qwen3-1.7b --merged-out /content/drive/MyDrive/finreason_more/models/sft-qlora-qwen3-1.7b
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   0%|          | 1/311 [00:00<00:48,  6.36it/s]Loading weights:   1%|          | 2/311 [00:00<00:48,  6.32it/s]Loading weights:   4%|▍         | 13/311 [00:00<00:07, 42.14it/s]Loading weights:  14%|█▍        | 43/311 [00:00<00:02, 127.01it/s]Loading weights:  23%|██▎       | 72/311 [00:00<00:01, 178.59it/s]Loading weights:  34%|███▍      | 105/311 [00:00<00:00, 221.53it/s]Loading weights:  44%|████▍     | 138/311 [00:00<00:00, 250.15it/s]Loading weights:  55%|█████▍    | 171/311 [00:00<00:00, 268.15it/s]Loading weights:  66%|██████▌   | 204/311 [00:01<00:00, 281.38it/s]Loading weights:  76%|███████▌  | 237/311 [00:01<00:00, 291.92it/s]Loading weights:  87%|████████▋ | 270/311 [00:01<00:00, 298.26it/s]Loading weights:  97%|█████████▋| 302/311 [00:01<00:00, 304.58it/s]Loading weights: 100%|██████████| 311/311 [00:01<00:00, 226.29it/s]
+6145 examples (106 too long), 909 batches, 455 optimizer steps, bf16
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+{"step": 1, "loss": 7.022327899932861, "lr": 3.0768864051528854e-05, "tokens_per_s": 1171.6868063609218}
+{"step": 20, "loss": 0.44037696719169617, "lr": 0.00019904804439875633, "tokens_per_s": 1252.6631218101654}
+{"step": 40, "loss": 0.24894283711910248, "lr": 0.00019621030198436006, "tokens_per_s": 1254.3452462964979}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+{"step": 60, "loss": 0.16275498270988464, "lr": 0.00019154080085253666, "tokens_per_s": 1254.0503928293704}
+{"step": 80, "loss": 0.3340179920196533, "lr": 0.00018512844415843514, "tokens_per_s": 1253.7929071669175}
+{"step": 100, "loss": 0.21372465789318085, "lr": 0.00017709531747949796, "tokens_per_s": 1252.1049092591104}
+{"step": 120, "loss": 0.22095365822315216, "lr": 0.00016759436441447545, "tokens_per_s": 1251.798582005581}
+{"step": 140, "loss": 0.20392826199531555, "lr": 0.0001568064746731156, "tokens_per_s": 1255.3918922294376}
+{"step": 160, "loss": 0.32150331139564514, "lr": 0.00014493704009671613, "tokens_per_s": 1252.2648053579044}
+{"step": 180, "loss": 0.16948729753494263, "lr": 0.00013221204417984908, "tokens_per_s": 1254.9743866833905}
+{"step": 200, "loss": 0.14084094762802124, "lr": 0.00011887375954529168, "tokens_per_s": 1256.4720424862908}
+{"step": 220, "loss": 0.19402645528316498, "lr": 0.00010517613528842094, "tokens_per_s": 1255.062151566948}
+{"step": 240, "loss": 0.21949540078639984, "lr": 9.137996201193808e-05, "tokens_per_s": 1255.1475547603293}
+{"step": 260, "loss": 0.2927089035511017, "lr": 7.774790660436858e-05, "tokens_per_s": 1254.1615841383996}
+{"step": 280, "loss": 0.2466781586408615, "lr": 6.453951129574646e-05, "tokens_per_s": 1255.0087456888275}
+
+===== Fri Jan  1 04:40:59 2027 NVIDIA L4 python scripts/finqa_sft.py --model Qwen/Qwen3-1.7B --method qlora   --cache /content/drive/MyDrive/finreason_more/data --out /content/drive/MyDrive/finreason_more/runs/sft-qlora-qwen3-1.7b --merged-out /content/drive/MyDrive/finreason_more/models/sft-qlora-qwen3-1.7b
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [00:13<00:13, 13.20s/it]Fetching 2 files: 100%|██████████| 2/2 [00:13<00:00,  6.60s/it]
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   0%|          | 1/311 [00:00<00:49,  6.32it/s]Loading weights:   1%|          | 2/311 [00:00<00:48,  6.38it/s]Loading weights:   5%|▍         | 15/311 [00:00<00:06, 48.54it/s]Loading weights:  16%|█▌        | 49/311 [00:00<00:01, 141.34it/s]Loading weights:  27%|██▋       | 83/311 [00:00<00:01, 200.19it/s]Loading weights:  38%|███▊      | 119/311 [00:00<00:00, 248.05it/s]Loading weights:  49%|████▉     | 153/311 [00:00<00:00, 274.11it/s]Loading weights:  60%|██████    | 188/311 [00:00<00:00, 295.17it/s]Loading weights:  71%|███████▏  | 222/311 [00:01<00:00, 307.52it/s]Loading weights:  83%|████████▎ | 257/311 [00:01<00:00, 313.73it/s]Loading weights:  94%|█████████▎| 291/311 [00:01<00:00, 315.64it/s]Loading weights: 100%|██████████| 311/311 [00:01<00:00, 238.65it/s]
+6145 examples (106 too long), 909 batches, 455 optimizer steps, bf16
+resumed at optimizer step 250 of 455
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+{"step": 260, "loss": 0.29371947050094604, "lr": 7.774790660436858e-05, "tokens_per_s": 1166.6031128397872}
+{"step": 280, "loss": 0.24589362740516663, "lr": 6.453951129574646e-05, "tokens_per_s": 1233.3603928287387}
+{"step": 300, "loss": 0.29918837547302246, "lr": 5.200625220402139e-05, "tokens_per_s": 1250.5914898969909}
+{"step": 320, "loss": 0.20373336970806122, "lr": 4.038675145307747e-05, "tokens_per_s": 1245.643727571544}
+{"step": 340, "loss": 0.40171346068382263, "lr": 2.9902234019385057e-05, "tokens_per_s": 1248.9142961978262}
+{"step": 360, "loss": 0.3004215657711029, "lr": 2.0752315804890953e-05, "tokens_per_s": 1249.5158400702776}
+{"step": 380, "loss": 0.2454088181257248, "lr": 1.311120312749935e-05, "tokens_per_s": 1247.3317273109153}
+{"step": 400, "loss": 0.14627046883106232, "lr": 7.124375987469767e-06, "tokens_per_s": 1247.9765300049212}
+{"step": 420, "loss": 0.11066463589668274, "lr": 2.905818257394799e-06, "tokens_per_s": 1246.9901312048235}
+{"step": 440, "loss": 0.2504185438156128, "lr": 5.358475304807264e-07, "tokens_per_s": 1249.6664498465457}
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 6342.68it/s]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:11<00:00, 11.16s/it]Writing model shards: 100%|██████████| 1/1 [00:11<00:00, 11.16s/it]
+merged model saved to /content/drive/MyDrive/finreason_more/models/sft-qlora-qwen3-1.7b
