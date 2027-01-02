@@ -12,6 +12,17 @@ S&P 500 earnings reports, each with a gold calculation): a grader that cannot be
 8B, SFT, GRPO, full fine-tuning vs LoRA vs QLoRA, a larger student, and an out-of-distribution test on TAT-QA. Every
 comparison is paired on the same questions with a 95% bootstrap interval and an exact McNemar test.
 
+```mermaid
+flowchart LR
+    D["FinQA: 8,281 questions<br/>over earnings reports"] --> E["RL environment:<br/>model writes a program"]
+    E --> V["Grader: runs the program,<br/>checks every number is in the report"]
+    V --> B["7 baselines<br/>0.6B to 8B"]
+    V --> S["LoRA SFT<br/>1.7B and 4B"]
+    S --> G["GRPO<br/>reward = grader"]
+    S --> M["Full vs LoRA<br/>vs QLoRA"]
+    B & S & G & M --> T["FinQA test + TAT-QA<br/>out of distribution<br/>bootstrap CI + McNemar"]
+```
+
 | Result (FinQA test, 1,147 questions) | Strict | Answer from executed program |
 | --- | --- | --- |
 | Qwen3-1.7B, prompted with 3 worked examples | 26.3% | 36.6% |
