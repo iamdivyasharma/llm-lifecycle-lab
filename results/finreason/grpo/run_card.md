@@ -35,7 +35,7 @@
 | eval_test_sft_seed2 | 3.2 |
 | **total** | **279.6** |
 
-Estimated Colab compute units: 8.0 (at 1.71 units/hour)
+Estimated GPU compute units: 8.0 (at 1.71 units/hour)
 
 ![curves](curves.png)
 

@@ -1,6 +1,6 @@
 """SFT of a small model on FinQA train (gold calculations), then a merged 16-bit model for vLLM evaluation.
 
-    python scripts/finqa_sft.py --model Qwen/Qwen3-1.7B --method lora --out runs/sft --merged-out /kaggle/working/model_sft
+    python scripts/finqa_sft.py --model Qwen/Qwen3-1.7B --method lora --out runs/sft --merged-out runs/model_sft
 
 --method: lora (16-bit base, adapters on every linear layer), qlora (the same adapters on a 4-bit NF4 base, double
 quantization, as in Dettmers et al. 2023; merged into the 16-bit base afterwards, the usual way to deploy), or
@@ -117,7 +117,7 @@ def main() -> None:
     pad = tok.pad_token_id if tok.pad_token_id is not None else tok.eos_token_id
     splits, start = 0, 0
     ck = a.out / "ckpt"
-    if (ck / "state.pt").exists():  # resume after a disconnect (Colab): same batch order, same optimizer state
+    if (ck / "state.pt").exists():  # resume after a disconnect: same batch order, same optimizer state
         from peft import set_peft_model_state_dict
         from safetensors.torch import load_file
         st = torch.load(ck / "state.pt", weights_only=False)

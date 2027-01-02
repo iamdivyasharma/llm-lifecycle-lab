@@ -1,7 +1,7 @@
 # Full fine-tuning vs LoRA vs QLoRA, and a 4B student
 
 All runs: Qwen3 SFT on the 6,145 FinQA training questions (gold calculations), 1 epoch, same batches, loss and seed;
-evaluated greedy on the 1,147 test questions with verifier v2. Colab L4 (bf16). Table: [methods.md](methods.md).
+evaluated greedy on the 1,147 test questions with verifier v2. NVIDIA L4 (bf16). Table: [methods.md](methods.md).
 
 | Method (Qwen3-1.7B) | Trained weights | Peak memory | Tokens/s | File to ship | Strict | Executed answer |
 | --- | --- | --- | --- | --- | --- | --- |

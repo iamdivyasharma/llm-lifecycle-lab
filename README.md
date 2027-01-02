@@ -1,6 +1,6 @@
 # llm-lifecycle-lab
 
-Post-training and efficiency work on small open models, on free or cheap GPUs (Kaggle T4, Colab L4/A100).
+Post-training and efficiency work on small open models, on NVIDIA A100, L4 and T4 GPUs.
 The main project is **FinReason**; the repository also holds a custom Triton kernel and CPU-tested code for
 pre-training a small GPT from scratch.
 
@@ -106,7 +106,7 @@ answer tokens only, no worked examples at test time. Qwen3-1.7B: 26.3% -> 56.0% 
 36.6% -> 69.0% executed. Against Qwen3-8B: -1.0 strict (p = 0.53, a tie), +7.8 executed (p = 1e-8). Three seeds:
 56.7 ± 0.7% strict, 69.0 ± 0.2% executed. No test question comes from a report page used in training.
 
-The first Kaggle run ran out of memory: a full causal-LM loss scores every position against the 151k-word vocabulary
+The first T4 run ran out of memory: a full causal-LM loss scores every position against the 151k-word vocabulary
 (about 3.7 GB of logits per batch), although only the ~40 answer tokens carry labels. Projecting to the vocabulary
 only at those positions gives the identical loss (checked against Hugging Face's) for a fraction of the memory.
 
@@ -187,10 +187,10 @@ normalisation step before execution.
 - Share the prompt's forward pass across each GRPO group to cut training time per step.
 
 ### Reproduce
-Notebooks: `kaggle_finreason_baselines`, `colab_finreason_sft`, `colab_finreason_grpo`, `colab_finreason_more`
+Notebooks: `finreason_baselines_t4`, `finreason_sft`, `finreason_grpo`, `finreason_more`
 (each with a smoke mode; results land in Google Drive and resume after a disconnect). Scripts: `finqa_eval.py`,
 `finqa_sft.py` (`--method lora|qlora|full`), `finqa_grpo.py`, `tatqa_eval.py`, `finqa_compare.py` (paired tests).
-Output tokens/s in the result tables depends on the GPU (Kaggle T4 for the baselines, Colab A100/L4 for the rest),
+Output tokens/s in the result tables depends on the GPU (T4 for the baselines, A100/L4 for the rest),
 so compare speed only within one GPU.
 
 ## Custom kernel: fused RMSNorm in Triton
@@ -198,7 +198,7 @@ so compare speed only within one GPU.
 `src/lifecycle/kernels/rmsnorm.py` fuses RMSNorm into one forward and one backward kernel. RMSNorm is memory-bound: PyTorch eager runs it as several kernels, each reading and writing the whole tensor, so fusing it cuts memory traffic. The backward reduces the weight gradient without atomics (strided rows per program, partial sums, one final sum).
 
 - Correctness: forward, input gradient and weight gradient match PyTorch autograd (`tests/test_kernels.py`, runs on GPU or with `TRITON_INTERPRET=1` on CPU); swapped into the GPT, loss is identical and gradients match to 2e-8.
-- Benchmark (Kaggle T4, fp16, 8 shapes from 4,096 x 1,024 to 16,384 x 8,192; [`results/kernels/rmsnorm.md`](results/kernels/rmsnorm.md)):
+- Benchmark (NVIDIA T4, fp16, 8 shapes from 4,096 x 1,024 to 16,384 x 8,192; [`results/kernels/rmsnorm.md`](results/kernels/rmsnorm.md)):
 
 | Forward + backward, geometric mean over 8 shapes | Result |
 | --- | --- |
@@ -214,7 +214,7 @@ so compare speed only within one GPU.
   Eager runs RMSNorm as several kernels, each reading and writing the whole tensor, plus fp32 casts; the fused kernel
   reads and writes once, which is why it sits near the bandwidth roof. `torch.compile` also fuses and nearly matches at
   large sizes, but trails at smaller token counts. Run: `python scripts/bench_rmsnorm.py` (notebook
-  `notebooks/kaggle_triton_rmsnorm.ipynb`).
+  `notebooks/triton_rmsnorm.ipynb`).
 
 ## Pre-training code (built and tested on CPU, not run at scale)
 `src/lifecycle/`: data curation (quality rules, MinHash near-dedup, 13-gram decontamination), a 16k byte-level BPE
@@ -226,6 +226,6 @@ benchmarked inside this GPT's training step.
 src/finreason/   program.py (executor), finqa.py, tatqa.py, verifier.py, env.py, evaluate.py, sft.py, grpo.py
 src/lifecycle/   curate.py, tokenizer.py, model.py, scaling.py, kernels/rmsnorm.py
 scripts/         finqa_* and tatqa_* (audit, red-team, eval, SFT, GRPO, reports, paired comparisons), bench_rmsnorm.py
-notebooks/       Kaggle and Colab runners with smoke modes
+notebooks/       GPU runners with smoke modes
 tests/           CPU tests: executor, verifier exploits, rewards, SFT masking, GRPO update direction, TAT-QA scoring, kernels
 ```

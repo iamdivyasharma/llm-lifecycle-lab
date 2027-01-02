@@ -3,7 +3,7 @@
 Own implementation (`src/finreason/grpo.py`, `scripts/finqa_grpo.py`): vLLM samples 8 completions for each of 32
 training questions per step, verifier v2 scores them (1 = right program and typed answer, 0.75 = right program,
 wrong typed answer, 0 = anything else), advantage = reward minus the group mean, one on-policy update of a LoRA
-(rank 16) on top of the merged SFT model. Best step chosen on 300 dev questions only. Colab L4, bf16.
+(rank 16) on top of the merged SFT model. Best step chosen on 300 dev questions only. NVIDIA L4, bf16.
 Stopped by the 120-minute limit at step 84 of 150 (one disconnect, resumed from the step-75 checkpoint).
 Curves: [curves.png](curves.png), [gradients.png](gradients.png); run card: [run_card.md](run_card.md).
 

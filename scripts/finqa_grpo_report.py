@@ -72,7 +72,7 @@ def main() -> None:
     p.add_argument("--run", type=Path, required=True)
     p.add_argument("--eval-root", type=Path, default=None)
     p.add_argument("--timings", type=Path, default=None)
-    p.add_argument("--units-per-hour", type=float, default=0, help="Colab compute units per hour, to estimate cost")
+    p.add_argument("--units-per-hour", type=float, default=0, help="GPU compute units per hour, to estimate cost")
     p.add_argument("--out", type=Path, required=True)
     a = p.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
@@ -120,7 +120,7 @@ def main() -> None:
         L += ["", "## Wall-clock time", "", "| Phase | Minutes |", "| --- | --- |"]
         L += [f"| {k} | {v / 60:.1f} |" for k, v in t.items()] + [f"| **total** | **{total / 60:.1f}** |"]
         if a.units_per_hour:
-            L.append(f"\nEstimated Colab compute units: {total / 3600 * a.units_per_hour:.1f} (at {a.units_per_hour} units/hour)")
+            L.append(f"\nEstimated GPU compute units: {total / 3600 * a.units_per_hour:.1f} (at {a.units_per_hour} units/hour)")
     L += ["", "![curves](curves.png)", "", "![gradients](gradients.png)"]
     (a.out / "run_card.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))

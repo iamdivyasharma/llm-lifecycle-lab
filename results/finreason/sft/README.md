@@ -1,7 +1,7 @@
 # Step 4a: LoRA SFT of Qwen3-1.7B on FinQA (gold calculations)
 
 Training: 6,145 of 6,251 train questions (106 longer than 2,048 tokens dropped), 1 epoch, 454 optimizer steps,
-LoRA r16 on all linear layers, lr 2e-4, loss on the answer tokens only. bf16 on a Colab GPU with bf16 support
+LoRA r16 on all linear layers, lr 2e-4, loss on the answer tokens only. bf16 on a GPU with bf16 support
 (the T4 path, fp32 + fp16 autocast, is tested but this run did not use it): 17 minutes, 6.5 GB peak memory.
 Evaluation: the same 1,147 test questions and verifier v2 as every baseline, greedy; the fine-tuned model gets no
 worked examples, the baselines get 3. No test question comes from a report page used in training.

@@ -36,7 +36,7 @@ ax.tick_params(colors=INK2, labelcolor=INK, length=0)
 ax.grid(axis="y", color=GRID)
 ax.set_axisbelow(True)
 ax.legend(frameon=False, ncol=4, loc="upper left")
-ax.set_title("Fused RMSNorm in Triton: 9.4x PyTorch eager, 1.14x torch.compile, on par with Liger-Kernel (Kaggle T4)",
+ax.set_title("Fused RMSNorm in Triton: 9.4x PyTorch eager, 1.14x torch.compile, on par with Liger-Kernel (NVIDIA T4)",
              color=INK, fontsize=12, loc="left")
 fig.tight_layout()
 fig.savefig("results/kernels/rmsnorm_bandwidth.png", dpi=150)
